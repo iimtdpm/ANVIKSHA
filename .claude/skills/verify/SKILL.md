@@ -37,4 +37,6 @@ Student loop to the report (commit-first lock, 9/10 vs 10/10 audit gate, "Not in
 draft labels and the audit lock, 150-word cap); report before and after faculty marking (Pending → Provisional
 → Confirmed); Studio copy → placeholder approver names → approve → edit withdraws → publish → play the copy;
 dashboard `?data=simulated` (banner, CSV labels, Debrief keys/Escape); judge tour's five buttons; Reset.
-Probes that found real bugs: a missing route chunk (stale tab after a redeploy), phone width (390 px).
+Probes that found real bugs: a missing route chunk (stale tab after a redeploy), phone width (390 px), and the
+Evidence Room answering the wrong exhibit: check *which* exhibit answers, not only that one does. "When does
+Platform Q pay?" must quote E3 "Payment: 45 days from delivery." first; `src/domain/retrieval.test.ts` has more.
