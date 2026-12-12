@@ -93,10 +93,13 @@ test.describe('Inquiry Loop on the sample case', () => {
     const ask = page.getByLabel('Ask the evidence');
     await ask.fill('How many days until Platform Q pays?');
     await page.getByRole('button', { name: 'Ask' }).click();
-    await expect(page.getByRole('button', { name: /^Open exhibit E\d$/ }).first()).toBeVisible();
+    const firstAnswer = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Open exhibit E\d$/ }) }).first();
+    await expect(firstAnswer).toContainText('E3');
+    await expect(firstAnswer).toContainText('Payment: 45 days from delivery.');
     await ask.fill('Who won the cricket world cup?');
     await page.getByRole('button', { name: 'Ask' }).click();
     await expect(page.getByText('Not in the evidence.')).toBeVisible();
+    await expect(page.getByText('Try other words, or read the exhibits below.')).toBeVisible();
     await expect(page.getByText('3 of 5 questions left.')).toBeVisible();
     await next(page).click();
 

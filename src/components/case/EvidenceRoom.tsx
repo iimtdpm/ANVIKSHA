@@ -74,8 +74,8 @@ export function EvidenceRoom({
           Ask the evidence
         </label>
         <p className="text-xs text-muted" id={`${idPrefix}-ask-help`}>
-          Returns up to three sentences quoted word for word from the exhibits. {queriesLeft} of 5 questions
-          left.
+          Matches the words of your question against the exhibits and returns up to three sentences quoted word
+          for word. {queriesLeft} of 5 questions left.
         </p>
         <div className="mt-2 flex gap-2">
           <input
@@ -111,7 +111,12 @@ export function EvidenceRoom({
                 ))}
               </ol>
             ) : (
-              <p className="rounded-md bg-parchment px-3 py-2 font-medium">Not in the evidence.</p>
+              <div className="rounded-md bg-parchment px-3 py-2">
+                <p className="font-medium">Not in the evidence.</p>
+                <p className="mt-1 text-xs text-muted">
+                  No sentence matched your words closely enough. Try other words, or read the exhibits below.
+                </p>
+              </div>
             ))}
         </div>
       </form>

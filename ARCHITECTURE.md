@@ -24,7 +24,7 @@ ANVIKSHA is a static single-page app. In this build there is no server code: Dem
 
 ## Student loop
 
-`/play/:caseId` runs the nine steps of brief §7.2 against a case. `src/domain/attempt.ts` holds the step gates (`canAdvance`): the initial decision locks before the memo opens, every claim needs a category and a confidence before pushback, and the audit locks once pushback starts. `src/domain/pushback.ts` picks the claims to push back on from the case file's prewritten lines. `src/domain/retrieval.ts` answers Evidence Room questions by keyword ranking (BM25) over exhibit sentences and returns them verbatim, or "Not in the evidence.". Submitting freezes the attempt and opens `/report/:attemptId`.
+`/play/:caseId` runs the nine steps of brief §7.2 against a case. `src/domain/attempt.ts` holds the step gates (`canAdvance`): the initial decision locks before the memo opens, every claim needs a category and a confidence before pushback, and the audit locks once pushback starts. `src/domain/pushback.ts` picks the claims to push back on from the case file's prewritten lines. `src/domain/retrieval.ts` answers Evidence Room questions by keyword ranking (BM25) over exhibit sentences, with half credit for question words found elsewhere in the same exhibit or in its title, and returns up to three sentences verbatim, or "Not in the evidence." below the threshold. It matches words, not meaning: "tied to one buyer" does not meet "exclusive", and "March" does not meet the table heading "Mar". `src/domain/retrieval.test.ts` holds the labelled question set the threshold was tuned on. Submitting freezes the attempt and opens `/report/:attemptId`.
 
 ## Faculty side
 
