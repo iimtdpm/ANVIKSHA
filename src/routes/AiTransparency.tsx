@@ -1,0 +1,145 @@
+import { Link } from 'react-router';
+import { Page, Section, DataTable } from '../components/layout/Page';
+import { CONFIG } from '../lib/config';
+import { ENGINE_VERSION } from '../engine/kasauti-scoring';
+import { usePageTitle } from '../lib/usePageTitle';
+
+// Dossier §9 (brief §6: where GenAI is used, and is not, plus the model and version in use).
+export default function AiTransparency() {
+  usePageTitle('AI transparency');
+  const live = CONFIG.llmProvider !== 'none';
+  return (
+    <Page
+      eyebrow="AI transparency"
+      title="Where GenAI is used in ANVIKSHA, and where it is not"
+      intro={
+        <p>
+          GenAI is used where it does something a static case cannot. It is never used to decide what is true:
+          faculty approve the answer key, and code scores against it.
+        </p>
+      }
+    >
+      <Section id="in-use" title="Model in use in this build">
+        <div className="card p-5">
+          <p className="font-semibold">
+            {live
+              ? `Provider: ${CONFIG.llmProvider}`
+              : 'None. This build runs in Demo Mode and calls no language model.'}
+          </p>
+          <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
+            <li>
+              The Evidence Room answers by deterministic keyword retrieval over the exhibits, quoting them
+              word for word.
+            </li>
+            <li>Pushback lines come from the approved case file.</li>
+            <li>Feedback on the report is written by fixed rules from the answer key and the diagnostics.</li>
+            <li>The 45 assisted points are marked by faculty in the dashboard; nothing pre-fills them.</li>
+            <li>
+              &ldquo;Draft with AI&rdquo; in the Case Studio loads a pre-generated example, labelled
+              &ldquo;AI-drafted example (pre-generated)&rdquo;.
+            </li>
+            <li>
+              The 55 automatic points come from kasauti-scoring.js (version {ENGINE_VERSION}), which uses no
+              AI.
+            </li>
+          </ul>
+        </div>
+      </Section>
+
+      <Section id="roles" title="The six AI roles in the design">
+        <DataTable
+          caption="Six AI roles"
+          head={['Role', 'What the model does', 'What it never does', 'Control', 'In this build']}
+          rows={[
+            [
+              'Authoring assistant (faculty)',
+              'Drafts the memo, claims, draft key, decisive-evidence links, weak-source traps, omissions and pushback lines',
+              'Publish anything unapproved',
+              'Per-claim faculty approval; numbers checked in code',
+              'Pre-generated example only',
+            ],
+            [
+              'The AI consultant (student)',
+              'Authors the persuasive memo the student audits, generated at authoring time and then frozen',
+              'Change during the session',
+              'Frozen after approval',
+              'The memo is a fixed case file',
+            ],
+            [
+              'Evidence Room assistant (student)',
+              'Answers questions only from the exhibits, quoting the line it relies on',
+              'Answer from outside the exhibits; it replies “Not in the evidence.” instead',
+              'Restricted retrieval; quote required; 5-question cap',
+              'Keyword retrieval, no model',
+            ],
+            [
+              'Pushback persona (student)',
+              'Argues against 2–3 of the student’s judgements',
+              'Reveal the key or invent new facts',
+              'Lines drawn from the approved key',
+              'Case-file lines, no model',
+            ],
+            [
+              'Rubric assistant',
+              'Scores the assisted dimensions against fixed descriptors, quoting the student’s words',
+              'Award a point without quoting the student',
+              'Provisional until faculty confirm',
+              'Not used: faculty mark',
+            ],
+            [
+              'Feedback explainer',
+              'Turns the key and the student’s choices into a short debrief',
+              'Add facts not in the key',
+              'Generated only from approved key text',
+              'Fixed rules, no model',
+            ],
+          ]}
+        />
+      </Section>
+
+      <Section id="controls" title="How hallucinations are controlled">
+        <ol className="list-decimal space-y-2 pl-6">
+          <li>Ground truth comes from faculty, not from a model. The key is approved claim by claim.</li>
+          <li>
+            Numbers are checked in code: the Studio flags any figure in a claim that the exhibits do not
+            contain or support.
+          </li>
+          <li>The memo is frozen after approval, so no live generation reaches students unchecked.</li>
+          <li>Evidence answers are restricted to the exhibits, with mandatory word-for-word quotes.</li>
+          <li>Feedback is drawn only from the key.</li>
+          <li>
+            The design adds a second-model cross-check of the key in Live Mode; this build does not have one.
+          </li>
+        </ol>
+      </Section>
+
+      <Section id="oversight" title="Human oversight, privacy and integrity">
+        <ul className="list-disc space-y-2 pl-6">
+          <li>Faculty approve every case and can override every assisted score.</li>
+          <li>
+            Attempts are stored only in this browser under a pseudonymous class code. No personal data is
+            needed, and this build sends nothing to any server.
+          </li>
+          <li>
+            The task is to judge AI, so a student who pastes the memo into another chatbot still has to
+            decide, with evidence, which answer to trust.
+          </li>
+        </ul>
+      </Section>
+
+      <Section id="building" title="How GenAI was used to build ANVIKSHA">
+        <p>
+          The concept dossier was researched and drafted with GenAI assistance. This application&apos;s code,
+          its tests, and the adaptation of dossier text into pages were produced with an AI coding assistant
+          (Claude, by Anthropic), directed and reviewed by the team. The scoring engine was reconstructed from
+          the dossier&apos;s published formulas and checked against every number the dossier reports. Each use
+          is logged in <code>AI_USAGE.md</code> in the project repository.
+        </p>
+        <p>
+          See also the <Link to="/about#sources">Source Register</Link>: a claim is shown only once its source
+          has been checked.
+        </p>
+      </Section>
+    </Page>
+  );
+}

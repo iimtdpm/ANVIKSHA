@@ -1,7 +1,18 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures';
 
-const ROUTES = ['/', '/no-such-page'];
+const ROUTES = [
+  '/',
+  '/about',
+  '/teaching-note',
+  '/ai-transparency',
+  '/concept-note',
+  '/judges',
+  '/play/sahyadri-valley-fpo',
+  '/report/demo-realistic',
+  '/review/demo-realistic',
+  '/no-such-page',
+];
 
 for (const route of ROUTES) {
   test(`axe: ${route} has no WCAG 2.2 A/AA violations`, async ({ page }) => {

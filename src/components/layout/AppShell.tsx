@@ -1,17 +1,17 @@
 import { NavLink, Outlet, Link } from 'react-router';
 import { Wordmark } from '../brand/Wordmark';
 import { CONFIG } from '../../lib/config';
-import { defaultCaseId } from '../../content/cases';
+import { SAMPLE_CASE_ID } from '../../content/cases/ids';
 
 type NavItem = { to: string; label: string; built: boolean };
 
 // `built` is false only while a page is being written; a link to a page that does not exist is never shown.
 const NAV: NavItem[] = [
   { to: '/', label: 'Home', built: true },
-  { to: `/play/${defaultCaseId()}`, label: 'Try it (Student)', built: true },
+  { to: `/play/${SAMPLE_CASE_ID}`, label: 'Try it (Student)', built: true },
   { to: '/studio', label: 'For Faculty', built: false },
-  { to: '/judges', label: 'For Judges', built: false },
-  { to: '/about', label: 'About', built: false },
+  { to: '/judges', label: 'For Judges', built: true },
+  { to: '/about', label: 'About', built: true },
 ];
 
 const visible = (item: NavItem) => item.built;

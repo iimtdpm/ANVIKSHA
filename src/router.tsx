@@ -4,7 +4,16 @@ import { AppShell } from './components/layout/AppShell';
 import Home from './routes/Home';
 import NotFound from './routes/NotFound';
 
-import { Play, Report, Review } from './routes/lazy';
+import {
+  About,
+  AiTransparency,
+  ConceptNote,
+  Judges,
+  Play,
+  Report,
+  Review,
+  TeachingNote,
+} from './routes/lazy';
 
 const page = (el: ReactNode) => (
   <Suspense fallback={<p className="container-content py-16 text-sm text-ink-soft">Loading…</p>}>
@@ -20,6 +29,11 @@ const routes: RouteObject[] = [
       { path: 'play/:caseId', element: page(<Play />) },
       { path: 'review/:attemptId', element: page(<Review />) },
       { path: 'report/:attemptId', element: page(<Report />) },
+      { path: 'about', element: page(<About />) },
+      { path: 'teaching-note', element: page(<TeachingNote />) },
+      { path: 'ai-transparency', element: page(<AiTransparency />) },
+      { path: 'concept-note', element: page(<ConceptNote />) },
+      { path: 'judges', element: page(<Judges />) },
       { path: '*', element: <NotFound /> },
     ],
   },

@@ -2,96 +2,115 @@
   {
     "id": "S1",
     "citation": "Lee et al. (2025). The Impact of Generative AI on Critical Thinking. CHI 2025",
-    "url": "https://www.microsoft.com/en-us/research/?p=1135061"
+    "url": "https://www.microsoft.com/en-us/research/?p=1135061",
+    "contentVerified": "2026-12-12"
   },
   {
     "id": "S2",
     "citation": "Bastani et al. (2025). Generative AI without guardrails can harm learning. PNAS 122(26)",
-    "url": "https://papers.ssrn.com/abstract=4895486"
+    "url": "https://papers.ssrn.com/abstract=4895486",
+    "contentVerified": null
   },
   {
     "id": "S3",
     "citation": "Deutsch & Oca (2026). Evaluating Engineering Students' Detection of Hallucinations in LLM Solutions. ASEE",
-    "url": "https://peer.asee.org/59545"
+    "url": "https://peer.asee.org/59545",
+    "contentVerified": null
   },
   {
     "id": "S4",
     "citation": "Puppart & Aru (2025). Short-term AI literacy intervention does not reduce over-reliance… (preprint)",
-    "url": "https://arxiv.org/abs/2503.10556"
+    "url": "https://arxiv.org/abs/2503.10556",
+    "contentVerified": "2026-12-12"
   },
   {
     "id": "S5",
     "citation": "Buçinca, Malaya & Gajos (2021). To Trust or to Think. CSCW",
-    "url": "https://arxiv.org/abs/2102.09692"
+    "url": "https://arxiv.org/abs/2102.09692",
+    "contentVerified": null
   },
   {
     "id": "S6",
     "citation": "Vasconcelos et al. (2023). Explanations Can Reduce Overreliance on AI Systems During Decision-Making",
-    "url": "https://arxiv.org/abs/2212.06823"
+    "url": "https://arxiv.org/abs/2212.06823",
+    "contentVerified": null
   },
   {
     "id": "S7",
     "citation": "EY India. Building AI readiness in Indian higher education",
-    "url": "https://www.ey.com/en_in/insights/education/building-ai-readiness-in-indian-higher-education"
+    "url": "https://www.ey.com/en_in/insights/education/building-ai-readiness-in-indian-higher-education",
+    "contentVerified": null
   },
   {
     "id": "S8",
     "citation": "India Skills Report 2026 coverage (Careers360)",
-    "url": "https://news.careers360.com/india-skills-report-2026-cs-computer-science-it-engineer-top-jobs-mba-employment-decline-ai-ml-bfsi-fmcg-pharma-women-hiring"
+    "url": "https://news.careers360.com/india-skills-report-2026-cs-computer-science-it-engineer-top-jobs-mba-employment-decline-ai-ml-bfsi-fmcg-pharma-women-hiring",
+    "contentVerified": null
   },
   {
     "id": "S9",
     "citation": "AICTE management enrolment 2025–26 (Careers360)",
-    "url": "https://news.careers360.com/aicte-management-colleges-enrollment-rise-30pc-mba-pgdm-bba-bms-pgp-seat-vacant-jaypee-amity-university-ai-data-science-curriculum"
+    "url": "https://news.careers360.com/aicte-management-colleges-enrollment-rise-30pc-mba-pgdm-bba-bms-pgp-seat-vacant-jaypee-amity-university-ai-data-science-curriculum",
+    "contentVerified": null
   },
   {
     "id": "S10",
     "citation": "Professor vacancies, Parliamentary panel (ThePrint)",
-    "url": "https://theprint.in/india/education/56-professor-positions-at-iits-iims-nits-iisers-lying-vacant-says-parliamentary-panel-report/2570586"
+    "url": "https://theprint.in/india/education/56-professor-positions-at-iits-iims-nits-iisers-lying-vacant-says-parliamentary-panel-report/2570586",
+    "contentVerified": null
   },
   {
     "id": "S11",
     "citation": "AACSB Insights: Teaching Executives to Use—and Challenge—AI (SP Jain)",
-    "url": "https://www.aacsb.edu/insights/articles/2025/11/teaching-executives-to-use-and-challenge-ai"
+    "url": "https://www.aacsb.edu/insights/articles/2025/11/teaching-executives-to-use-and-challenge-ai",
+    "contentVerified": null
   },
   {
     "id": "S12",
     "citation": "Imperial College Business School: Embedding AI into assessment",
-    "url": "https://www.imperial.ac.uk/staff/educational-development/teaching-toolkit/anatomy-of-assessment/case-studies/embedding-ai-into-assessment/"
+    "url": "https://www.imperial.ac.uk/staff/educational-development/teaching-toolkit/anatomy-of-assessment/case-studies/embedding-ai-into-assessment/",
+    "contentVerified": null
   },
   {
     "id": "S13",
     "citation": "Poets&Quants: Indiana Kelley's Crimson",
-    "url": "https://poetsandquants.com/2026/01/15/meet-crimson-indiana-kelleys-ai-co-teacher-for-the-largest-genai-course-in-higher-ed/"
+    "url": "https://poetsandquants.com/2026/01/15/meet-crimson-indiana-kelleys-ai-co-teacher-for-the-largest-genai-course-in-higher-ed/",
+    "contentVerified": null
   },
   {
     "id": "S14",
     "citation": "IIM Visakhapatnam: session with Prof. Rahul De' (Memoric AI)",
-    "url": "https://iimv.ac.in/news-events/deep-dive-into-artificial-intelligence-insights-from-prof-rahul-de"
+    "url": "https://iimv.ac.in/news-events/deep-dive-into-artificial-intelligence-insights-from-prof-rahul-de",
+    "contentVerified": null
   },
   {
     "id": "S15",
     "citation": "Business Today: Hiring for capability, not credentials",
-    "url": "https://www.businesstoday.in/opinion/story/hiring-for-capability-not-credentials-what-the-next-mba-hire-needs-566255-2026-11-06"
+    "url": "https://www.businesstoday.in/opinion/story/hiring-for-capability-not-credentials-what-the-next-mba-hire-needs-566255-2026-11-06",
+    "contentVerified": null
   },
   {
     "id": "S20",
     "citation": "Kautilya, Arthashastra 1.2, Shamasastry translation (1915)",
-    "url": "https://www.swaveda.com/texts/arthashastra/2/"
+    "url": "https://www.swaveda.com/texts/arthashastra/2/",
+    "contentVerified": null
   },
   {
     "id": "S21",
     "citation": "IDSA: Generality of Kautilyan Tenets (ānvīkṣikī)",
-    "url": "https://idsa.in/?p=23808"
+    "url": "https://idsa.in/?p=23808",
+    "contentVerified": null
   },
   {
     "id": "S22",
     "citation": "Guha: The Nyāya School of Indian Philosophy (SAET)",
-    "url": "https://www.saet.ac.uk/Hinduism/TheNyayaSchoolofIndianPhilosophy"
+    "url": "https://www.saet.ac.uk/Hinduism/TheNyayaSchoolofIndianPhilosophy",
+    "contentVerified": null
   },
   {
     "id": "S23",
     "citation": "Kervan: Nyāya on testimony and āptatva (NS 1.1.7)",
-    "url": "https://ojs.unito.it/index.php/kervan/article/download/2251/pdf"
+    "url": "https://ojs.unito.it/index.php/kervan/article/download/2251/pdf",
+    "contentVerified": null
   }
 ]
