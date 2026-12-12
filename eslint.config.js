@@ -8,7 +8,8 @@ export default tseslint.config(
   {
     ignores: [
       'dist',
-      'dist-single', 'dist-features',
+      'dist-single',
+      'dist-features',
       'node_modules',
       'playwright-report',
       'test-results',
