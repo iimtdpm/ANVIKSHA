@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, createHashRouter, type RouteObject } from 'react-router';
 import { AppShell } from './components/layout/AppShell';
 import { Loading } from './components/layout/Loading';
+import { RouteError } from './components/layout/RouteError';
 import Home from './routes/Home';
 import NotFound from './routes/NotFound';
 
@@ -24,6 +25,7 @@ const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
 const routes: RouteObject[] = [
   {
     element: <AppShell />,
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
       { path: 'play/:caseId', element: page(<Play />) },
