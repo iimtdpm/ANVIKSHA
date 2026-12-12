@@ -12,3 +12,4 @@ playwright-report
 dashboard.html
 .vercel
 .env*
+qa/lighthouse/

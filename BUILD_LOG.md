@@ -67,3 +67,6 @@ The full build brief, saved verbatim in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF
   - S2: not verified; SSRN refuses scripted reads. The S2 card is held back (`verified: false`) per the brief's rule.
 - **Landing:** added the evidence cards (S1, S4) with figure, finding, study, citation chip (opens in a new tab) and caveat. Unit tests pin the register IDs, the card sources, the S2 hold-back and the S4 wording; an e2e test checks the cards and link attributes.
 - **Performance:** subset Noto Serif Devanagari to the wordmark glyphs with fonttools (`scripts/subset-deva.sh`, `npm run fonts:subset`): 127 kB → 5 kB, OFL licence copied beside it. The conjunct क्ष still shapes correctly (checked in a screenshot).
+- **Redeployed** to https://anviksha-azure.vercel.app. Production smoke test: 6 of 6 Playwright tests pass (4 e2e, 2 axe).
+- **Lighthouse on production `/`** (`qa/lighthouse.md`): 100 / 100 / 100 / 100 on Performance, Accessibility, Best Practices and SEO, on both desktop and mobile presets. `/play/...` is not built, so that half of the gate is still open.
+- **Problem and fix:** `npm run check` failed once with "error when starting preview server": the e2e run's server had not released port 4173 before the a11y run started its own. `check` now runs both Playwright projects in one call with one server.
