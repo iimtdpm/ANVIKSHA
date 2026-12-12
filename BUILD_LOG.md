@@ -70,3 +70,15 @@ The full build brief, saved verbatim in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF
 - **Redeployed** to https://anviksha-azure.vercel.app. Production smoke test: 6 of 6 Playwright tests pass (4 e2e, 2 axe).
 - **Lighthouse on production `/`** (`qa/lighthouse.md`): 100 / 100 / 100 / 100 on Performance, Accessibility, Best Practices and SEO, on both desktop and mobile presets. `/play/...` is not built, so that half of the gate is still open.
 - **Problem and fix:** `npm run check` failed once with "error when starting preview server": the e2e run's server had not released port 4173 before the a11y run started its own. `check` now runs both Playwright projects in one call with one server.
+
+### Session 1 — second case drafted (user answered "yes" to brief §14 Q7)
+
+- **Interpretation:** the user replied "yes" to a message whose only yes/no question was "A second case for round 2: yes or no." Taken as approval to draft the parallel case.
+- **What was built**, without the inputs:
+  - `src/content/cases/drafts/koravali-weavers.draft.json`: a fictional handloom producer company weighing a three-year exclusive marketplace agreement. 8 exhibits (6 strong, 2 weak), a 10-claim AI memo, answer key with explanations, decisive sources, weak-source traps, 3 focus claims (C4, C8, C10), omissions O1–O4, and pushback lines all marked `draft: true`. Flagged `status: draft`, `verified: false`, `hidden_from_judge_mode: true`; not imported by the app.
+  - Parallel structure: C4 = headline vs net price (₹1,500 listed vs ₹1,110 net per saree kept, ₹1,057 after pilot returns, against ₹1,000 from traders); C6 = a seasonal pattern that holds in all three years; C8 = a working-capital gap (about ₹15.3 lakh needed against ₹12.4 lakh available).
+  - `src/domain/numbers.ts`: the Studio figure check from brief §7.4 (Indian digit grouping and lakh/crore units; a figure passes if it is in the exhibits or one arithmetic step from two exhibit numbers). It is a heuristic, and the code comment says so.
+  - Tests (17 new): every figure in the answer key and the E1 accounts is recomputed; claim markers, memo quotes, source references, trap credibility and draft flags are checked; the figure check finds no unsupported figure in any claim.
+  - `scripts/render-case.mjs` (`npm run case:review`) renders `docs/cases/koravali-weavers-DRAFT.md` with a verifier checklist.
+- **Problem and fix:** the memo-quote test failed because claims end with a full stop while the memo puts the full stop after the `[Cn]` marker, and some memo sentences start lowercase after a colon. The test now compares the text directly before each marker, ignoring case and the final full stop.
+- **Found while drafting:** the sample case's name "Sahyadri Valley FPO" may be close to a real producer company (QUESTIONS.md B7).

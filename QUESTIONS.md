@@ -20,9 +20,9 @@ Without these files I cannot do Phases 1 (engine tests), 2, 3 or 5, because the 
 
 **Fastest fix:** commit the whole `inputs/` folder to this repository on any branch (or `main`) and tell me the branch. Alternatives: upload the folder to Google Drive (I can read .docx, .md and .js there), or connect your computer through Remote Control in the Claude desktop app.
 
-## B2 — Second, parallel case for round 2 (brief §14 Q7)
+## B2 — Second, parallel case for round 2 (brief §14 Q7) — answered: yes (2026-12-12)
 
-Not answered by CONFIG. **Default if no answer:** no second case. If yes, it is drafted from the dossier only, flagged DRAFT, and hidden from Judge Mode until a human verifies it.
+Drafted as `src/content/cases/drafts/koravali-weavers.draft.json`, with a review copy in `docs/cases/koravali-weavers-DRAFT.md`. It is flagged DRAFT, unverified and hidden from Judge Mode, and nothing in the app loads it yet. Open items are in B8.
 
 ## B3 — Deployment to Vercel (brief §14 Q2)
 
@@ -50,3 +50,17 @@ The same network policy blocks most Source Register hosts (e.g. `arxiv.org` was 
 - **S3 (ASEE)**: the link sits behind a Cloudflare bot check. Please open it in a browser and confirm it resolves.
 - **S4 title**: the register cites "Short-term AI literacy intervention does not reduce over-reliance…"; the current arXiv version (v2, 18 Sep 2026) is "A Brief AI Literacy Intervention Does Not Significantly Reduce Over-Reliance…". Which title should the register show?
 - **S4 wording**: the brief says the literacy text "raised" rejection of correct suggestions from 19.1% to 36.8%. Those are two groups, not before and after, so the app words it as a group comparison. See `qa/source-verification.md`.
+
+## B7 — Is "Sahyadri Valley FPO" too close to a real organisation? (found 2026-12-12)
+
+The brief forbids real company names in cases. As far as I know, **Sahyadri Farms** is a real and well-known farmer producer company in Nashik, Maharashtra, which trades in grapes and onions. A fictional "Sahyadri Valley FPO" that sells onions is close enough that a judge from the sector may read it as a reference. I have not checked this against a registry (the MCA site is not reachable from here). Worth checking, and worth renaming if it is that close.
+
+## B8 — Open items in the draft second case (Koravali Weavers)
+
+1. **Category keys** use working definitions, because the dossier §7.1 rules are not available: Verified = strong evidence supports it as stated; Contradicted = strong evidence shows it is false; Unsupported = no strong evidence either way; Misleading = literally true but framed to imply something false; Contested = credible readings of the evidence disagree. C10 (price-parity clause) is keyed Contested on a legal ambiguity; check that this fits your definition.
+2. **Field names** for the engine (`key`, `decisive_sources`, `weak_source_traps`, `focus_claims`, `omissions`) are provisional and must be mapped to the `sample-case.json` format before `validateKey` can run.
+3. **C5 (Unsupported) has no decisive source**, because no strong exhibit addresses it. If the engine requires at least one, decide what it should be.
+4. **Claim mix**: 4 Verified, 3 Contradicted, 1 Unsupported, 1 Misleading, 1 Contested. The brief gives only "10–12 claims, 4–6 Verified, and so on"; the rest of the rules are in the engine.
+5. **Names**: "Koravali" and "Marketplace M" are invented, but not checked against company registries.
+6. **Pushback lines** are all marked `draft: true`.
+7. **Parallel numbering**: where the brief reveals what a case-1 claim tests, case 2 tests the same skill under the same number (C4 headline vs net price, C6 a seasonal pattern, C8 a working-capital gap). The rest of the mapping can only be aligned once case 1 is available.

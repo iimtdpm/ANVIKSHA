@@ -19,6 +19,7 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -b --noEmit",
     "fonts:subset": "bash scripts/subset-deva.sh",
+    "case:review": "node scripts/render-case.mjs src/content/cases/drafts/koravali-weavers.draft.json docs/cases/koravali-weavers-DRAFT.md",
     "format": "prettier --write .",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && playwright test --project=e2e --project=a11y"
   },
