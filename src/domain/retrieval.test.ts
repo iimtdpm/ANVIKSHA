@@ -120,3 +120,19 @@ describe('Ask the evidence: labelled question set', () => {
       }
   });
 });
+
+describe('quoted segments are plain text', () => {
+  const seg = (kase: typeof sahyadri, id: string) => segments(kase.sources.find((s) => s.id === id)!.body_md);
+  it('drops paired emphasis but keeps footnote and escaped asterisks', () => {
+    expect(seg(sahyadri, 'E3')).toContain('Purchase: Platform Q buys up to 80 tonnes a month, subject to demand.');
+    expect(seg(sahyadri, 'E5')[0]).toMatch(/^"Would you support selling to an online platform/);
+    expect(seg(koravali, 'E4')).toContain('Sellers grow 3× in their first year.*');
+    expect(seg(koravali, 'E4')).toContain('* Based on our 50 fastest-growing sellers in 2025.');
+    expect(seg(koravali, 'E4')).toContain('** Across all product categories.');
+    // No emphasis markup survives anywhere else (footnote lines, which start with an escaped asterisk, aside).
+    for (const kase of [sahyadri, koravali])
+      for (const s of kase.sources)
+        for (const part of segments(s.body_md).filter((p) => !p.startsWith('*')))
+          expect(part, s.id).not.toMatch(/\*\*|\*[^\s*][^*]*\*/);
+  });
+});

@@ -39,6 +39,15 @@ function stem(token: string): string {
   return t;
 }
 
+// Markdown emphasis is dropped so students see plain words: **bold** and paired *italics*. A lone asterisk (a footnote
+// marker such as "first year.*") and an escaped \* stay as a literal asterisk.
+function plain(text: string): string {
+  return text
+    .replace(/\*\*/g, '')
+    .replace(/(^|[^\\\w*])\*(?=[^\s*])([^*\n]*?[^\s\\*])\*(?![\w*])/g, '$1$2')
+    .replace(/\\\*/g, '*');
+}
+
 // Splits markdown into quotable units: table rows (cells kept as written) and prose sentences.
 export function segments(md: string): string[] {
   const out: string[] = [];
@@ -46,14 +55,11 @@ export function segments(md: string): string[] {
     const line = rawLine.trim();
     if (!line || /^\|?\s*-{3,}/.test(line)) continue;
     if (line.startsWith('|')) {
-      const row = line.replace(/^\|\s*|\s*\|$/g, '').replace(/\*\*/g, '');
+      const row = plain(line.replace(/^\|\s*|\s*\|$/g, ''));
       if (!/^(month|channel|item|year)\b/i.test(row)) out.push(row);
       continue;
     }
-    const clean = line
-      .replace(/^([-*]|\d+\.|>)\s+/, '')
-      .replace(/\*\*/g, '')
-      .replace(/\\\*/g, '*');
+    const clean = plain(line.replace(/^([-*]|\d+\.|>)\s+/, ''));
     for (const s of clean.split(/(?<=[.!?])\s+(?=[A-Z₹"“(])/)) if (s.trim().length > 3) out.push(s.trim());
   }
   return out;
