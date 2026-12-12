@@ -18,6 +18,8 @@
  *  - gold #C9A227 is 2.18:1 on parchment → used only on basalt/ink or as a fill; gold-deep #8A6A0A for text/focus on light.
  *  - contradicted #B5523B is 4.48:1 on parchment → #A24A35 (5.32:1).
  *  - contested #B7791F is 3.29:1 on parchment → #96600F (4.77:1) for text; #B7791F kept for fills.
+ *  - verified #2F7D5B is 4.51:1 on parchment and 3.98:1 on its own 10% tint → verified-ink #256A4B
+ *    (5.16:1 on that tint) for small text; #2F7D5B kept for icons, borders and fills.
  */
 @theme {
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
@@ -37,6 +39,7 @@
   --color-muted: #5b6475;
 
   --color-verified: #2f7d5b;
+  --color-verified-ink: #256a4b;
   --color-contradicted: #a24a35;
   --color-unsupported: #5b6475;
   --color-misleading: #7a3e6e;

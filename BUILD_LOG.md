@@ -82,3 +82,24 @@ The full build brief, saved verbatim in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF
   - `scripts/render-case.mjs` (`npm run case:review`) renders `docs/cases/koravali-weavers-DRAFT.md` with a verifier checklist.
 - **Problem and fix:** the memo-quote test failed because claims end with a full stop while the memo puts the full stop after the `[Cn]` marker, and some memo sentences start lowercase after a colon. The test now compares the text directly before each marker, ignoring case and the final full stop.
 - **Found while drafting:** the sample case's name "Sahyadri Valley FPO" may be close to a real producer company (QUESTIONS.md B7).
+
+### Session 1, after the next "continue" — student Inquiry Loop (features build only)
+
+- **Inputs still missing**, so this builds the loop's interface against the draft Koravali case. **No scoring of any kind:** the report and Kasauti Score wait for `kasauti-scoring.js`. After Submit the app says the engine is not installed and that nothing is scored by any other method.
+- **Hidden from production.** `__FEATURES_PREVIEW__` is true only in `vite dev` and `vite build --mode features` (→ `dist-features`). The Play route is lazy-loaded behind the flag and the draft case is registered only under it. Checked after the final build: `dist` contains no "Koravali", "working definition" or "Marketplace M", and an e2e test asserts `/play/koravali-weavers` is a not-found page on the production build. (The earlier note that the draft is "not imported by the app" is now true of production only.)
+- **What was built:**
+  - Domain: Zod case schema, category definitions (flagged as working definitions until the brief or engine confirms them), BM25 evidence retrieval that returns only verbatim exhibit sentences or "Not in the evidence.", pushback selection per brief §7.2 step 6, and the step gates.
+  - State: attempts persisted in `localStorage` under `anviksha:v1:attempts`.
+  - UI: all nine steps (Brief, Commit first, AI memo, Audit with a sticky Evidence Room or a phone drawer, Evidence Room, Pushback, What did the AI miss?, Focus reasoning, Decision), a stepper that only opens steps whose gates are met, an optional timer, and focus moved to each step heading.
+  - Rules enforced: the initial decision locks before the memo opens; the audit locks once pushback starts; the recommendation must be 1–150 words; a submitted attempt is frozen and is never deleted by "Start a new attempt".
+- **Tests:** 42 unit tests (12 new: store, step gates, final labels after hold or revise, slider) and 4 new browser tests on the features build: honest labels and commit-first; the full loop to submission with axe on six screens; no sideways scrolling at 390 px; the phone drawer. `npm run check` now builds both bundles and runs all three Playwright projects; it passes.
+- **Problems found and fixed** (all by tests or by looking at screenshots, none reported by a user):
+  1. `start()` replaced a submitted attempt with a fresh one, so the "submitted" message vanished at once, and "Start a new attempt" deleted the submitted record. Fixed in the store, with tests.
+  2. The confidence slider recorded 60% when a student merely tabbed onto it (any key-up committed). It now commits only on slider keys or a click.
+  3. Each category's rule text sat inside its label, so screen readers read it as part of the name and again as the description. Moved out of the label.
+  4. The green "Strong" badge text was 4.38:1 on its tint (AA needs 4.5:1). Added `verified-ink` #256A4B (5.16:1); #2F7D5B is kept for icons and borders.
+  5. Wide exhibit tables on a phone could not be scrolled by keyboard. Now a focusable, labelled region.
+  6. Screenshots showed the category buttons clipped on desktop ("Contradicte") and the Audit step 614 px wide on a 390 px phone. Cause: grid items with `min-width: auto` around truncated text. Fixed with `minmax(0, 1fr)` tracks; a regression test now checks every step at 390 px.
+  7. The nav change pulled Zod into the production bundle (329 kB → 409 kB) because the schema module's top-level calls looked like side effects. Declared `"sideEffects": ["**/*.css"]` in `package.json`; production is back to 329 kB with no Zod. The single-file build still includes its fonts.
+  8. Vite 8 refuses a second `vite preview` in one project; the features server uses Vite's own `--bypass-lock` (different folder, different port).
+- **Not redeployed.** Production pages are unchanged except 70 bytes of nav logic that renders nothing while no case is published.

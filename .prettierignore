@@ -1,5 +1,6 @@
 dist
 dist-single
+dist-features
 node_modules
 dashboard.html
 package-lock.json

@@ -34,3 +34,9 @@ test('evidence cards show only verified sources, and citations open in a new tab
   await expect(s1).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(s1).toHaveAttribute('href', 'https://www.microsoft.com/en-us/research/?p=1135061');
 });
+
+test('production build does not contain the unfinished Inquiry Loop', async ({ page }) => {
+  await page.goto('/play/koravali-weavers');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/not found/i);
+  await expect(page.getByRole('link', { name: /Try it/ })).toHaveCount(0);
+});

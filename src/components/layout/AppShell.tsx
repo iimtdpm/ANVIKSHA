@@ -2,18 +2,20 @@ import { NavLink, Outlet, Link } from 'react-router';
 import { Wordmark } from '../brand/Wordmark';
 import { isEnabled, type FeatureKey } from '../../lib/features';
 import { CONFIG } from '../../lib/config';
+import { defaultCaseId } from '../../content/cases';
 
 type NavItem = { to: string; label: string; feature?: FeatureKey };
 
 const NAV: NavItem[] = [
   { to: '/', label: 'Home' },
-  { to: '/play/sahyadri-valley-fpo', label: 'Try it (Student)', feature: 'play' },
+  { to: `/play/${defaultCaseId() ?? ''}`, label: 'Try it (Student)', feature: 'play' },
   { to: '/studio', label: 'For Faculty', feature: 'studio' },
   { to: '/judges', label: 'For Judges', feature: 'judges' },
   { to: '/about', label: 'About', feature: 'about' },
 ];
 
-const visible = (item: NavItem) => !item.feature || isEnabled(item.feature);
+const visible = (item: NavItem) =>
+  (!item.feature || isEnabled(item.feature)) && !(item.feature === 'play' && !defaultCaseId());
 
 export function AppShell() {
   return (
