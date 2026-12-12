@@ -36,3 +36,8 @@ The full build brief, saved verbatim in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF
 - **Console guard:** a Playwright fixture fails any test that logs a console error or warning, throws a page error, or receives an HTTP status ≥ 400.
 - **Results at end of session 1:** typecheck, lint, 1 unit test, 3 e2e tests and 2 axe tests pass. `dist-single/index.html` (972.5 kB, of which most is inlined fonts) opens from disk at 1440, 1024 and 390 px with no console errors.
 - **Not done in Phase 1, and why:** engine import and ported engine tests — the engine file is not available.
+
+### Deploy preparation (same session, after "Deploy my model")
+- Added `vercel.json`: Vite preset, `npm ci` + `npm run build`, SPA rewrite to `index.html` (Vercel serves real files first), long-cache headers for hashed assets, and security headers: CSP `default-src 'self'` with no `unsafe-inline` or `unsafe-eval`, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS.
+- Tested the CSP by serving `dist/` locally with the same headers: `/` and an unknown route loaded with zero console errors or CSP violations, and the self-hosted Fraunces font loaded.
+- What a deploy ships today is the Phase 1 foundation only (hero page and not-found page). The rest waits on `inputs/`.
