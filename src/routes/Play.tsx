@@ -98,6 +98,7 @@ function Inquiry({ kase, attempt, review = false }: { kase: Case; attempt: Attem
   const navigate = useNavigate();
   const [auditClaim, setAuditClaim] = useState<string | undefined>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
+  const stepper = useRef<HTMLOListElement>(null);
   const moved = useRef(false);
   // A review that is not yet in the store (the demo attempt on first visit) keeps its step locally.
   const [localStep, setLocalStep] = useState(0);
@@ -138,6 +139,14 @@ function Inquiry({ kase, attempt, review = false }: { kase: Case; attempt: Attem
     });
   };
   const step = review ? localStep : attempt.step;
+
+  // On a phone the stepper scrolls sideways: keep the current step in view (horizontally only, never the page).
+  useEffect(() => {
+    const list = stepper.current;
+    const current = list?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!list || !current) return;
+    list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+  }, [step]);
   const Step = STEP_COMPONENTS[step]!;
   const props: StepProps = { kase, attempt, update, readOnly, goTo, auditClaim, setAuditClaim };
   const blocked = !canAdvance(step, kase, attempt);
@@ -198,7 +207,7 @@ function Inquiry({ kase, attempt, review = false }: { kase: Case; attempt: Attem
             style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
           />
         </div>
-        <ol className="relative mt-3 flex gap-1 overflow-x-auto pb-1">
+        <ol ref={stepper} className="relative mt-3 flex gap-1 overflow-x-auto pb-1">
           {STEPS.map((label, i) => {
             const isCurrent = i === step;
             const ok = reachable(i);

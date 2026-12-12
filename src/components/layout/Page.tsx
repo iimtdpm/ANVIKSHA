@@ -69,14 +69,40 @@ export function Sub({ title, children }: { title: string; children: ReactNode })
   );
 }
 
-/** A data table in a focusable scroll region, so it never forces the page to scroll sideways. */
+/**
+ * A data table. From 640 px up it is a table in a focusable scroll region, so it never forces the page to
+ * scroll sideways; on a phone each row becomes a card of heading–value pairs, so prose is not cut off at the
+ * edge. Only one of the two is displayed at a time, so assistive technology meets the content once.
+ */
 export function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
+  return (
+    <>
+      <ul aria-label={caption} className="space-y-3 sm:hidden">
+        {rows.map((r, i) => (
+          <li key={i} className="rounded-lg border border-rule bg-paper p-4 text-sm">
+            <dl className="space-y-2">
+              {r.map((c, j) => (
+                <div key={j}>
+                  <dt className="text-xs font-semibold text-ink-soft">{head[j]}</dt>
+                  <dd className="mt-0.5">{c}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <TableRegion caption={caption} head={head} rows={rows} />
+    </>
+  );
+}
+
+function TableRegion({ caption, head, rows }: { caption: string; head: string[]; rows: ReactNode[][] }) {
   return (
     <div
       role="region"
       aria-label={caption}
       tabIndex={0}
-      className="relative overflow-x-auto rounded-lg border border-rule bg-paper"
+      className="relative hidden overflow-x-auto rounded-lg border border-rule bg-paper sm:block"
     >
       <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>

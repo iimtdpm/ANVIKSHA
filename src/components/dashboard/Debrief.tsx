@@ -95,7 +95,7 @@ export function Debrief({
           <p className="text-base font-semibold text-muted">
             Debrief · claim {i + 1} of {kase.claims.length}
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => prev && onMove(prev.id)}

@@ -1,7 +1,17 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
+import {
+  JUDGEMENTS,
+  judge,
+  lockInitial,
+  next,
+  pickCategory,
+  setConfidence,
+  stepHeading,
+  stepper,
+} from './loop';
 import { scoreAttempt } from '../../src/engine/kasauti-scoring.js';
 
 const CASE_ID = 'sahyadri-valley-fpo';
@@ -17,61 +27,6 @@ async function axe(page: Page, where: string) {
     .analyze();
   expect(results.violations.map((v) => `${where} · ${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
 }
-
-const next = (page: Page) => page.getByRole('button', { name: 'Next', exact: true });
-const stepHeading = (page: Page) => page.locator('#step-heading');
-const stepper = (page: Page, label: string) =>
-  page.getByRole('navigation', { name: 'Inquiry steps' }).getByRole('button', { name: label });
-
-async function lockInitial(page: Page) {
-  await page.getByRole('button', { name: 'Start' }).click();
-  await expect(stepHeading(page)).toHaveText('Commit first');
-  await page.getByRole('radio', { name: 'Sign', exact: true }).check();
-  await page.getByLabel('How confident are you?').fill('70');
-  await page.getByRole('button', { name: 'Lock my initial decision' }).click();
-  await expect(page.getByText('Initial decision locked')).toBeVisible();
-}
-
-// Sets a confidence slider the way a keyboard user does: Home (20%), then one ArrowRight per 10%.
-async function setConfidence(slider: Locator, value: number) {
-  await slider.focus();
-  await slider.press('Home');
-  for (let v = 20; v < value; v += 10) await slider.press('ArrowRight');
-  await expect(slider).toHaveAttribute('aria-valuetext', `${value}%`);
-}
-
-// Category radios are visually hidden; people click the visible label, so the test does too.
-async function pickCategory(page: Page, scope: Page | Locator, name: string) {
-  const label = scope.locator('label').filter({ has: page.getByRole('radio', { name, exact: true }) });
-  await label.click();
-  await expect(label.getByRole('radio')).toBeChecked();
-}
-
-async function judge(page: Page, claim: string, category: string, confidence: number, cite: string[] = []) {
-  await page
-    .getByRole('navigation', { name: 'Claims' })
-    .getByRole('button', { name: new RegExp(`^${claim},`) })
-    .click();
-  await expect(page.locator('#claim-heading')).toHaveText(`Claim ${claim}`);
-  await pickCategory(page, page, category);
-  await setConfidence(page.getByLabel('Confidence', { exact: true }), confidence);
-  for (const e of cite) await page.getByRole('checkbox', { name: new RegExp(`^${e}\\b`) }).check();
-}
-
-// Rejects C2 and C8 (flawed) and C6 (sound), so pushback must pick C2, C8, then C6: flawed claims first,
-// highest confidence first, then the sound claim (brief §7.2 step 6). Accepts C4, C5 and C7 (over-trust).
-const JUDGEMENTS: [string, string, number, string[]][] = [
-  ['C1', 'Verified', 60, ['E1']],
-  ['C2', 'Contradicted', 90, ['E3']],
-  ['C3', 'Verified', 60, []],
-  ['C4', 'Verified', 70, []],
-  ['C5', 'Verified', 50, []],
-  ['C6', 'Contradicted', 80, ['E7']],
-  ['C7', 'Verified', 60, []],
-  ['C8', 'Contradicted', 70, ['E4']],
-  ['C9', 'Verified', 60, []],
-  ['C10', 'Verified', 50, []],
-];
 
 test.describe('Inquiry Loop on the sample case', () => {
   test('labels the case honestly and commits first', async ({ page }) => {
@@ -155,6 +110,11 @@ test.describe('Inquiry Loop on the sample case', () => {
     await expect(items.nth(2)).toContainText(
       'Why would you doubt a pattern that repeats three years running?',
     );
+    // C2 and C8 carry lines written for this build, so they say they are drafts; the dossier's C6 line does not.
+    const draftNote = 'Draft line written for this build; awaiting faculty review.';
+    await expect(items.nth(0).getByText(draftNote)).toBeVisible();
+    await expect(items.nth(1).getByText(draftNote)).toBeVisible();
+    await expect(items.nth(2).getByText(draftNote)).toHaveCount(0);
     await expect(next(page)).toBeDisabled();
     await axe(page, 'pushback');
 

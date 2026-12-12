@@ -27,12 +27,12 @@ export function AppShell() {
         Skip to content
       </a>
       <header className="no-print border-b border-rule bg-parchment/95 backdrop-blur">
-        <div className="container-content flex items-center justify-between gap-6 py-4">
+        <div className="container-content flex flex-col items-start gap-2 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-4">
           <Link to="/" className="rounded-md no-underline">
             <Wordmark />
           </Link>
           <nav aria-label="Primary">
-            <ul className="flex flex-wrap items-center gap-1 text-xs font-medium md:gap-2">
+            <ul className="-ml-3 flex flex-wrap items-center gap-1 text-xs font-medium sm:ml-0 md:gap-2">
               {NAV.filter(visible).map((item) => (
                 <li key={item.to}>
                   <NavLink

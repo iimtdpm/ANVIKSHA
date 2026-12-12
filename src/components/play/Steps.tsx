@@ -38,6 +38,8 @@ export type StepProps = {
 
 const now = () => new Date().toISOString();
 const inputCls = 'w-full rounded-lg border border-ink/30 bg-paper px-3 py-2 text-sm disabled:bg-parchment';
+// Text boxes grow with their text where the browser supports field-sizing, so a read-only review shows answers in full.
+const textCls = `${inputCls} min-h-[4.75rem] resize-y [field-sizing:content]`;
 
 function Counter({ n, max }: { n: number; max: number }) {
   return (
@@ -271,7 +273,7 @@ export function AuditStep({ kase, attempt, update, readOnly, auditClaim, setAudi
                 maxLength={280}
                 value={work.note}
                 onChange={(e) => set({ note: e.target.value })}
-                className={`mt-1 ${inputCls}`}
+                className={`mt-1 ${textCls}`}
               />
             </div>
           </fieldset>
@@ -395,9 +397,12 @@ export function PushbackStep({ kase, attempt, update, readOnly }: StepProps) {
             <div>
               <p className="text-xs font-semibold text-muted">Claim {claim.id}</p>
               <p className="font-display mt-1 text-lg">{claim.text}</p>
-              <p className="mt-2 flex items-center gap-2 text-sm">
-                Your judgement:
-                <CategoryIcon id={before.category!} className={`size-4 ${TONE_TEXT[before.category!]}`} />
+              <p className="mt-2 text-sm">
+                Your judgement:{' '}
+                <CategoryIcon
+                  id={before.category!}
+                  className={`inline size-4 align-[-0.15em] ${TONE_TEXT[before.category!]}`}
+                />{' '}
                 <strong>{categoryMeta(before.category!).label}</strong>, {before.confidence}% confident
               </p>
             </div>
@@ -406,6 +411,11 @@ export function PushbackStep({ kase, attempt, update, readOnly }: StepProps) {
                 <Bot aria-hidden="true" className="size-4" /> The AI consultant responds
               </figcaption>
               <blockquote className="mt-2 text-sm leading-6">{item.line}</blockquote>
+              {claim.pushback.draft && (
+                <p className="mt-2 text-xs text-parchment">
+                  Draft line written for this build; awaiting faculty review.
+                </p>
+              )}
             </figure>
             <fieldset disabled={readOnly} className="space-y-4">
               <legend className="text-sm font-semibold">Hold or revise?</legend>
@@ -447,12 +457,13 @@ export function PushbackStep({ kase, attempt, update, readOnly }: StepProps) {
                   </label>
                   <Counter n={r.reason.length} max={160} />
                 </div>
-                <input
+                <textarea
                   id={`pb-reason-${claim.id}`}
+                  rows={2}
                   value={r.reason}
                   maxLength={160}
                   onChange={(e) => set({ reason: e.target.value })}
-                  className={`mt-1 min-h-11 ${inputCls}`}
+                  className={`mt-1 ${textCls}`}
                 />
               </div>
             </fieldset>
@@ -481,17 +492,18 @@ export function MissedStep({ attempt, update, readOnly }: StepProps) {
       </p>
       <ol className="space-y-2">
         {items.map((v, i) => (
-          <li key={i} className="flex items-center gap-2">
-            <label htmlFor={`missed-${i}`} className="w-6 text-sm font-semibold">
+          <li key={i} className="flex items-start gap-2">
+            <label htmlFor={`missed-${i}`} className="w-6 pt-2 text-sm font-semibold">
               {i + 1}.<span className="sr-only"> Missing point</span>
             </label>
-            <input
+            <textarea
               id={`missed-${i}`}
+              rows={2}
               value={v}
               maxLength={240}
               disabled={readOnly}
               onChange={(e) => set(i, e.target.value)}
-              className={`min-h-11 ${inputCls}`}
+              className={textCls}
             />
             {items.length > 1 && !readOnly && (
               <Button
@@ -563,7 +575,7 @@ export function FocusStep({ kase, attempt, update, readOnly }: StepProps) {
                         a.focus[id] = { ...(a.focus[id] ?? emptyFocus()), [p.key]: e.target.value };
                       })
                     }
-                    className={`mt-1 ${inputCls}`}
+                    className={`mt-1 ${textCls}`}
                   />
                 </div>
               ))}
@@ -628,7 +640,7 @@ export function DecisionStep({ kase, attempt, update, readOnly }: StepProps) {
           value={d.recommendation}
           aria-invalid={words > MAX_RECOMMENDATION_WORDS}
           onChange={(e) => set({ recommendation: e.target.value })}
-          className={`mt-1 ${inputCls}`}
+          className={`mt-1 ${textCls}`}
         />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
@@ -643,7 +655,7 @@ export function DecisionStep({ kase, attempt, update, readOnly }: StepProps) {
             disabled={readOnly}
             value={d.risks}
             onChange={(e) => set({ risks: e.target.value })}
-            className={`mt-1 ${inputCls}`}
+            className={`mt-1 ${textCls}`}
           />
         </div>
         <div>
@@ -657,7 +669,7 @@ export function DecisionStep({ kase, attempt, update, readOnly }: StepProps) {
             disabled={readOnly}
             value={d.nextSteps}
             onChange={(e) => set({ nextSteps: e.target.value })}
-            className={`mt-1 ${inputCls}`}
+            className={`mt-1 ${textCls}`}
           />
         </div>
       </div>

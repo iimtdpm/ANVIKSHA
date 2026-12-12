@@ -106,7 +106,7 @@ export function EvidenceRoom({
                     >
                       {q.exhibitId}
                     </button>
-                    <q>{q.text}</q>
+                    {/^["“‘']/.test(q.text) ? <span>{q.text}</span> : <q>{q.text}</q>}
                   </li>
                 ))}
               </ol>

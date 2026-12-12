@@ -467,7 +467,7 @@ function ClaimReview({ kase, claims }: { kase: Case; claims: ScoredClaim[] }) {
         <table className="w-full min-w-[760px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-rule text-xs text-muted">
-              <th scope="col" className="p-3">
+              <th scope="col" className="min-w-[15rem] p-3">
                 Claim
               </th>
               <th scope="col" className="p-3">

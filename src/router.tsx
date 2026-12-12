@@ -19,7 +19,12 @@ import {
 } from './routes/lazy';
 
 const page = (el: ReactNode) => (
-  <Suspense fallback={<p className="container-content py-16 text-sm text-ink-soft">Loading…</p>}>
+  <Suspense
+    fallback={
+      // Full height, so the footer does not jump up and back down while a page loads (layout shift).
+      <p className="container-content min-h-[100svh] py-16 text-sm text-ink-soft">Loading…</p>
+    }
+  >
     {el}
   </Suspense>
 );

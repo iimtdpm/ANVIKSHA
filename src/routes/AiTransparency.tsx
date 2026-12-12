@@ -31,7 +31,10 @@ export default function AiTransparency() {
               The Evidence Room answers by deterministic keyword retrieval over the exhibits, quoting them
               word for word.
             </li>
-            <li>Pushback lines come from the approved case file.</li>
+            <li>
+              Pushback lines are written into the case file in advance. In the sample case, eight of them are
+              drafts awaiting faculty review, and the Pushback step labels them as drafts.
+            </li>
             <li>Feedback on the report is written by fixed rules from the answer key and the diagnostics.</li>
             <li>The 45 assisted points are marked by faculty in the dashboard; nothing pre-fills them.</li>
             <li>

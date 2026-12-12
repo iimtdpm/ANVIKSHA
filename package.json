@@ -18,14 +18,15 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --project=e2e",
     "test:a11y": "playwright test --project=a11y",
-    "test:prod": "playwright test",
+    "test:prod": "playwright test --project=e2e --project=a11y",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -b --noEmit",
     "fonts:subset": "bash scripts/subset-deva.sh",
     "case:review": "node scripts/render-case.mjs src/content/cases/drafts/koravali-weavers.draft.json docs/cases/koravali-weavers-DRAFT.md",
     "format": "prettier --write .",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run build:single && playwright test --project=e2e --project=a11y --project=offline",
-    "test:offline": "npm run build:single && playwright test --project=offline"
+    "test:offline": "npm run build:single && playwright test --project=offline",
+    "qa:screenshots": "playwright test --project=visual"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "5.3.1",
@@ -47,7 +48,6 @@
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
-    "@testing-library/user-event": "14.6.15",
     "@types/node": "22.20.8",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

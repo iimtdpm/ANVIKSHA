@@ -17,3 +17,4 @@ qa/lighthouse/
 
 # Source dossier and engine inputs: private, never committed (the repository is public)
 inputs/
+qa/screenshots/

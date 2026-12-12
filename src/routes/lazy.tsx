@@ -1,9 +1,10 @@
 import { lazy } from 'react';
+import { loadPlay, loadReport } from './loaders';
 
 // Everything past the landing page loads on demand, so the first page stays small.
-export const Play = lazy(() => import('./Play'));
-export const Review = lazy(() => import('./Play').then((m) => ({ default: m.Review })));
-export const Report = lazy(() => import('./Report'));
+export const Play = lazy(loadPlay);
+export const Review = lazy(() => loadPlay().then((m) => ({ default: m.Review })));
+export const Report = lazy(loadReport);
 export const About = lazy(() => import('./About'));
 export const TeachingNote = lazy(() => import('./TeachingNote'));
 export const AiTransparency = lazy(() => import('./AiTransparency'));

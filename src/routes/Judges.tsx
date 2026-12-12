@@ -54,7 +54,7 @@ const STEPS: Step[] = [
   {
     n: 5,
     title: 'The debrief dashboard',
-    text: 'A SIMULATED class of 40 in Debrief mode on claim C4, the claim that fooled most of the class.',
+    text: 'A SIMULATED class of 40 in Debrief mode on claim C4, the claim the simulated class got right least often.',
     to: `/dashboard/${SAMPLE_CASE_ID}?data=simulated&debrief=C4`,
     cta: 'Show me the dashboard',
     facultyOnly: true,

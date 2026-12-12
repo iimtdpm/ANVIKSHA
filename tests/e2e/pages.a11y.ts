@@ -55,3 +55,26 @@ for (const route of FACULTY) {
     await scan(page);
   });
 }
+
+// Phone width: data tables become cards, the header stacks and Debrief mode wraps its controls.
+const PHONE = ['/', '/about', '/teaching-note', '/ai-transparency', '/report/demo-realistic'];
+test.describe('390 px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  for (const route of PHONE) {
+    test(`axe at 390 px: ${route}`, async ({ page }) => {
+      await page.goto(route);
+      await scan(page);
+    });
+  }
+  test('axe at 390 px: Debrief mode', async ({ page }) => {
+    await page.addInitScript(() => sessionStorage.setItem('anviksha:v1:faculty-unlocked', '1'));
+    await page.goto('/dashboard/sahyadri-valley-fpo?data=simulated&debrief=C4');
+    await page.getByRole('button', { name: 'Reveal the key' }).click();
+    await scan(page);
+    // Every control of the dialog fits on screen.
+    for (const name of ['Previous', 'Next', 'Close debrief']) {
+      const box = (await page.getByRole('button', { name, exact: true }).boundingBox())!;
+      expect(box.x + box.width).toBeLessThanOrEqual(390);
+    }
+  });
+});
