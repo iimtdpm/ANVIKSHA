@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-// Provisional case schema: the brief §9.1 extensions plus engine fields under provisional names.
-// When inputs/kasauti-scoring/sample-case.json is available, the engine fields are mapped here (QUESTIONS.md B8).
+// Case schema: the engine's answer-key fields (dossier §16.2) plus the brief §9.1 extensions. The engine reads only
+// the key fields and ignores the rest.
 
 export const CATEGORY_IDS = ['Verified', 'Contradicted', 'Unsupported', 'Misleading', 'Contested'] as const;
 export const CategoryId = z.enum(CATEGORY_IDS);
@@ -29,23 +29,33 @@ export const ClaimSchema = z.object({
     defend_sound: z.string().optional(),
     draft: z.boolean().optional(),
   }),
+  decisive_detail: z.string().optional(),
   approved_by: z.string().nullable().optional(),
+  approved_at: z.string().nullable().optional(),
 });
 
 export const CaseSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
-  status: z.enum(['draft', 'published']),
+  // sample: bundled demonstration case, playable with an "pending verification" badge; draft: not playable;
+  // published: passed validateKey with every claim approved (Studio).
+  status: z.enum(['draft', 'sample', 'published']),
   illustrative: z.boolean(),
   verified: z.boolean(),
   hidden_from_judge_mode: z.boolean().optional(),
+  notice_md: z.string().optional(),
+  source_note: z.string().optional(),
+  draft_note: z.string().optional(),
+  updated_at: z.string().optional(),
   brief: z.object({ question: z.string(), role: z.string(), context_md: z.string() }),
   decision_options: z.array(z.string()).min(2),
   sources: z.array(ExhibitSchema).min(1),
   memo_md: z.string().min(1),
   claims: z.array(ClaimSchema).min(1),
   focus_claims: z.array(ClaimId),
-  omissions: z.array(z.object({ id: z.string(), text: z.string(), sources: z.array(ExhibitId) })),
+  omissions: z.array(
+    z.object({ id: z.string(), title: z.string().optional(), text: z.string(), sources: z.array(ExhibitId) }),
+  ),
 });
 
 export type Exhibit = z.infer<typeof ExhibitSchema>;

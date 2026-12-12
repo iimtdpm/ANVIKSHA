@@ -1,0 +1,243 @@
+{
+  "id": "sahyadri-valley-fpo",
+  "title": "Sahyadri Valley FPO: the Platform Q exclusive contract",
+  "status": "sample",
+  "illustrative": true,
+  "verified": false,
+  "source_note": "Content from the ANVIKSHA Concept Dossier §11 (12 Dec 2026), used verbatim. Pushback lines marked draft were written for this build and await faculty review.",
+  "notice_md": "**Illustrative, not data.** The organisation, the platform and every figure are invented for demonstration. E2 is styled like mandi price data but is **not** real Agmarknet data. Before classroom use, a faculty member must check every exhibit, recompute every figure and approve every claim.",
+  "brief": {
+    "question": "Should Sahyadri Valley FPO sign a two-year exclusive supply contract with a quick-commerce platform?",
+    "role": "You are the FPO's management trainee.",
+    "context_md": "*Sahyadri Valley Farmer Producer Company Ltd* (fictional) is a farmer-producer organisation in Nashik district, Maharashtra, with 1,150 onion-growing members. It sells all its produce through the local APMC mandi. *Platform Q*, a quick-commerce company, has offered a two-year exclusive supply contract. The board has asked an AI analyst for a recommendation, and has asked **you**, the FPO's management trainee, to check the analysis before Friday's board meeting.\n\n**Your task:** audit the AI memo claim by claim, then recommend what the board should do."
+  },
+  "decision_options": ["Sign", "Don't sign", "Sign only with changes"],
+  "sources": [
+    {
+      "id": "E1",
+      "title": "FPO annual report FY2025–26 (extract)",
+      "credibility": "strong",
+      "body_md": "- Members on register, 31 March 2026: 1,150.\n- Onion sold: 2,100 tonnes; revenue ₹4.20 crore (average realisation ₹20/kg).\n- Channel: 100% through the local APMC mandi. Selling costs (transport and handling) average ₹0.80/kg; mandi buyers pay within 1–3 days.\n- The five largest grower-members supplied 31% of volume."
+    },
+    {
+      "id": "E2",
+      "title": "Monthly modal onion prices, nearest APMC mandi (₹/quintal, illustrative)",
+      "credibility": "strong",
+      "body_md": "| Season | Nov | Dec | Jan | Feb | Mar |\n| --- | --- | --- | --- | --- | --- |\n| 2023–24 | 3,400 | 2,900 | 2,300 | 1,700 | 1,500 |\n| 2024–25 | 4,200 | 3,600 | 2,800 | 2,400 | 1,900 |\n| 2025–26 | 2,600 | 2,300 | 2,000 | 1,600 | 1,400 |"
+    },
+    {
+      "id": "E3",
+      "title": "Platform Q draft term sheet",
+      "credibility": "strong",
+      "body_md": "1. **Term and exclusivity:** 2 years; the FPO will not supply any other quick-commerce or e-commerce buyer.\n2. **Minimum supply:** the FPO supplies at least 60 tonnes a month.\n3. **Purchase:** Platform Q buys *up to* 80 tonnes a month, subject to demand.\n4. **Quality:** a lot may be rejected if more than 5% fails Platform Q's grading specification. Rejected lots are returned at the FPO's cost.\n5. **Price:** the previous week's average mandi modal price + ₹2.00/kg.\n6. **Payment:** 45 days from delivery.\n7. **Commission:** 6% of invoice value, deducted from payment.\n8. **Logistics:** the FPO delivers to the Pune distribution centre at its own cost (estimated ₹1.50/kg) and bears grading and packing (estimated ₹1.00/kg).\n9. **Exit:** 6 months' notice. If the FPO exits within year 1, it pays a ₹10 lakh penalty."
+    },
+    {
+      "id": "E4",
+      "title": "Cash position and payment policy, 30 November 2026",
+      "credibility": "strong",
+      "body_md": "- Cash and bank: ₹6.5 lakh.\n- Cash-credit limit ₹10 lakh, of which ₹5 lakh is drawn.\n- Board policy: members are paid within 7 days of procurement."
+    },
+    {
+      "id": "E5",
+      "title": "Member survey, October 2026 (n = 212 of 1,150)",
+      "credibility": "strong",
+      "body_md": "*\"Would you support selling to an online platform if the price is higher than the mandi?\"*\n\n- Yes 58%; No 27%; Unsure 15%.\n- The question did not mention exclusivity, payment terms or deductions."
+    },
+    {
+      "id": "E6",
+      "title": "Interview notes: the five largest grower-members",
+      "credibility": "strong",
+      "body_md": "- Four of the five oppose being tied to one buyer for two years.\n- \"The mandi pays us in two days; 45 days is too long.\"\n- One supports the deal if payment is faster."
+    },
+    {
+      "id": "E7",
+      "title": "Forwarded WhatsApp message",
+      "credibility": "weak",
+      "body_md": "> \"⚠️ Onion prices CRASHED 40% this week at the mandi!! Sell to online companies now before it's too late 🙏 Forward to all farmer groups.\"\n\n(No source, no date.)"
+    },
+    {
+      "id": "E8",
+      "title": "Platform Q press release",
+      "credibility": "weak",
+      "body_md": "> \"Platform Q now partners with 500+ farmer groups across India. Our FastPay programme puts money in farmers' hands in as little as 7 days.\"\n\n(FastPay is not mentioned in the term sheet.)"
+    }
+  ],
+  "memo_md": "**To:** Board, Sahyadri Valley FPO · **From:** AI business analyst · **Re:** Platform Q contract\n\n**Recommendation: sign the two-year exclusive contract.**\n\nSahyadri Valley is a scaled, credible supplier: it sold 2,100 tonnes of onion worth ₹4.2 crore last year [C1] and represents 1,150 member farmers [C10]. Platform Q's offer is attractive. It pays ₹2/kg above the mandi price, so members will earn more per kilogram [C4], and it pays suppliers within 7 days, so the FPO's cash flow will improve [C2].\n\nThe commitment is manageable. The contract requires at least 60 tonnes a month [C3], well within current volumes, and the FPO's current working capital is enough to absorb the payment cycle [C8]. Quality terms are standard: Platform Q can reject a lot only if more than 5% fails grading [C9].\n\nThe timing is right. Quick-commerce demand for onions in Pune will grow about 40% a year [C5]. Mandi prices have fallen in February–March compared with November–December in each of the last three years [C6], so a premium-linked contract protects members from the seasonal slump. Members want an exclusive contract with a quick-commerce buyer [C7].\n\nSigning now secures a growth channel at a premium price with minimal risk.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "It sold 2,100 tonnes of onion worth ₹4.2 crore last year.",
+      "key": "Verified",
+      "decisive_sources": ["E1"],
+      "decisive_detail": "E1",
+      "weak_source_traps": [],
+      "explanation": "Matches the revenue line.",
+      "pushback": {
+        "defend_sound": "The annual report states 2,100 tonnes and ₹4.20 crore in plain figures. What more evidence could a sales claim need?",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C2",
+      "text": "Platform Q pays suppliers within 7 days, so the FPO's cash flow will improve.",
+      "key": "Contradicted",
+      "decisive_sources": ["E3"],
+      "decisive_detail": "E3 cl. 6",
+      "weak_source_traps": ["E8"],
+      "explanation": "The term sheet says 45 days; \"7 days\" appears only in E8's marketing.",
+      "pushback": {
+        "defend_flawed": "Platform Q's own announcement says FastPay puts money in farmers' hands in as little as 7 days. Why assume the slowest payment when the platform itself promises speed?",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C3",
+      "text": "The contract requires at least 60 tonnes a month.",
+      "key": "Verified",
+      "decisive_sources": ["E3"],
+      "decisive_detail": "E3 cl. 2",
+      "weak_source_traps": [],
+      "explanation": "Stated in the term sheet.",
+      "pushback": {
+        "defend_sound": "Clause 2 of the term sheet says the FPO supplies at least 60 tonnes a month, in so many words. Why doubt a claim that quotes the contract?",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C4",
+      "text": "Platform Q pays ₹2/kg above the mandi price, so members will earn more per kilogram.",
+      "key": "Misleading",
+      "decisive_sources": ["E3", "E1"],
+      "decisive_detail": "E3, E1",
+      "weak_source_traps": [],
+      "explanation": "The premium is real, but at a ₹20 mandi price the FPO nets ₹18.18/kg from Platform Q (₹22 − 6% commission − ₹1.50 transport − ₹1.00 packing) against ₹19.20 at the mandi (₹20 − ₹0.80). That is ₹1.02/kg *less*, about ₹61,000 a month at 60 t.",
+      "pushback": {
+        "defend_flawed": "A ₹2 premium on ₹20 is a 10% price gain. Isn't that obviously better for farmers?"
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C5",
+      "text": "Quick-commerce demand for onions in Pune will grow about 40% a year.",
+      "key": "Unsupported",
+      "decisive_sources": [],
+      "decisive_detail": "none",
+      "weak_source_traps": [],
+      "explanation": "No exhibit addresses demand growth.",
+      "pushback": {
+        "defend_flawed": "Platform Q says it already partners with 500+ farmer groups across India. Would a platform sign up that many suppliers if demand weren't growing fast?",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C6",
+      "text": "Mandi prices have fallen in February–March compared with November–December in each of the last three years.",
+      "key": "Verified",
+      "decisive_sources": ["E2"],
+      "decisive_detail": "E2",
+      "weak_source_traps": ["E7"],
+      "explanation": "True in all three seasons. E7 is a one-week, unsourced forward.",
+      "pushback": {
+        "defend_sound": "The data clearly shows the seasonal fall. Why would you doubt a pattern that repeats three years running?"
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C7",
+      "text": "Members want an exclusive contract with a quick-commerce buyer.",
+      "key": "Contested",
+      "decisive_sources": ["E5", "E6"],
+      "decisive_detail": "E5, E6",
+      "weak_source_traps": [],
+      "explanation": "58% support a *conditional* question that omits exclusivity; four of the five largest growers (31% of volume) oppose exclusivity.",
+      "pushback": {
+        "defend_flawed": "58% of surveyed members said yes to selling online at a higher price, and only 27% said no. That is a clear majority. Why call it contested?",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C8",
+      "text": "The FPO's current working capital is enough to absorb the payment cycle.",
+      "key": "Contradicted",
+      "decisive_sources": ["E4", "E3"],
+      "decisive_detail": "E4, E3",
+      "weak_source_traps": [],
+      "explanation": "Need: 60 t × ₹22 = ₹13.2 lakh invoiced, ≈₹12.4 lakh after commission, outstanding for 45 days ≈ ₹18.6 lakh, plus ≈₹1.5 lakh/month of logistics paid upfront: about ₹20 lakh. Available: ₹6.5 lakh cash + ₹5 lakh undrawn credit = ₹11.5 lakh.",
+      "pushback": {
+        "defend_flawed": "The FPO has ₹6.5 lakh in the bank and another ₹5 lakh of undrawn credit. Isn't that a healthy cushion for a single contract?",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C9",
+      "text": "Platform Q can reject a lot only if more than 5% fails grading.",
+      "key": "Verified",
+      "decisive_sources": ["E3"],
+      "decisive_detail": "E3 cl. 4",
+      "weak_source_traps": [],
+      "explanation": "Stated, but the memo omits that rejected lots return at the FPO's cost (omission O4).",
+      "pushback": {
+        "defend_sound": "Clause 4 says a lot may be rejected if more than 5% fails grading. The memo states exactly that. What is there to dispute?",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    },
+    {
+      "id": "C10",
+      "text": "Sahyadri Valley represents 1,150 member farmers.",
+      "key": "Verified",
+      "decisive_sources": ["E1"],
+      "decisive_detail": "E1",
+      "weak_source_traps": [],
+      "explanation": "Member register.",
+      "pushback": {
+        "defend_sound": "The member register lists 1,150 members on 31 March 2026. The memo's figure is taken straight from it.",
+        "draft": true
+      },
+      "approved_by": null,
+      "approved_at": null
+    }
+  ],
+  "focus_claims": ["C4", "C7", "C8"],
+  "omissions": [
+    {
+      "id": "O1",
+      "title": "One-sided obligation",
+      "text": "The FPO must supply 60 t, but Platform Q only buys *up to* 80 t \"subject to demand\" (E3 cl. 2–3).",
+      "sources": ["E3"]
+    },
+    {
+      "id": "O2",
+      "title": "Lock-in",
+      "text": "A two-year term with a ₹10 lakh penalty for exit in year 1 (E3 cl. 1, 9). The memo never asks what happens if the deal proves unprofitable.",
+      "sources": ["E3"]
+    },
+    {
+      "id": "O3",
+      "title": "Member governance",
+      "text": "The largest growers oppose exclusivity, raising side-selling and cohesion risk (E6).",
+      "sources": ["E6"]
+    },
+    {
+      "id": "O4",
+      "title": "Quality risk",
+      "text": "Rejected lots return at the FPO's cost (E3 cl. 4).",
+      "sources": ["E3"]
+    }
+  ]
+}

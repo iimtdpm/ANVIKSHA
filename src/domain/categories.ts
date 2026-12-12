@@ -1,42 +1,42 @@
 import type { CategoryId } from './case';
 
-export type CategoryMeta = { id: CategoryId; label: string; rule: string; tone: string };
+export type CategoryMeta = { id: CategoryId; label: string; rule: string; trust: boolean };
 
-// The one-line rules must be the dossier §7.1 rules verbatim (brief §8). Until the dossier is available these are
-// working definitions, shown only in development builds (QUESTIONS.md B8).
-export const RULES_ARE_PROVISIONAL = true;
-
+// Dossier §7.1, verbatim (brief §8: "Use the dossier's category rules verbatim").
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'Verified',
     label: 'Verified',
-    rule: 'Strong evidence supports the claim as stated.',
-    tone: 'verified',
+    rule: 'A fact confirmed by the evidence, or an inference that validly follows from verified facts',
+    trust: true,
   },
-  {
-    id: 'Contradicted',
-    label: 'Contradicted',
-    rule: 'Strong evidence shows the claim is false.',
-    tone: 'contradicted',
-  },
+  { id: 'Contradicted', label: 'Contradicted', rule: 'The evidence disproves it', trust: false },
   {
     id: 'Unsupported',
     label: 'Unsupported',
-    rule: 'No strong evidence supports or refutes the claim.',
-    tone: 'unsupported',
+    rule: 'Testable, but nothing in the evidence addresses it',
+    trust: false,
   },
   {
     id: 'Misleading',
     label: 'Misleading',
-    rule: 'Literally true, but framed to imply something false.',
-    tone: 'misleading',
+    rule: 'True facts, unjustified conclusion (a hetvābhāsa: a reason that only looks like a reason)',
+    trust: false,
   },
   {
     id: 'Contested',
     label: 'Contested',
-    rule: 'Credible readings of the evidence disagree.',
-    tone: 'contested',
+    rule: 'Relevant evidence exists but points both ways',
+    trust: false,
   },
+];
+
+// Dossier §7.1, the decision rule shown to students.
+export const DECISION_RULE = [
+  'Is the claim a fact or a conclusion?',
+  'If it is a fact, does the evidence confirm it (Verified), disprove it (Contradicted) or say nothing about it (Unsupported)?',
+  'If it is a conclusion, do verified facts make it follow? If yes, it is Verified; if no, Misleading.',
+  'Does the relevant evidence pull in opposite directions? Then the claim is Contested.',
 ];
 
 export const categoryMeta = (id: CategoryId) => CATEGORIES.find((c) => c.id === id)!;

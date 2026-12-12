@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Check, Clock, Send } from 'lucide-react';
-import { getCase } from '../content/cases';
+import { getBundledCase } from '../content/cases';
 import { useAttempts } from '../state/attempts';
 import { STEPS, canAdvance, canSubmit } from '../domain/attempt';
 import { selectPushback } from '../domain/pushback';
@@ -48,7 +48,7 @@ function Elapsed({ since }: { since: string }) {
 
 export default function Play() {
   const { caseId } = useParams();
-  const kase = getCase(caseId);
+  const kase = getBundledCase(caseId);
   const start = useAttempts((s) => s.start);
   const updateStore = useAttempts((s) => s.update);
   const startNew = useAttempts((s) => s.startNew);

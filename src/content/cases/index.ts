@@ -1,12 +1,10 @@
-import { CaseSchema, type Case } from '../../domain/case';
-import koravali from './drafts/koravali-weavers.draft.json';
+import type { Case } from '../../domain/case';
+import sahyadri from './sahyadri-valley-fpo.json';
 
-// Published cases ship in every build. The sample case (Sahyadri Valley FPO) joins this list once inputs/ arrive.
-const PUBLISHED: Case[] = [];
-
-// Draft cases are compiled into development and `features` builds only; the production bundle never contains them.
-const DRAFTS: Case[] = __FEATURES_PREVIEW__ ? [CaseSchema.parse(koravali)] : [];
-
-export const CASES: Case[] = [...PUBLISHED, ...DRAFTS];
-export const getCase = (id: string | undefined) => CASES.find((c) => c.id === id);
-export const defaultCaseId = () => CASES[0]?.id;
+// The bundled sample case (dossier §11). It is validated against CaseSchema in tests rather than at runtime, which
+// keeps the schema library out of the student-facing bundle.
+export const SAMPLE_CASE = sahyadri as unknown as Case;
+export const SAMPLE_CASE_ID = SAMPLE_CASE.id;
+export const BUNDLED_CASES: Case[] = [SAMPLE_CASE];
+export const getBundledCase = (id: string | undefined) => BUNDLED_CASES.find((c) => c.id === id);
+export const defaultCaseId = () => SAMPLE_CASE_ID;

@@ -10,6 +10,9 @@ function attempt(): Attempt {
   return {
     id: 'a',
     caseId: kase.id,
+    classCode: 'TEST',
+    alias: 'Student 1',
+    reflection: '',
     createdAt: '',
     updatedAt: '',
     step: 0,

@@ -9,3 +9,4 @@ dashboard.html
 .env.*
 !.env.example
 *.log
+inputs

@@ -1,13 +1,25 @@
 import { useId, useState } from 'react';
-import { CATEGORIES, RULES_ARE_PROVISIONAL } from '../../domain/categories';
+import { CATEGORIES, DECISION_RULE } from '../../domain/categories';
 import type { CategoryId } from '../../domain/case';
 import { CategoryIcon } from './CategoryIcon';
 import { TONE_SELECTED, TONE_TEXT } from './categoryTones';
 
-type Props = { value?: CategoryId; onChange: (v: CategoryId) => void; disabled?: boolean; legend?: string };
+type Props = {
+  value?: CategoryId;
+  onChange: (v: CategoryId) => void;
+  disabled?: boolean;
+  legend?: string;
+  helper?: boolean;
+};
 
 // Native radios in a fieldset: arrow keys move between options; icon + label + rule, so colour is never the only cue.
-export function CategoryPicker({ value, onChange, disabled, legend = 'Your judgement' }: Props) {
+export function CategoryPicker({
+  value,
+  onChange,
+  disabled,
+  legend = 'Your judgement',
+  helper = false,
+}: Props) {
   const name = useId();
   const [hint, setHint] = useState<CategoryId | undefined>(undefined);
   const shown = CATEGORIES.find((c) => c.id === (hint ?? value));
@@ -55,12 +67,21 @@ export function CategoryPicker({ value, onChange, disabled, legend = 'Your judge
         {shown ? (
           <>
             <strong>{shown.label}:</strong> {shown.rule}
-            {RULES_ARE_PROVISIONAL && <span className="text-muted"> (working definition)</span>}
           </>
         ) : (
           'Hover over or focus a category to see its rule.'
         )}
       </p>
+      {helper && (
+        <details className="mt-1 rounded-lg border border-rule bg-parchment/60 px-3 py-2 text-xs">
+          <summary className="min-h-11 cursor-pointer content-center font-semibold">How to decide</summary>
+          <ol className="mt-1 list-decimal space-y-1 pb-1 pl-5">
+            {DECISION_RULE.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </details>
+      )}
     </fieldset>
   );
 }
