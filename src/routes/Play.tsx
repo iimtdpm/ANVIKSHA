@@ -6,6 +6,7 @@ import { useAttempts, type Attempt } from '../state/attempts';
 import { useAttempt } from '../state/useAttempt';
 import type { Case } from '../domain/case';
 import { usePageTitle } from '../lib/usePageTitle';
+import { Loading } from '../components/layout/Loading';
 import { STEPS, canAdvance, canSubmit } from '../domain/attempt';
 import { selectPushback } from '../domain/pushback';
 import { Badge } from '../components/ui/Badge';
@@ -78,7 +79,8 @@ export default function Play() {
     if (kase) start(kase.id);
   }, [kase, start]);
   if (!kase) return <CaseNotFound />;
-  if (!attempt) return null;
+  // The attempt is created in the effect above; hold the page's height until it exists.
+  if (!attempt) return <Loading />;
   return <Inquiry kase={kase} attempt={attempt} />;
 }
 

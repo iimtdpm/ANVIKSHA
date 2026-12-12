@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, createHashRouter, type RouteObject } from 'react-router';
 import { AppShell } from './components/layout/AppShell';
+import { Loading } from './components/layout/Loading';
 import Home from './routes/Home';
 import NotFound from './routes/NotFound';
 
@@ -18,16 +19,7 @@ import {
   TeachingNote,
 } from './routes/lazy';
 
-const page = (el: ReactNode) => (
-  <Suspense
-    fallback={
-      // Full height, so the footer does not jump up and back down while a page loads (layout shift).
-      <p className="container-content min-h-[100svh] py-16 text-sm text-ink-soft">Loading…</p>
-    }
-  >
-    {el}
-  </Suspense>
-);
+const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>;
 
 const routes: RouteObject[] = [
   {
