@@ -11,7 +11,7 @@
 - [ ] **Server-side faculty accounts** - the passcode is a demo gate (B13)
 
 ## Done
-- [x] ~~Phase 8 — Deploy: production smoke test 45/45; Lighthouse ≥ 97 on / and /play, both presets~~ (2026-12-12)
+- [x] ~~Phase 8 — Deploy: production smoke test 45/45; Lighthouse ≥ 97 on / and /play, both presets (redeployed after the CLS fix)~~ (2026-12-12)
 - [x] ~~Phase 7 — Offline tests, visual QA at 3 widths, security grep, docs~~ (2026-12-12)
 - [x] ~~Phase 5 — Case Studio with publish gate; dashboard, Debrief mode, marking queue~~ (2026-12-12)
 - [x] ~~Phase 4 — Landing, About, teaching note, AI transparency, concept note, judge tour~~ (2026-12-12)

@@ -163,3 +163,11 @@ The concept dossier (.docx) attached, with: "From now on wards, I want you to co
 - **Production smoke test:** 45 of 45 pass (every e2e flow, including the full student loop, the publish gate, the SIMULATED dashboard, the judge tour and Reset, plus axe on every page).
 - **Lighthouse on production:** 100/100/100/100 on `/` (desktop and mobile); 99 and 97 Performance on `/play` (desktop, mobile) with 100 on the other three. Details in `qa/lighthouse.md`.
 - `npm run check` before the deploy: typecheck, lint, 102 unit tests, both builds, 47 Playwright tests (20 e2e, 25 axe, 2 offline) — all pass.
+
+### After "Continue and deploy my project"
+
+- **Fixed:** the `/play` desktop layout shift (CLS 0.08). Cause: on a first visit Play returned nothing for one frame while it created the attempt, so the footer jumped up into view and back down. Play and the route fallback now share a full-height `Loading` placeholder.
+- `npm run check`: all pass (102 unit, 47 Playwright).
+- **Redeployed** from the latest commit; production serves the same entry bundle as the local build.
+- **Production smoke test:** 45 of 45 pass.
+- **Lighthouse on production:** `/` 100/100/100/100 (desktop and mobile); `/play` 100/100/100/100 desktop (CLS 0) and 97/100/100/100 mobile (LCP 2.4 s).
