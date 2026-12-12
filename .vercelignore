@@ -10,3 +10,5 @@ dashboard.html
 !.env.example
 *.log
 inputs
+qa/screenshots
+qa/lighthouse

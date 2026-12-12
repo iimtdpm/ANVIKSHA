@@ -32,7 +32,8 @@ ANVIKSHA (अन्वीक्षा): a web app where management students audi
 
 ## Environment notes (cloud session)
 
-- Inputs folder was NOT in the repo or Google Drive on 2026-12-12; dossier lives on the user's PC (OneDrive).
+- The dossier was attached on 2026-12-12 and lives in `inputs/` (git- and Vercel-ignored: the repo is PUBLIC, never commit it). The `kasauti-scoring/` folder never arrived: engine and simulator are reconstructions (QUESTIONS.md B9, B10).
+- Visual QA: `npm run build && npm run qa:screenshots` (57 images in qa/screenshots/, not committed). Wait for any earlier `vite preview` to exit before a new Playwright run (Vite lock).
 - Cloud environment "ANVIKSHA" allows api.vercel.com, vercel.com and anviksha-azure.vercel.app; a Vercel token is injected by the proxy for api.vercel.com (use `--token proxyinjected`). Source Register hosts (e.g. arxiv.org) are still blocked → link check cannot run here yet.
 - Production: https://anviksha-azure.vercel.app (Vercel project `anviksha`). Deploy: `VERCEL_TELEMETRY_DISABLED=1 npx -y vercel@69.1.0 deploy --prod --yes --token proxyinjected`. Smoke test: `PLAYWRIGHT_BASE_URL=https://anviksha-azure.vercel.app npm run test:prod`.
 - Playwright pinned to 1.63.0 to match the preinstalled Chromium (build 1243).

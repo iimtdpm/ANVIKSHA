@@ -1,6 +1,6 @@
 # ANVIKSHA — build plan
 
-Status on 2026-12-12: **provisional.** Written from the build brief alone, because the `inputs/` folder (engine, sample case, dossier) is not yet available to this session — see QUESTIONS.md B1. Sections that depend on the inputs are marked _(pending inputs)_ and will be revised once they are read in full.
+Status at the end of 2026-12-12: **phases 0–5, 7 and 8 done; phase 6 (Live AI) skipped** because `LLM_PROVIDER = none`. This plan was first written from the brief alone, before the dossier arrived; where it differs from the code, the code and ARCHITECTURE.md are current. Open items are in QUESTIONS.md.
 
 ## 1. Stack (as decided in the brief, with pinned exceptions)
 

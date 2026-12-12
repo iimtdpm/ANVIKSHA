@@ -1,25 +1,22 @@
 # Tasks
 
-## Active
-- [ ] **Phase 1 — Foundation** - scaffold, tokens, fonts, layout shell, nav, footer (engine import + ported tests blocked on inputs/)
-
 ## Waiting On
-- [ ] **Human review of the draft second case** - docs/cases/koravali-weavers-DRAFT.md; QUESTIONS.md B8; since 2026-12-12
-- [ ] **inputs/ folder from Anuranjan** - kasauti-scoring.js, sample-case.json, test-scoring.mjs, simulate-class.mjs, README.md, dossier .md/.docx; since 2026-12-12
-- [ ] **Answers to QUESTIONS.md** - B1 inputs, B5 confirmations, B6 source checks (S2, S3, S4 title), B7 Sahyadri name; since 2026-12-12
+- [ ] **Original engine folder** - `kasauti-scoring/` (engine, test-scoring.mjs, simulate-class.mjs, sample-case.json); engine and simulator are reconstructions until then (QUESTIONS.md B9, B10); since 2026-12-12
+- [ ] **Source checks by a person** - S2, S3, S5–S23 unverified; their claims stay hidden (QUESTIONS.md B6); since 2026-12-12
+- [ ] **Faculty review** - sample answer key (CASE_VERIFIED = no), eight draft pushback lines (B11), Koravali draft (B8); since 2026-12-12
+- [ ] **Confirmations** - institution, track, Kautilya verse (B5); "Sahyadri Valley" name (B7); category colours (B12); since 2026-12-12
 
 ## Someday
-- [ ] **Phase 2 — Case data** - extended case JSON from dossier §11, C4/C8 arithmetic test, demo attempt, simulated class
-- [ ] **Phase 3 — Student loop and report** - §7.2 loop built and tested on the draft case (features build only); §7.3 report and case 1 blocked on inputs/
-- [ ] **Phase 4 — Landing, About, Judge tour** - §7.1, §7.6, Source Register
-- [ ] **Phase 5 — Studio and dashboard** - §7.4, §7.5, publish gate, assisted-score queue
-- [ ] **Phase 6 — Live AI** - skipped while LLM_PROVIDER = none
-- [ ] **Phase 7 — Polish and QA** - visual QA, Lighthouse, single-file build, security
-- [ ] **Phase 8 — Deploy** - foundation live at https://anviksha-azure.vercel.app; redeploy + full smoke test once the student loop exists
+- [ ] **Phase 6 — Live AI** - only if a provider and key are configured (brief §7.7)
+- [ ] **Server-side faculty accounts** - the passcode is a demo gate (B13)
 
 ## Done
-- [x] ~~Student Inquiry Loop UI, all nine steps, on the draft case; hidden from production; 4 browser tests~~ (2026-12-12)
-- [x] ~~Draft second case (Koravali Weavers) + figure check + tests~~ (2026-12-12)
-- [x] ~~Source Register link check (18/19) and content check of landing statistics~~ (2026-12-12)
-- [x] ~~Evidence cards S1, S4 on landing; S2 held for human check~~ (2026-12-12)
-- [x] ~~First production deploy + Lighthouse 100×4 on / (desktop, mobile)~~ (2026-12-12)
+- [x] ~~Phase 8 — Deploy: production smoke test 45/45; Lighthouse ≥ 97 on / and /play, both presets~~ (2026-12-12)
+- [x] ~~Phase 7 — Offline tests, visual QA at 3 widths, security grep, docs~~ (2026-12-12)
+- [x] ~~Phase 5 — Case Studio with publish gate; dashboard, Debrief mode, marking queue~~ (2026-12-12)
+- [x] ~~Phase 4 — Landing, About, teaching note, AI transparency, concept note, judge tour~~ (2026-12-12)
+- [x] ~~Phase 3 — Student loop scored by the engine; Kasauti Score report~~ (2026-12-12)
+- [x] ~~Phase 2 — Reconstructed engine, sample case, demo attempt, simulated class~~ (2026-12-12)
+- [x] ~~Phase 1 — Foundation~~ (2026-12-12)
+- [x] ~~Draft second case (Koravali Weavers)~~ (2026-12-12)
+- [x] ~~Source Register link check (18/19); S1 and S4 content verified~~ (2026-12-12)

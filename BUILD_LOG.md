@@ -103,3 +103,63 @@ The full build brief, saved verbatim in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF
   7. The nav change pulled Zod into the production bundle (329 kB → 409 kB) because the schema module's top-level calls looked like side effects. Declared `"sideEffects": ["**/*.css"]` in `package.json`; production is back to 329 kB with no Zod. The single-file build still includes its fonts.
   8. Vite 8 refuses a second `vite preview` in one project; the features server uses Vite's own `--bypass-lock` (different folder, different port).
 - **Not redeployed.** Production pages are unchanged except 70 bytes of nav logic that renders nothing while no case is published.
+
+## 2026-12-12 — Session 1, after the dossier arrived: Phases 2–8
+
+### Prompt received
+
+The concept dossier (.docx) attached, with: "From now on wards, I want you to complete everything at once, as per the attached plan Then review the project critically; it should reach all the milestones and requirements, and let me know the outcomes."
+
+### Inputs and a decision about them
+
+- The upload was the dossier only. The `kasauti-scoring/` folder (engine, `test-scoring.mjs`, `simulate-class.mjs`, `sample-case.json`, README) was **not** in it.
+- The dossier was converted to Markdown as `inputs/dossier.md` for reading. **The GitHub repository is public**, so `inputs/` is in `.gitignore` and `.vercelignore`: the dossier is neither committed nor deployed. The app uses the parts the brief names (§11 case content verbatim, §7 rubrics and formulas, §12 examples).
+
+### Phase 2 — Case data (commit 264db0e)
+
+- **Departure from the brief, stated openly:** the brief says to use `kasauti-scoring.js` as is. With the file missing, the engine was **reconstructed** from dossier §7.1–7.7 and marked so in its header (`ENGINE_VERSION = '0.1-reconstructed'`). It reproduces every number the dossier publishes: the five synthetic students (100.0, 72.69, 48.97, 42.5, 37.0) and the realistic student's dimension scores and Brier score. Its SHA-256 is pinned by a test. Each interpretation needed where §7.3 is terse is listed in the file header. QUESTIONS.md B9 asks for the original.
+- Sample case: dossier §11 verbatim. The dossier gives pushback lines for C4 and C6 only; the other eight were written for this build and flagged `draft: true`.
+- Simulated class: the original `simulate-class.mjs` was also missing. The reconstruction reproduces the dossier's §12.2 summary and per-claim table by construction, but its median (63.4) and range (32.0–87.8) differ from the dossier's (60.4; 44.9–77.1). Recorded in the code and in QUESTIONS.md B10.
+
+### Phase 3 — Student loop and report (commit 195dccb)
+
+- Submit opens `/report/:attemptId`, which scores the final labels with `scoreAttempt`. The automatic 55 show at once; the total and level wait for assisted points. The judge demo attempt can be stepped through read-only at `/review/demo-realistic`.
+- The features build was retired. `framer-motion` was unused and removed.
+
+### Phase 4 — Landing, About, Judge tour (commit a2502c6)
+
+- Landing sections, About, teaching note, AI transparency, concept note and the five-step judge tour.
+- **Source gating:** `sources.json` records `contentVerified`; `<Sourced>` renders a claim only when every source it cites is verified. Only S1 and S4 are verified, so the S2 card, "Why the name" (S20–S23) and most About findings are held back, not shown.
+
+### Phase 5 — Studio and dashboard (commit e6886bc)
+
+- Case Studio with the publish gate (`validateKey` plus a named approver on every claim; editing a claim or a cited exhibit withdraws its approval), import and export, and "Draft with AI" loading a pre-generated draft.
+- Dashboard with this browser's attempts or a SIMULATED class of 40 under a sticky banner, a single-hue heatmap, Discuss first, Debrief mode and the assisted-score marking queue.
+- **Problems found and fixed:**
+  1. Zod leaked into the student bundle because `pushback.ts` imported `isSound` from the schema module. Moved `isSound` to `categories.ts`; Zod is now only in Studio chunks.
+  2. The faculty unlock was lost on reload. Now kept in `sessionStorage` for the tab.
+  3. The dashboard overflowed a 390 px screen (the heatmap's grid item had a min-content width of 640 px). Fixed with a `minmax(0, 1fr)` track.
+  4. The SIMULATED banner first said the simulation "reproduces the dossier example"; its median and range do not. Reworded.
+  5. Heatmap mid-range cells measured 4.23:1 behind dark text in axe. Cells in that band now switch to white text, so every figure reaches 4.5:1; a unit test checks contrast across 0–100% and that the ramp never gets lighter as the share grows.
+  6. Judge tour step 1 did not scroll to `#evidence` (lazy pages render after the router's scroll). Added scroll restoration and a hash-scroll hook.
+
+### Phase 6 — Live AI: skipped
+
+`LLM_PROVIDER = none`. No `/api` routes, no model calls. AI_USAGE.md says so.
+
+### Phase 7 — Polish and QA (commit aecaedc)
+
+- **Offline:** a Playwright project completes the loop on the served build with every non-origin request aborted, and from `dist-single/index.html` opened from disk with the network off.
+- **Lighthouse (local):** `/play` mobile first scored 80 (LCP 3.2 s, CLS 0.24 from the footer jumping while the lazy page loaded). A full-height loading placeholder and an early chunk preload brought it to 92 locally; a font preload made no measurable difference; bundling Play into the entry made it worse (73) and was reverted.
+- **Visual QA:** every route captured at 1440, 1024 and 390 px (`npm run qa:screenshots`) and reviewed. Eight problems fixed and re-checked; the list is in `qa/visual-qa.md`.
+- **Honesty fix found during the docs pass:** the AI transparency page said pushback lines "come from the approved case file". The sample case is not faculty-approved and eight of its lines are drafts. The page now says so, and the Pushback step labels draft lines for students.
+- **Source verification:** a scripted read of the remaining Source Register pages was stopped by Claude Code's permission classifier. I did not retry it another way. S2, S3 and S5–S23 stay unverified and their claims stay hidden (QUESTIONS.md B6).
+- **Security and hygiene:** no key patterns in `dist` or `dist-single`; no `dangerouslySetInnerHTML`; raw HTML off in Markdown; CSP and security headers in `vercel.json`. `npm audit`: 0 vulnerabilities. The one `todo` string in the bundle is inside the engine's placeholder-name filter (`isNamedApprover` rejects names such as "TBD" or "todo"), not a TODO marker; the engine is pinned, so it stays. `@testing-library/user-event` was unused and removed.
+- **Problem and fix:** two Playwright runs started back to back sometimes failed with Vite's "Found another Vite preview process" lock, because the first run's server had not exited. Wait for it to exit before starting the next run.
+
+### Phase 8 — Deploy
+
+- Deployed to https://anviksha-azure.vercel.app (Vercel CLI 69.1.0; the production alias serves the same entry bundle as the local build).
+- **Production smoke test:** 45 of 45 pass (every e2e flow, including the full student loop, the publish gate, the SIMULATED dashboard, the judge tour and Reset, plus axe on every page).
+- **Lighthouse on production:** 100/100/100/100 on `/` (desktop and mobile); 99 and 97 Performance on `/play` (desktop, mobile) with 100 on the other three. Details in `qa/lighthouse.md`.
+- `npm run check` before the deploy: typecheck, lint, 102 unit tests, both builds, 47 Playwright tests (20 e2e, 25 axe, 2 offline) — all pass.
