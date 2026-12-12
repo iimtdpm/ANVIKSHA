@@ -145,17 +145,15 @@ export function templateFeedback(kase: Case, result: ScoreResult) {
   const gap = result.diagnostics.gap;
   let next: string;
   if (result.diagnostics.profile === 'Over-trusting')
-    next =
-      'Next challenge: before accepting a conclusion, follow the numbers to the end and ask "after what?".';
+    next = 'Before accepting a conclusion, follow the numbers to the end and ask "after what?".';
   else if (result.diagnostics.profile === 'Over-rejecting')
     next =
-      'Next challenge: look for the exhibit that confirms a claim before doubting it. Dismissing sound analysis costs as much as accepting flawed analysis.';
+      'Look for the exhibit that confirms a claim before doubting it. Dismissing sound analysis costs as much as accepting flawed analysis.';
   else if (result.diagnostics.profile === 'Inconsistent')
-    next =
-      'Next challenge: slow down on each claim and decide what the decisive exhibit says before choosing a category.';
+    next = 'Slow down on each claim and decide what the decisive exhibit says before choosing a category.';
   else if (Math.abs(gap) >= 0.1)
-    next = `Next challenge: your trust was balanced; now match confidence to accuracy (you were ${gap > 0 ? 'overconfident' : 'underconfident'} by ${Math.abs(pct(gap))} points).`;
-  else next = 'Next challenge: try a parallel case to see whether your judgement holds on new evidence.';
+    next = `Your trust was balanced; now match confidence to accuracy (you were ${gap > 0 ? 'overconfident' : 'underconfident'} by ${Math.abs(pct(gap))} points).`;
+  else next = 'Try a parallel case to see whether your judgement holds on new evidence.';
 
   return { strength, improve, next };
 }

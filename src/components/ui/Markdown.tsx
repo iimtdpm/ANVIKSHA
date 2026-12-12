@@ -9,7 +9,7 @@ const components: Components = {
       role="region"
       aria-label="Table"
       tabIndex={0}
-      className="my-4 overflow-x-auto rounded-lg border border-rule"
+      className="relative my-4 overflow-x-auto rounded-lg border border-rule"
     >
       <table className="w-full border-collapse text-left text-xs">{children}</table>
     </div>
@@ -30,6 +30,17 @@ const components: Components = {
     </a>
   ),
 };
+
+// For a sentence inside running text (a list item, a table cell): emphasis and links only, no block margins.
+const inline: Components = { ...components, p: ({ children }) => <>{children}</> };
+
+export function InlineMarkdown({ children }: { children: string }) {
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={inline}>
+      {children}
+    </ReactMarkdown>
+  );
+}
 
 export function Markdown({ children, className = '' }: { children: string; className?: string }) {
   return (

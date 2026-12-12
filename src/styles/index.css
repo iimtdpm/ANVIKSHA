@@ -124,6 +124,19 @@
     font-size: 1.0625rem;
     line-height: 1.75;
   }
+  .reveal {
+    animation: reveal 320ms ease-out both;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: rotateX(-12deg) translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   .sr-only-focusable:not(:focus) {
     position: absolute;
     width: 1px;
@@ -137,6 +150,13 @@
 @media print {
   .no-print {
     display: none !important;
+  }
+  tr.print-show[hidden] {
+    display: table-row !important;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
   }
   html {
     background: #fff;

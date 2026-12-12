@@ -1,29 +1,27 @@
-import { lazy, Suspense } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, createHashRouter, type RouteObject } from 'react-router';
 import { AppShell } from './components/layout/AppShell';
 import Home from './routes/Home';
 import NotFound from './routes/NotFound';
 
-// Unfinished routes exist only in development and `features` builds; the production bundle does not contain them.
-const Play = __FEATURES_PREVIEW__ ? lazy(() => import('./routes/Play')) : null;
-const preview: RouteObject[] =
-  __FEATURES_PREVIEW__ && Play
-    ? [
-        {
-          path: 'play/:caseId',
-          element: (
-            <Suspense fallback={<p className="container-content py-16">Loading the case…</p>}>
-              <Play />
-            </Suspense>
-          ),
-        },
-      ]
-    : [];
+import { Play, Report, Review } from './routes/lazy';
+
+const page = (el: ReactNode) => (
+  <Suspense fallback={<p className="container-content py-16 text-sm text-ink-soft">Loading…</p>}>
+    {el}
+  </Suspense>
+);
 
 const routes: RouteObject[] = [
   {
     element: <AppShell />,
-    children: [{ index: true, element: <Home /> }, ...preview, { path: '*', element: <NotFound /> }],
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'play/:caseId', element: page(<Play />) },
+      { path: 'review/:attemptId', element: page(<Review />) },
+      { path: 'report/:attemptId', element: page(<Report />) },
+      { path: '*', element: <NotFound /> },
+    ],
   },
 ];
 

@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { Check, Clock, Send } from 'lucide-react';
-import { getBundledCase } from '../content/cases';
-import { useAttempts } from '../state/attempts';
+import { usePlayableCase, useAnyCase } from '../content/cases/usePlayableCase';
+import { useAttempts, type Attempt } from '../state/attempts';
+import { useAttempt } from '../state/useAttempt';
+import type { Case } from '../domain/case';
+import { usePageTitle } from '../lib/usePageTitle';
 import { STEPS, canAdvance, canSubmit } from '../domain/attempt';
 import { selectPushback } from '../domain/pushback';
 import { Badge } from '../components/ui/Badge';
@@ -46,43 +49,72 @@ function Elapsed({ since }: { since: string }) {
   );
 }
 
+function CaseNotFound() {
+  return (
+    <section className="container-content py-24">
+      <h1 className="text-2xl">Case not found</h1>
+      <p className="mt-4 max-w-prose">
+        This case is not available to students. Cases appear here once they are bundled with the app or
+        published from the Case Studio in this browser.
+      </p>
+      <p className="mt-6">
+        <Link to="/" className="underline">
+          Return to the home page
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+/** The student's own attempt: resumes the current one for this case, or starts one. */
 export default function Play() {
   const { caseId } = useParams();
-  const kase = getBundledCase(caseId);
+  const kase = usePlayableCase(caseId);
   const start = useAttempts((s) => s.start);
-  const updateStore = useAttempts((s) => s.update);
-  const startNew = useAttempts((s) => s.startNew);
-  const attemptId = useAttempts((s) => (caseId ? s.current[caseId] : undefined));
+  const attemptId = useAttempts((s) => (kase ? s.current[kase.id] : undefined));
   const attempt = useAttempts((s) => (attemptId ? s.attempts[attemptId] : undefined));
-  const [auditClaim, setAuditClaim] = useState<string | undefined>(undefined);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const banner = useRef<HTMLDivElement>(null);
-  const moved = useRef(false);
-
+  usePageTitle(kase ? `Inquiry Loop: ${kase.title}` : 'Case not found');
   useEffect(() => {
     if (kase) start(kase.id);
   }, [kase, start]);
+  if (!kase) return <CaseNotFound />;
+  if (!attempt) return null;
+  return <Inquiry kase={kase} attempt={attempt} />;
+}
+
+/** Read-only stepping through a submitted attempt, including the judge demo attempt. */
+export function Review() {
+  const { attemptId } = useParams();
+  const attempt = useAttempt(attemptId);
+  const kase = useAnyCase(attempt?.caseId);
+  usePageTitle('Review an attempt');
+  if (!attempt || !kase) return <CaseNotFound />;
+  return <Inquiry kase={kase} attempt={attempt} review />;
+}
+
+function Inquiry({ kase, attempt, review = false }: { kase: Case; attempt: Attempt; review?: boolean }) {
+  const updateStore = useAttempts((s) => s.update);
+  const startNew = useAttempts((s) => s.startNew);
+  const navigate = useNavigate();
+  const [auditClaim, setAuditClaim] = useState<string | undefined>(undefined);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const moved = useRef(false);
+  // A review that is not yet in the store (the demo attempt on first visit) keeps its step locally.
+  const [localStep, setLocalStep] = useState(0);
 
   useEffect(() => {
     if (moved.current) heading.current?.focus();
-  }, [attempt?.step]);
+  }, [attempt.step, localStep]);
 
-  if (!kase) {
-    return (
-      <section className="container-content py-24">
-        <h1 className="text-2xl">Case not found</h1>
-        <p className="mt-6">
-          <Link to="/" className="underline">
-            Return to the home page
-          </Link>
-        </p>
-      </section>
-    );
-  }
-  if (!attempt) return null;
-
-  const update: StepProps['update'] = (fn) => updateStore(attempt.id, fn);
-  const readOnly = !!attempt.submittedAt;
+  const update: StepProps['update'] = (fn) => {
+    updateStore(attempt.id, fn);
+    if (review) {
+      const draft = structuredClone(attempt);
+      fn(draft);
+      setLocalStep(draft.step);
+    }
+  };
+  const readOnly = review || !!attempt.submittedAt;
   const reachable = (i: number) => STEPS.slice(0, i).every((_, j) => canAdvance(j, kase, attempt));
   const goTo = (i: number) => {
     if (i < 0 || i >= STEPS.length || !reachable(i)) return;
@@ -105,7 +137,7 @@ export default function Play() {
       }
     });
   };
-  const step = attempt.step;
+  const step = review ? localStep : attempt.step;
   const Step = STEP_COMPONENTS[step]!;
   const props: StepProps = { kase, attempt, update, readOnly, goTo, auditClaim, setAuditClaim };
   const blocked = !canAdvance(step, kase, attempt);
@@ -114,16 +146,21 @@ export default function Play() {
     <div className="container-content py-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold text-muted">Inquiry Loop</p>
+          <p className="text-xs font-semibold text-muted">
+            Inquiry Loop{review ? ` · read-only review of ${attempt.alias}` : ''}
+          </p>
           <h1 className="text-xl md:text-2xl">{kase.title}</h1>
           <div className="mt-2 flex flex-wrap gap-2">
             {kase.status === 'draft' && <Badge tone="amber">Draft case, not for use with students</Badge>}
+            {attempt.synthetic && (
+              <Badge tone="amber">Demo attempt: synthetic student, not a real student</Badge>
+            )}
             {kase.illustrative && <Badge>Fictional, illustrative case</Badge>}
             {!kase.verified && <Badge tone="amber">Illustrative case — pending faculty verification</Badge>}
           </div>
         </div>
         <div className="flex items-center gap-3 text-xs text-muted">
-          <span>Saved in this browser {new Date(attempt.updatedAt).toLocaleTimeString()}</span>
+          {!review && <span>Saved in this browser {new Date(attempt.updatedAt).toLocaleTimeString()}</span>}
           <label className="flex min-h-11 items-center gap-2">
             <input
               type="checkbox"
@@ -161,7 +198,7 @@ export default function Play() {
             style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
           />
         </div>
-        <ol className="mt-3 flex gap-1 overflow-x-auto pb-1">
+        <ol className="relative mt-3 flex gap-1 overflow-x-auto pb-1">
           {STEPS.map((label, i) => {
             const isCurrent = i === step;
             const ok = reachable(i);
@@ -188,30 +225,38 @@ export default function Play() {
       </nav>
 
       {attempt.submittedAt && (
-        <div
-          ref={banner}
-          tabIndex={-1}
-          role="status"
-          className="mt-6 rounded-xl border border-verified/40 bg-verified/10 p-4 text-sm focus:outline-none"
-        >
+        <div role="status" className="mt-6 rounded-xl border border-verified/40 bg-verified/10 p-4 text-sm">
           <p className="font-semibold">
-            Attempt submitted {new Date(attempt.submittedAt).toLocaleString()} and saved in this browser.
+            {review ? 'Read-only: this attempt was submitted' : 'Attempt submitted'}{' '}
+            {new Date(attempt.submittedAt).toLocaleString()}.
           </p>
-          <p className="mt-1">
-            The Kasauti scoring engine is not installed in this build yet, so no score is shown. Nothing here
-            is scored by any other method.
-          </p>
-          <Button
-            variant="secondary"
-            className="mt-3"
-            onClick={() => {
-              moved.current = true;
-              setAuditClaim(undefined);
-              startNew(kase.id);
-            }}
-          >
-            Start a new attempt
-          </Button>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Link
+              to={`/report/${attempt.id}`}
+              className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-medium text-parchment no-underline"
+            >
+              Open the Kasauti Score report
+            </Link>
+            {review ? (
+              <Link
+                to={`/play/${kase.id}`}
+                className="inline-flex min-h-11 items-center rounded-lg border border-ink/30 bg-paper px-4 text-sm font-medium no-underline"
+              >
+                Try it yourself
+              </Link>
+            ) : (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  moved.current = true;
+                  setAuditClaim(undefined);
+                  startNew(kase.id);
+                }}
+              >
+                Start a new attempt
+              </Button>
+            )}
+          </div>
         </div>
       )}
 
@@ -251,13 +296,11 @@ export default function Play() {
             <Button
               disabled={!canSubmit(attempt)}
               onClick={() => {
+                // The engine scores the final labels on the report page (scoreAttempt, brief §7.2).
                 update((a) => {
                   a.submittedAt = new Date().toISOString();
                 });
-                window.requestAnimationFrame(() => {
-                  banner.current?.scrollIntoView({ block: 'center' });
-                  banner.current?.focus();
-                });
+                navigate(`/report/${attempt.id}`);
               }}
             >
               <Send aria-hidden="true" className="size-4" /> Submit

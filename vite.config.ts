@@ -7,19 +7,16 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // `--mode single` builds dist-single/index.html: the whole app inlined, opened from disk, Demo Mode only.
 export default defineConfig(({ mode }) => {
   const single = mode === 'single';
-  // Unfinished features (student loop, draft cases) exist only in development and in the `features` test build.
-  const featuresPreview = mode === 'development' || mode === 'features';
   return {
     plugins: [react(), tailwindcss(), ...(single ? [viteSingleFile()] : [])],
     base: single ? './' : '/',
     build: {
-      outDir: single ? 'dist-single' : mode === 'features' ? 'dist-features' : 'dist',
+      outDir: single ? 'dist-single' : 'dist',
       emptyOutDir: true,
       sourcemap: false,
     },
     define: {
       __SINGLE_FILE__: JSON.stringify(single),
-      __FEATURES_PREVIEW__: JSON.stringify(featuresPreview),
     },
     test: {
       environment: 'jsdom',

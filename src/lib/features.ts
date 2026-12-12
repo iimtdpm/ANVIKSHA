@@ -1,15 +1,9 @@
-// A route or section that is not finished stays off in production and is not linked anywhere
-// (brief §4: ship nothing broken). __FEATURES_PREVIEW__ is true only in `vite dev` and the `features` test build.
+// Feature switches (brief §4: a feature that is not finished is hidden behind a flag, not shown half-working).
+// Live AI stays off while LLM_PROVIDER is "none": Demo Mode is the whole product in this build.
+import { CONFIG } from './config';
+
 export const FEATURES = {
-  play: __FEATURES_PREVIEW__,
-  report: false,
-  studio: false,
-  dashboard: false,
-  judges: false,
-  about: false,
-  teachingNote: false,
-  aiTransparency: false,
-  liveAi: false,
+  liveAi: CONFIG.llmProvider !== 'none',
 } as const;
 
 export type FeatureKey = keyof typeof FEATURES;

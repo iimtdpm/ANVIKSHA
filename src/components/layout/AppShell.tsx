@@ -1,21 +1,21 @@
 import { NavLink, Outlet, Link } from 'react-router';
 import { Wordmark } from '../brand/Wordmark';
-import { isEnabled, type FeatureKey } from '../../lib/features';
 import { CONFIG } from '../../lib/config';
 import { defaultCaseId } from '../../content/cases';
 
-type NavItem = { to: string; label: string; feature?: FeatureKey };
+type NavItem = { to: string; label: string; built: boolean };
 
+// `built` is false only while a page is being written; a link to a page that does not exist is never shown.
 const NAV: NavItem[] = [
-  { to: '/', label: 'Home' },
-  { to: `/play/${defaultCaseId() ?? ''}`, label: 'Try it (Student)', feature: 'play' },
-  { to: '/studio', label: 'For Faculty', feature: 'studio' },
-  { to: '/judges', label: 'For Judges', feature: 'judges' },
-  { to: '/about', label: 'About', feature: 'about' },
+  { to: '/', label: 'Home', built: true },
+  { to: `/play/${defaultCaseId()}`, label: 'Try it (Student)', built: true },
+  { to: '/studio', label: 'For Faculty', built: false },
+  { to: '/judges', label: 'For Judges', built: false },
+  { to: '/about', label: 'About', built: false },
 ];
 
-const visible = (item: NavItem) =>
-  (!item.feature || isEnabled(item.feature)) && !(item.feature === 'play' && !defaultCaseId());
+const visible = (item: NavItem) => item.built;
+const ABOUT_BUILT = NAV.find((n) => n.to === '/about')!.built;
 
 export function AppShell() {
   return (
@@ -74,7 +74,7 @@ function Footer() {
             is labelled as simulated wherever it appears.
           </p>
         </div>
-        {isEnabled('about') && (
+        {ABOUT_BUILT && (
           <ul className="flex gap-4">
             <li>
               <Link to="/about#sources" className="text-ink underline">

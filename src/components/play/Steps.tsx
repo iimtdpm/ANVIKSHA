@@ -246,7 +246,7 @@ export function AuditStep({ kase, attempt, update, readOnly, auditClaim, setAudi
             <p className="font-display mt-1 text-lg">{claim.text}</p>
           </div>
           <fieldset disabled={locked} className="space-y-5">
-            <CategoryPicker value={work.category} onChange={(category) => set({ category })} />
+            <CategoryPicker helper value={work.category} onChange={(category) => set({ category })} />
             <ConfidenceSlider
               value={work.confidence}
               onChange={(confidence) => set({ confidence })}
