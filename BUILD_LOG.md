@@ -171,3 +171,11 @@ The concept dossier (.docx) attached, with: "From now on wards, I want you to co
 - **Redeployed** from the latest commit; production serves the same entry bundle as the local build.
 - **Production smoke test:** 45 of 45 pass.
 - **Lighthouse on production:** `/` 100/100/100/100 (desktop and mobile); `/play` 100/100/100/100 desktop (CLS 0) and 97/100/100/100 mobile (LCP 2.4 s).
+
+### Verification by driving the live site (after "/verify … critically review this")
+
+- Drove production in Chromium as a user would: the full student loop, the report before and after faculty marking, the Studio publish gate end to end, the SIMULATED dashboard and Debrief mode, the judge tour, Reset; the single-file build from disk with the network off; phone width; HTTP responses.
+- **Defect found and fixed:** a tab opened before a redeploy asked for a page chunk that no longer existed; Vercel answered with `index.html` (200), and the user saw React Router's raw "Unexpected Application Error!" screen. Fix: a route error screen that reloads once for a chunk-load error (guarded against loops) and shows a plain message otherwise; `vercel.json` no longer rewrites `/assets/*`, so a missing asset is a 404. Two e2e tests cover it. Re-checked on production after the deploy.
+- Raw HTML and `javascript:` links typed into an exhibit by a faculty author are shown to students as text, with no element created and no script run.
+- `npm run check`: all pass (102 unit, 49 Playwright). Production smoke test: 47 of 47.
+- The recipe is saved in `.claude/skills/verify/SKILL.md`.
