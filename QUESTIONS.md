@@ -43,3 +43,10 @@ The same network policy blocks most Source Register hosts (e.g. `arxiv.org` was 
 - **Track:** "Student" — shown as given; please confirm with the organisers.
 - **Kautilya verse:** paraphrased via S21 until you verify the wording against Kangle (brief §10).
 - **CASE_VERIFIED = no:** judges will see "Illustrative case — pending faculty verification". This is honest but weakens the judge demo. A faculty member checking the ten keys before submission would remove the badge.
+
+## B6 — Source checks that need a person (found 2026-12-12)
+
+- **S2 (Bastani et al.)**: SSRN blocks automated reading, so +48% / −17% / "nearly 1,000 students" are unverified. Please check them against the paper; until then the S2 evidence card stays hidden.
+- **S3 (ASEE)**: the link sits behind a Cloudflare bot check. Please open it in a browser and confirm it resolves.
+- **S4 title**: the register cites "Short-term AI literacy intervention does not reduce over-reliance…"; the current arXiv version (v2, 18 Sep 2026) is "A Brief AI Literacy Intervention Does Not Significantly Reduce Over-Reliance…". Which title should the register show?
+- **S4 wording**: the brief says the literacy text "raised" rejection of correct suggestions from 19.1% to 36.8%. Those are two groups, not before and after, so the app words it as a group comparison. See `qa/source-verification.md`.

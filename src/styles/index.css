@@ -1,7 +1,16 @@
 @import '@fontsource-variable/fraunces/wght.css';
 @import '@fontsource-variable/inter/wght.css';
-@import '@fontsource-variable/noto-serif-devanagari/wght.css';
 @import 'tailwindcss';
+
+/* Noto Serif Devanagari (OFL-1.1), subset by scripts/subset-deva.sh to the wordmark glyphs: 127 kB → 5 kB. */
+@font-face {
+  font-family: 'Noto Serif Devanagari Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../assets/fonts/noto-serif-devanagari-anviksha-subset.woff2') format('woff2-variations');
+  unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
 
 /*
  * Design tokens. Brief palette kept; three shades added or adjusted for WCAG 2.2 AA

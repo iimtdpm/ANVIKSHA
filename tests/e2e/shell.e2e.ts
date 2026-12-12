@@ -22,3 +22,15 @@ test('skip link moves focus to main content', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
 });
+
+test('evidence cards show only verified sources, and citations open in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const section = page.locator('#evidence');
+  await expect(section.getByText('319', { exact: true })).toBeVisible();
+  await expect(section.getByText('52.1%', { exact: true })).toBeVisible();
+  await expect(section.getByText('−17%')).toHaveCount(0);
+  const s1 = section.getByRole('link', { name: /^S1/ });
+  await expect(s1).toHaveAttribute('target', '_blank');
+  await expect(s1).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(s1).toHaveAttribute('href', 'https://www.microsoft.com/en-us/research/?p=1135061');
+});
