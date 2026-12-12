@@ -1,0 +1,38 @@
+# Build log
+
+Recorded as the work happens, for the competition prompt log. Nothing here is reconstructed after the fact.
+
+## 2026-12-12 — Session 1 (Claude Code, cloud session)
+
+### Prompt received
+
+The full build brief, saved verbatim in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF.md). It was accompanied by three skill invocations: `/art:art` (silent request-structuring), `/productivity:start` (task and memory files) and `/dataviz` (chart method; applied when charts are built).
+
+### Phase 0 — Read and plan
+
+- **Problem found:** the repository was empty (no commits, no remote branches) and there was no `inputs/` folder. The dossier path in the brief points to the author's own computer, which was not connected to the session. A Google Drive search (titles and full text for "ANVIKSHA", "Kasauti", "PromptEd", "Concept_Dossier", "Sahyadri", "scoring", "sample-case", "simulate-class", "test-scoring") returned no matching files.
+- **Decision:** did not rewrite the engine or invent case content, because the brief forbids both. Wrote [`PLAN.md`](PLAN.md) as provisional and listed the blocker in [`QUESTIONS.md`](QUESTIONS.md) (B1).
+- **Departure from the brief's order:** the brief says to read all inputs before writing code. With the inputs unavailable, I built only the parts that the brief itself fully specifies (stack, tokens, layout shell, hero copy). None of it is derived from dossier content.
+- **Network findings (2026-12-12):** the session's proxy refused `arxiv.org` and `api.vercel.com`. Consequences: the Source Register link check and the Vercel deploy cannot run from this container as configured (QUESTIONS.md B3, B4).
+
+### Phase 1 — Foundation (partial)
+
+- **Versions.** Installed current stable versions with `--save-exact`, with three deliberate exceptions:
+  - TypeScript **6.0.3**, not 7.0.2: typescript-eslint 8.75.0 declares `typescript >=4.8.4 <6.1.0`.
+  - `@playwright/test` **1.63.0**, not 1.66.0: the container's preinstalled Chromium (build 1243) belongs to Playwright 1.63.
+  - `playwright-core` **1.63.0** added explicitly: `@axe-core/playwright` declares `playwright-core >= 1.0.0` as a peer, and npm resolved it to 1.66.0, whose `Page` type did not match 1.63 (`TS2739: missing getByRef, webmcp`). Pinning it deduplicates to one version.
+- **Charts:** chose hand-built SVG over Recharts (brief §5 asks to pick one). Reasons: bundle size for the Lighthouse target, and full control of screen-reader text and the hatched "provisional" segment of the touchstone bar.
+- **Contrast check** of the brief's palette (WCAG relative luminance, measured with a script):
+  | Pair                                                 | Ratio             | Result                                | Change                                                                                                          |
+  | ---------------------------------------------------- | ----------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+  | Gold #C9A227 on parchment                            | 2.18              | fails text (4.5) and focus-ring (3.0) | added `gold-deep` #8A6A0A (4.57) for text and focus rings on light; #C9A227 kept for fills and on basalt (5.91) |
+  | Contradicted #B5523B on parchment                    | 4.48              | fails 4.5 by 0.02                     | → #A24A35 (5.32)                                                                                                |
+  | Contested #B7791F on parchment                       | 3.29              | fails                                 | → #96600F (4.77) for text; #B7791F kept as `contested-fill`                                                     |
+  | Verified #2F7D5B on parchment                        | 4.51              | passes (narrowly)                     | unchanged                                                                                                       |
+  | Unsupported #5B6475, Misleading #7A3E6E, Ink #1B1F3B | 5.38, 6.92, 14.52 | pass                                  | unchanged                                                                                                       |
+- **Router:** `createBrowserRouter` for the web build, `createHashRouter` for the single-file build, switched by a compile-time constant. A path router cannot resolve routes under `file://`.
+- **Feature flags** (`src/lib/features.ts`): every route not yet built is off, and the nav and footer show only enabled routes, so there are no dead links.
+- **Accessibility fix:** axe reported `label-content-name-mismatch` on the home link (its `aria-label` "ANVIKSHA home" did not contain the visible Devanagari text). Fixed by removing the `aria-label`, letting the Latin wordmark be the accessible name, and marking the Devanagari line `aria-hidden`. The landing `h1` is now the visible wordmark rather than a screen-reader-only heading.
+- **Console guard:** a Playwright fixture fails any test that logs a console error or warning, throws a page error, or receives an HTTP status ≥ 400.
+- **Results at end of session 1:** typecheck, lint, 1 unit test, 3 e2e tests and 2 axe tests pass. `dist-single/index.html` (972.5 kB, of which most is inlined fonts) opens from disk at 1440, 1024 and 390 px with no console errors.
+- **Not done in Phase 1, and why:** engine import and ported engine tests — the engine file is not available.
