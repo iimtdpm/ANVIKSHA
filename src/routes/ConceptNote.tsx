@@ -115,8 +115,8 @@ export default function ConceptNote() {
           approval.
         </p>
         <p className="text-sm text-ink-soft">
-          This build runs in Demo Mode: it calls no model, uses deterministic retrieval and case-file pushback
-          lines, and shows the authoring step as a pre-generated example.
+          The original case runs in Demo Mode: it calls no model, uses deterministic retrieval and case-file
+          pushback lines, and shows the authoring step as a pre-generated example.
         </p>
       </Section>
 

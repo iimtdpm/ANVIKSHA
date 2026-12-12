@@ -39,9 +39,9 @@ Reset everything with "Reset all demo data" at the bottom of the judge page. Fac
 
 ## Demo Mode and Live Mode
 
-**Demo Mode** is what this build is: offline-capable, deterministic, no account and no API key. The Evidence Room answers by keyword retrieval over the exhibits, pushback lines are prewritten in the case file, and "Draft with AI" loads a pre-generated draft. Everything is stored in the browser's `localStorage`.
+**Original classroom case** runs in Demo Mode and is offline-capable, deterministic, no account and no API key. The Evidence Room answers by keyword retrieval over the exhibits, pushback lines are prewritten in the case file, and "Draft with AI" loads a pre-generated draft. Its data is stored in the browser's `localStorage`.
 
-**Live Mode** (brief §7.7: serverless model calls with fallbacks) is **not built**, because `LLM_PROVIDER = none`. Nothing in the UI depends on it. See [AI_USAGE.md](AI_USAGE.md).
+**Decision Lab** at /lab offers four optional server-side interactions with local fallback. See [teaching engine setup and verification](docs/quick-commerce.md). Live provider verification is pending.
 
 ## Setup
 
@@ -77,7 +77,7 @@ npm run dev
 
 ## Environment variables
 
-None are needed. `.env.example` lists the variables a future Live Mode would read, server-side only, inside serverless functions. Never prefix them with `VITE_` and never commit `.env`.
+Offline practice needs no credentials. Configure the six variables in `.env.example` on the server for provider access. Never prefix them with `VITE_` and never commit `.env`.
 
 ## Deployment (Vercel)
 
@@ -97,4 +97,4 @@ PLAYWRIGHT_BASE_URL=https://anviksha-azure.vercel.app npm run test:prod
 
 ## Data and privacy
 
-Attempts, Studio cases and the approver's name stay in the browser that made them. Nothing is sent to a server. "Reset all demo data" on the judge page clears them.
+Attempts, Studio cases and the approver's name stay in the browser that made them. The separate Decision Lab stores progress per tab, sends stage metadata and shares selected inputs when help is requested. Use Clear session there to erase progress. "Reset all demo data" on the judge page clears them.

@@ -4,9 +4,9 @@ Two separate questions: does the app call AI while people use it, and was AI use
 
 ## 1. In-app AI prompts
 
-**None in this build.** `LLM_PROVIDER = none`, so the app calls no language model, in the browser or on a server. There are no `/api` routes and no prompt templates in the code. Brief §11 asks for "every in-app AI prompt with its version"; the honest answer is that the list is empty.
+The Decision Lab uses prompt version commerce-2.0. The four instructions and evidence contract are in [server/teaching.mjs](server/teaching.mjs). The selected model comes from AI_MODEL. See [configuration and fallbacks](docs/quick-commerce.md). Provider responses have been simulated in tests.
 
-What the app does in place of the AI roles in brief §7.7:
+The original sample case operates independently.
 
 | Role in the brief      | What this build does instead                                                                                             |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -17,7 +17,7 @@ What the app does in place of the AI roles in brief §7.7:
 | Assisted scoring       | Faculty mark the 45 assisted points in the dashboard. Nothing pre-fills them.                                            |
 | Report feedback        | Fixed rules over the answer key and the engine's diagnostics.                                                            |
 
-If Live Mode is built later, each prompt must be added here with its version, its model and the fallback that runs when the call fails.
+
 
 ## 2. AI used to build the app
 

@@ -19,12 +19,18 @@ export default function AiTransparency() {
         </p>
       }
     >
-      <Section id="in-use" title="Model in use in this build">
+      <Section id="decision-lab" title="Decision Lab">
+        <p>
+          Optional Gemini or Groq assistance selects an exhibit, a sentence from your reasoning and a teaching
+          prompt. The application supplies the exact evidence and calculates scores locally and on the server.
+          Live responses show the model and prompt version. Offline prompts are scripted. Commitment and
+          transfer have no model access. Stage changes send session metadata only.
+        </p>
+      </Section>
+      <Section id="in-use" title="Original classroom case">
         <div className="card p-5">
           <p className="font-semibold">
-            {live
-              ? `Provider: ${CONFIG.llmProvider}`
-              : 'None. This build runs in Demo Mode and calls no language model.'}
+            {live ? `Provider: ${CONFIG.llmProvider}` : 'The original sample case uses local rules.'}
           </p>
           <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
             <li>
@@ -121,7 +127,7 @@ export default function AiTransparency() {
           <li>Faculty approve every case and can override every assisted score.</li>
           <li>
             Attempts are stored only in this browser under a pseudonymous class code. No personal data is
-            needed, and this build sends nothing to any server.
+            needed, and optional Decision Lab assistance sends only the inputs listed beside each request.
           </li>
           <li>
             The task is to judge AI, so a student who pastes the memo into another chatbot still has to

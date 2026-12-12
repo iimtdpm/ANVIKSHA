@@ -567,7 +567,7 @@ export default function About() {
             ],
             [
               'Privacy',
-              'No personal data needed: attempts are stored in the browser under a pseudonymous class code. This build sends nothing to any server or model. Consent is required for any research use.',
+              'No personal data needed: attempts are stored in the browser under a pseudonymous class code. The Decision Lab sends stage metadata and shares selected responses when you request help. Consent is required for any research use.',
             ],
             [
               'Transparency about our own AI use',
@@ -619,8 +619,8 @@ export default function About() {
             <li>India-specific evidence on GenAI over-reliance among management students was not found.</li>
             <li>No official judging rubric for the competition was available.</li>
             <li>
-              Demo Mode only: no language model is called. The assisted 45 points are marked by faculty in the
-              dashboard.
+              The original classroom case runs locally. Decision Lab assistance is optional. The assisted 45
+              points are marked by faculty in the dashboard.
             </li>
           </ul>
         </Sub>

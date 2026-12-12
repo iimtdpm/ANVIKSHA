@@ -82,3 +82,18 @@
     break-inside: avoid;
   }
 }
+.commerce .teaching {
+  padding: 0 1rem 1px;
+  background: #edf5ef;
+  border-left: 4px solid #105550;
+  border-radius: 5px;
+}
+.commerce .teaching summary {
+  border: 0;
+}
+.commerce .reply {
+  white-space: pre-wrap;
+}
+.commerce .reply:empty {
+  display: none;
+}

@@ -1,3 +1,4 @@
+import { ask, stageOf, transition } from '../engine/teaching';
 import { useEffect, useState } from 'react';
 import { claims, evidence, labels, model, score } from '../engine/commerce';
 import './lab.css';
@@ -5,6 +6,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 const base = [95, 77, 40000, 1000000];
 const fresh = {
   step: 0,
+  assistance: [] as string[],
   rows: [] as number[][],
   notes: [] as string[],
   inputs: base,
@@ -28,7 +30,7 @@ function restore() {
       data.step <= 13 &&
       data.rows.length >= Math.min(data.step - 1, 10)
     )
-      return data as typeof fresh;
+      return { ...fresh, ...data } as typeof fresh;
   } catch {
     /* private browsing */
   }
@@ -37,7 +39,7 @@ function restore() {
 export default function Lab() {
   usePageTitle('The Quick-Commerce Paradox');
   const [s, set] = useState(restore);
-  const [notice, tell] = useState('');
+  const [notice, tell] = useState<{ mode: string; reason: string; text: string }>();
   const [busy, wait] = useState(false);
   const [saved, save] = useState(true);
   useEffect(() => {
@@ -53,7 +55,8 @@ export default function Lab() {
   const note = notes[i] ?? '';
   const update = (patch: Partial<typeof fresh>) => set((old) => ({ ...old, ...patch }));
   function move(step: number) {
-    tell('');
+    tell(undefined);
+    transition(s.step, step);
     update({ step });
     document.getElementById('case-title')?.focus();
     window.scrollTo(0, 0);
@@ -68,7 +71,7 @@ export default function Lab() {
     return (
       <label>
         {title}
-        <select value={index} onChange={(e) => onChange(Number(e.target.value))}>
+        <select disabled={busy} value={index} onChange={(e) => onChange(Number(e.target.value))}>
           <option disabled value={-1}>
             Choose…
           </option>
@@ -85,7 +88,13 @@ export default function Lab() {
     return (
       <label>
         {title}
-        <textarea maxLength={800} rows={4} value={value} onChange={(e) => onChange(e.target.value)} />
+        <textarea
+          disabled={busy}
+          maxLength={800}
+          rows={4}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        />
       </label>
     );
   }
@@ -104,32 +113,100 @@ export default function Lab() {
       : s.first === 'Reject'
         ? 'What if delay lets a rival secure the best sites?'
         : 'What if pilot customers behave differently from the next city’s customers?';
-  async function coach() {
-    wait(true);
-    try {
-      const r = await fetch('/api/coach', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ claim: claims[i]![0], reason: note, decision: s.first }),
-        signal: AbortSignal.timeout(9000),
-      });
-      if (!r.ok) throw Error();
-      const { question } = await r.json();
-      if (typeof question !== 'string') throw Error();
-      tell('AI coach · ' + question);
-    } catch {
-      tell(
-        'Offline prompt · ' +
-          [
-            'Which ledger entry could disprove your reading?',
-            'Where does the cost assumption stop applying?',
-            'Which number is a forecast and which was measured?',
-            'What would resolve this uncertainty?',
-          ][claims[i]![2]],
-      );
-    } finally {
-      wait(false);
+  function teaching(mode: 'consultant' | 'mentor' | 'advocate' | 'reflection') {
+    const stage = stageOf(step);
+    const reason = mode === 'mentor' ? note : mode === 'consultant' ? s.initial : s.memo;
+    const title = {
+      consultant: 'AI Consultant',
+      mentor: 'Socratic Mentor',
+      advocate: 'Devil’s Advocate',
+      reflection: 'Reflective Coach',
+    }[mode];
+    const action = {
+      consultant: 'Request an alternative memo',
+      mentor: 'Request question',
+      advocate: 'Challenge my recommendation',
+      reflection: 'Review my reasoning',
+    }[mode];
+    const details =
+      mode === 'mentor'
+        ? { claim: i }
+        : mode === 'consultant'
+          ? { decision: s.first }
+          : mode === 'advocate'
+            ? { decision: s.final }
+            : { decision: s.final, initial: s.first, rows };
+    async function request() {
+      wait(true);
+      let text: string;
+      let kind = 'offline';
+      try {
+        const r = await ask(mode, { stage, reason, ...details });
+        kind = 'live';
+        text = [
+          'Live AI · ' + r.provider + ' / ' + r.model + ' · ' + r.version,
+          'Your reasoning · “' + r.focus + '”',
+          r.message,
+          r.evidenceId + ' · ' + r.source,
+        ].join('\n\n');
+      } catch {
+        const fallback = {
+          consultant:
+            'Consider a limited pilot before opening three hubs. Compare the pilot ledger (E1) with the fixed commitments in E2.',
+          mentor: 'What evidence would lead you to revise your reading of this statement?',
+          advocate:
+            s.final === 'Approve'
+              ? 'If demand falls short of the E3 target, what would stop further spending?'
+              : s.final === 'Reject'
+                ? 'Could a reversible trial address your concern before a rival enters (E4)?'
+                : 'Which result would justify ending the pilot before adding fixed commitments (E2)?',
+          reflection:
+            'You chose ' +
+            s.first +
+            ' → ' +
+            s.final +
+            '. Primary exhibit matches · ' +
+            report?.matched +
+            '/10. Compare your memo with the ledger in E1. What would change your decision?',
+        };
+        text = 'Offline prompt · No live AI response. ' + fallback[mode];
+      } finally {
+        wait(false);
+      }
+      tell({ mode, reason, text });
+      update({ assistance: [...s.assistance, title + ' · ' + kind] });
     }
+    return (
+      <details className="teaching" key={mode + step}>
+        <summary>{title}</summary>
+        <p>
+          {mode === 'mentor'
+            ? 'Write your interpretation first. Ask for one question without a solution.'
+            : mode === 'advocate'
+              ? 'Draft your recommendation and reasoning first. Test the case against it.'
+              : mode === 'consultant'
+                ? 'Compare your locked judgement with a second investment proposal. The scored memo remains fixed.'
+                : 'Review your submitted reasoning against your recorded results.'}
+        </p>
+        <p>
+          Optional. This sends{' '}
+          {mode === 'reflection'
+            ? 'your decisions, memo and claim ratings'
+            : mode === 'mentor'
+              ? 'this statement and your explanation'
+              : mode === 'consultant'
+                ? 'your initial choice and reasoning'
+                : 'your decision and memo'}{' '}
+          to the configured provider. Keep personal details out. Assistance never changes your marks.
+        </p>
+        <button disabled={busy || !reason.trim() || (mode === 'advocate' && !s.final)} onClick={request}>
+          {action}
+        </button>
+        <p role="status" className="reply">
+          {notice?.mode === mode && notice.reason === reason ? notice.text : ''}
+        </p>
+      </details>
+    );
   }
   return (
     <article className="commerce">
@@ -181,6 +258,7 @@ export default function Lab() {
           <section>
             <h2>Consultant memo · simulated AI</h2>
             <p>“Approve all three hubs. Positive contribution makes expansion attractive.”</p>
+            {step <= 10 && teaching('consultant')}
             <details open={step === 1}>
               <summary>Inspect the four exhibits</summary>
               {evidence.map((x, j) => (
@@ -248,20 +326,7 @@ export default function Lab() {
                 row[2]! < 0 ? -1 : row[2]! / 10,
                 (j) => change(2, j * 10),
               )}
-              <details>
-                <summary>Optional Socratic coach</summary>
-                <p>
-                  Requesting a question shares this explanation, claim and initial choice with Gemini when
-                  configured. AI can err. A local prompt replaces unavailable service.
-                </p>
-                <button disabled={busy || !note.trim() || __SINGLE_FILE__} onClick={coach}>
-                  {busy ? 'Thinking…' : 'Request question'}
-                </button>
-                <p role="status">
-                  {notice ||
-                    (__SINGLE_FILE__ ? 'Offline exercise · What evidence would reverse your choice?' : '')}
-                </p>
-              </details>
+              {teaching('mentor')}
               {step > 1 && (
                 <button disabled={busy} onClick={() => move(step - 1)}>
                   Previous
@@ -281,15 +346,21 @@ export default function Lab() {
               <p>
                 <b>Board challenge</b> · {challenge}
               </p>
-              {select('Final decision', options, options.indexOf(s.final), (j) =>
-                update({ final: options[j]! }),
+              {select(
+                'Final decision',
+                options,
+                options.indexOf(s.final),
+                (j) => (tell(undefined), update({ final: options[j]! })),
               )}
               {field(
                 'Cite an exhibit, answer the challenge and specify a trigger for changing course.',
                 s.memo,
                 (memo) => update({ memo }),
               )}
-              <button onClick={() => move(10)}>Review claims</button>
+              {teaching('advocate')}
+              <button disabled={busy} onClick={() => move(10)}>
+                Review claims
+              </button>
               {next('Lock decision and work unaided', !!s.final && !!s.memo.trim())}
             </section>
           )}
@@ -330,6 +401,11 @@ export default function Lab() {
             Faculty review pending for evidence (25), reasoning (20) and decision (15). Discuss alternative
             readings with your instructor. This draft key is for practice.
           </p>
+          <p>
+            Assistance requests · {s.assistance.length} (
+            {s.assistance.filter((x) => x.endsWith('live')).length} live). Transfer completed independently.
+          </p>
+          {teaching('reflection')}
           <h3>Transfer check</h3>
           <p>{s.transfer}</p>
           <p>
@@ -356,8 +432,9 @@ export default function Lab() {
         disabled={busy}
         onClick={() => {
           if (confirm('Erase this case and restart?')) {
+            transition(s.step, 0);
             set(fresh);
-            tell('');
+            tell(undefined);
             window.scrollTo(0, 0);
           }
         }}
