@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+import { useLocation } from 'react-router';
 
 /** Reading-page frame for the content pages (About, teaching note, AI transparency, concept note). */
 export function Page({
@@ -16,6 +17,7 @@ export function Page({
   actions?: ReactNode;
   children: ReactNode;
 }) {
+  useHashScroll();
   return (
     <article className="container-content py-12">
       <header className="max-w-3xl">
@@ -101,4 +103,15 @@ export function DataTable({ caption, head, rows }: { caption: string; head: stri
       </table>
     </div>
   );
+}
+
+/**
+ * Pages load lazily, so when a link such as /about#sources arrives the section is not yet in the DOM for the
+ * router's own scroll handling. Once the page has rendered, scroll to the section the hash names.
+ */
+function useHashScroll() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+  }, [hash]);
 }

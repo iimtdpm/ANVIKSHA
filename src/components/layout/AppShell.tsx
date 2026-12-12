@@ -1,4 +1,4 @@
-import { NavLink, Outlet, Link } from 'react-router';
+import { NavLink, Outlet, Link, ScrollRestoration } from 'react-router';
 import { Wordmark } from '../brand/Wordmark';
 import { CONFIG } from '../../lib/config';
 import { SAMPLE_CASE_ID } from '../../content/cases/ids';
@@ -9,7 +9,7 @@ type NavItem = { to: string; label: string; built: boolean };
 const NAV: NavItem[] = [
   { to: '/', label: 'Home', built: true },
   { to: `/play/${SAMPLE_CASE_ID}`, label: 'Try it (Student)', built: true },
-  { to: '/studio', label: 'For Faculty', built: false },
+  { to: '/studio', label: 'For Faculty', built: true },
   { to: '/judges', label: 'For Judges', built: true },
   { to: '/about', label: 'About', built: true },
 ];
@@ -56,6 +56,8 @@ export function AppShell() {
         <Outlet />
       </main>
       <Footer />
+      {/* New pages open at the top, Back restores the old position, and a #hash scrolls to its section. */}
+      <ScrollRestoration />
     </div>
   );
 }

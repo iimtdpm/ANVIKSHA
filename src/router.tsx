@@ -8,10 +8,13 @@ import {
   About,
   AiTransparency,
   ConceptNote,
+  Dashboard,
   Judges,
   Play,
   Report,
   Review,
+  Studio,
+  StudioCase,
   TeachingNote,
 } from './routes/lazy';
 
@@ -34,6 +37,9 @@ const routes: RouteObject[] = [
       { path: 'ai-transparency', element: page(<AiTransparency />) },
       { path: 'concept-note', element: page(<ConceptNote />) },
       { path: 'judges', element: page(<Judges />) },
+      { path: 'studio', element: page(<Studio />) },
+      { path: 'studio/:caseId', element: page(<StudioCase />) },
+      { path: 'dashboard/:caseId', element: page(<Dashboard />) },
       { path: '*', element: <NotFound /> },
     ],
   },

@@ -1,4 +1,7 @@
-import type { CategoryId } from './case';
+import type { CategoryId, Claim } from './case';
+
+/** A sound claim is one the key marks Verified; every other category is a flaw. */
+export const isSound = (c: Pick<Claim, 'key'>) => c.key === 'Verified';
 
 export type CategoryMeta = { id: CategoryId; label: string; rule: string; trust: boolean };
 

@@ -121,7 +121,8 @@
         "defend_flawed": "A ₹2 premium on ₹20 is a 10% price gain. Isn't that obviously better for farmers?"
       },
       "approved_by": null,
-      "approved_at": null
+      "approved_at": null,
+      "debrief_prompt": "The plausible-vs-defensible gap: a true fact that led to a false conclusion."
     },
     {
       "id": "C5",
@@ -150,7 +151,8 @@
         "defend_sound": "The data clearly shows the seasonal fall. Why would you doubt a pattern that repeats three years running?"
       },
       "approved_by": null,
-      "approved_at": null
+      "approved_at": null,
+      "debrief_prompt": "The opposite error: rejecting a sound claim. What made a correct seasonal pattern feel untrustworthy?"
     },
     {
       "id": "C7",

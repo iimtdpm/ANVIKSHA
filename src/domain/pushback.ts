@@ -1,4 +1,5 @@
-import { isSound, type Case } from './case';
+import type { Case } from './case';
+import { isSound } from './categories';
 import type { CategoryId } from './case';
 
 export type ClaimLabel = { category: CategoryId; confidence: number };

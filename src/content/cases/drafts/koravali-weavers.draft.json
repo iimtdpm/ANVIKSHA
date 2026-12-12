@@ -5,7 +5,7 @@
   "illustrative": true,
   "verified": false,
   "hidden_from_judge_mode": true,
-  "draft_note": "Drafted on 2026-12-12 without access to inputs/ (engine, sample-case.json, dossier). The field names follow the extensions in the build brief §9.1; engine fields (key, decisive_sources, weak_source_traps, focus_claims, omissions) use provisional names and must be mapped to sample-case.json before validateKey can run. Category keys use working definitions until the dossier §7.1 rules are available. All names, places and figures are fictional.",
+  "draft_note": "Drafted with GenAI on 2026-12-12 as the Studio's pre-generated example, in the same structure as the sample case. Every figure the key relies on is recomputed in koravali-weavers.test.ts, and the key passes validateKey except that no claim is approved yet. The category keys, explanations and pushback lines (flagged draft) need review by a named faculty member before use. All names, places and figures are fictional.",
   "brief": {
     "question": "Should Koravali sign Marketplace M's three-year exclusive supply agreement?",
     "role": "You are Koravali's chief executive. The board meets on Friday and wants your recommendation.",

@@ -115,6 +115,37 @@
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
   }
+  /* Form controls on the faculty pages; matches the student forms. */
+  .field {
+    border-radius: 0.5rem;
+    border: 1px solid rgb(27 31 59 / 0.3);
+    background: var(--color-paper);
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    min-height: 2.75rem;
+  }
+  .field:disabled,
+  .field[readonly] {
+    background: var(--color-parchment);
+  }
+  /* A link that looks like a secondary button. */
+  .btn-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgb(27 31 59 / 0.3);
+    background: var(--color-paper);
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .btn-link:hover {
+    border-color: var(--color-ink);
+  }
   .container-content {
     max-width: var(--container-content);
     margin-inline: auto;
