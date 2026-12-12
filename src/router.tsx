@@ -12,6 +12,7 @@ import {
   ConceptNote,
   Dashboard,
   Judges,
+  Lab,
   Play,
   Report,
   Review,
@@ -28,6 +29,7 @@ const routes: RouteObject[] = [
     errorElement: <RouteError />,
     children: [
       { index: true, element: <Home /> },
+      { path: 'lab', element: page(<Lab />) },
       { path: 'play/:caseId', element: page(<Play />) },
       { path: 'review/:attemptId', element: page(<Review />) },
       { path: 'report/:attemptId', element: page(<Report />) },

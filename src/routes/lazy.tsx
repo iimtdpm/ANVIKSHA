@@ -13,3 +13,4 @@ export const Judges = lazy(() => import('./Judges'));
 export const Studio = lazy(() => import('./Studio'));
 export const StudioCase = lazy(() => import('./StudioCase'));
 export const Dashboard = lazy(() => import('./Dashboard'));
+export const Lab = lazy(() => import('./Lab'));

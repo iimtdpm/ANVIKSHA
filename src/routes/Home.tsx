@@ -32,6 +32,12 @@ export default function Home() {
             <p className="mt-3 text-base text-ink-soft">Investigate before you believe — or dismiss.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
+                to="/lab"
+                className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 text-sm font-semibold text-parchment no-underline"
+              >
+                Start Quick-Commerce Paradox
+              </Link>
+              <Link
                 to={`/play/${SAMPLE_CASE_ID}`}
                 className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 text-sm font-semibold text-parchment no-underline hover:bg-ink-soft"
               >

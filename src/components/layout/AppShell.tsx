@@ -8,6 +8,7 @@ type NavItem = { to: string; label: string; built: boolean };
 // `built` is false only while a page is being written; a link to a page that does not exist is never shown.
 const NAV: NavItem[] = [
   { to: '/', label: 'Home', built: true },
+  { to: '/lab', label: 'Decision lab', built: true },
   { to: `/play/${SAMPLE_CASE_ID}`, label: 'Try it (Student)', built: true },
   { to: '/studio', label: 'For Faculty', built: true },
   { to: '/judges', label: 'For Judges', built: true },
