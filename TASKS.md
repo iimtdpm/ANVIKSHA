@@ -14,6 +14,6 @@
 - [ ] **Phase 5 — Studio and dashboard** - §7.4, §7.5, publish gate, assisted-score queue
 - [ ] **Phase 6 — Live AI** - skipped while LLM_PROVIDER = none
 - [ ] **Phase 7 — Polish and QA** - visual QA, Lighthouse, single-file build, security
-- [ ] **Phase 8 — Deploy** - Vercel; needs token + network access
+- [ ] **Phase 8 — Deploy** - foundation live at https://anviksha-azure.vercel.app; redeploy + full smoke test once the student loop exists
 
 ## Done

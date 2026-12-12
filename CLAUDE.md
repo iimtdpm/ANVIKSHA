@@ -33,6 +33,7 @@ ANVIKSHA (अन्वीक्षा): a web app where management students audi
 ## Environment notes (cloud session)
 
 - Inputs folder was NOT in the repo or Google Drive on 2026-12-12; dossier lives on the user's PC (OneDrive).
-- Network allowlist blocks arxiv.org, api.vercel.com and most Source Register hosts → link check and deploy cannot run from this container without changes.
+- Cloud environment "ANVIKSHA" allows api.vercel.com, vercel.com and anviksha-azure.vercel.app; a Vercel token is injected by the proxy for api.vercel.com (use `--token proxyinjected`). Source Register hosts (e.g. arxiv.org) are still blocked → link check cannot run here yet.
+- Production: https://anviksha-azure.vercel.app (Vercel project `anviksha`). Deploy: `VERCEL_TELEMETRY_DISABLED=1 npx -y vercel@69.1.0 deploy --prod --yes --token proxyinjected`. Smoke test: `PLAYWRIGHT_BASE_URL=https://anviksha-azure.vercel.app npm run test:prod`.
 - Playwright pinned to 1.63.0 to match the preinstalled Chromium (build 1243).
 - TypeScript pinned to 6.0.x: typescript-eslint 8.75 supports TS < 6.1.

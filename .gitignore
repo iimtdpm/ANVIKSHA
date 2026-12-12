@@ -10,3 +10,5 @@ playwright-report
 .lighthouseci
 # local productivity dashboard (not part of the app)
 dashboard.html
+.vercel
+.env*

@@ -38,6 +38,19 @@ The full build brief, saved verbatim in [`docs/BUILD_BRIEF.md`](docs/BUILD_BRIEF
 - **Not done in Phase 1, and why:** engine import and ported engine tests — the engine file is not available.
 
 ### Deploy preparation (same session, after "Deploy my model")
+
 - Added `vercel.json`: Vite preset, `npm ci` + `npm run build`, SPA rewrite to `index.html` (Vercel serves real files first), long-cache headers for hashed assets, and security headers: CSP `default-src 'self'` with no `unsafe-inline` or `unsafe-eval`, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS.
 - Tested the CSP by serving `dist/` locally with the same headers: `/` and an unknown route loaded with zero console errors or CSP violations, and the self-hosted Fraunces font loaded.
 - What a deploy ships today is the Phase 1 foundation only (hero page and not-found page). The rest waits on `inputs/`.
+
+### Phase 8 — First production deploy (foundation only)
+
+- **Network:** created a personal cloud environment "ANVIKSHA" (user-approved) allowing `api.vercel.com` and `vercel.com`; later added `anviksha-azure.vercel.app` for the smoke test. The Default environment was left unchanged.
+- **Credential:** a Vercel token was saved through the secure credential form; the proxy injects it, so it never appears in this repository or in chat. The first check returned `403 invalidToken`; after the user retried, `GET /v2/user` returned 200.
+- **Problems and fixes:**
+  - Vercel CLI 69.1.0 rejects a `--token` containing `-` → used a placeholder without one (the proxy replaces it).
+  - Deploy failed with `400`: project names must be lowercase, and the folder is `ANVIKSHA` → `vercel link --project anviksha`.
+  - `vercel link` wrote a `VERCEL_OIDC_TOKEN` to `.env.local` → already git-ignored; `.vercelignore` also excludes `.env.*`, so it is neither committed nor uploaded. `.vercel/` added to `.gitignore`.
+- **Result (2026-12-12):** production URL https://anviksha-azure.vercel.app (Vercel build on Node 26.x, ~15 s). Project protection is Vercel's standard setting (`all_except_custom_domains`): the production domain is public; per-deployment URLs require Vercel login.
+- **Smoke test against production:** `/`, `/no-such-page`, `/robots.txt`, `/favicon.svg` return 200; CSP, HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` headers present. The Playwright suite run with `PLAYWRIGHT_BASE_URL` set: 3 e2e + 2 axe tests passed, no console errors or warnings.
+- **Not yet done for the Phase 8 gate:** the brief's production smoke test covers the full student loop, which does not exist yet.

@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+// Set PLAYWRIGHT_BASE_URL to run the same suite against a deployed site (production smoke test).
+const REMOTE = process.env.PLAYWRIGHT_BASE_URL;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -9,16 +11,18 @@ export default defineConfig({
   retries: 0,
   reporter: [['list']],
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: REMOTE ?? `http://localhost:${PORT}`,
     trace: 'off',
   },
   projects: [
     { name: 'e2e', testMatch: /.*\.e2e\.ts/, use: { ...devices['Desktop Chrome'] } },
     { name: 'a11y', testMatch: /.*\.a11y\.ts/, use: { ...devices['Desktop Chrome'] } },
   ],
-  webServer: {
-    command: `npx vite preview --port ${PORT} --strictPort`,
-    port: PORT,
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: REMOTE
+    ? undefined
+    : {
+        command: `npx vite preview --port ${PORT} --strictPort`,
+        port: PORT,
+        reuseExistingServer: !process.env.CI,
+      },
 });

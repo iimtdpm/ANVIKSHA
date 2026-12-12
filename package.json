@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test --project=e2e",
     "test:a11y": "playwright test --project=a11y",
+    "test:prod": "playwright test",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -b --noEmit",
     "format": "prettier --write .",
