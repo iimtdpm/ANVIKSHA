@@ -1,3 +1,4 @@
+import { Assistant } from './Assistant';
 import { useRef, useState, type ChangeEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { FilePlus2, LockKeyhole, Sparkles, Upload } from 'lucide-react';
@@ -79,7 +80,13 @@ function CaseList() {
     }
     // An imported case always starts as a draft here: it must pass this browser's publish gate itself.
     const id = uniqueId(slugify(parsed.data.id), taken);
-    save({ ...parsed.data, id, status: 'draft', verified: false });
+    save({
+      ...parsed.data,
+      claims: parsed.data.claims.map((c) => ({ ...c, approved_by: null, approved_at: null })),
+      id,
+      status: 'draft',
+      verified: false,
+    });
     setMessage({
       tone: 'ok',
       text: `Imported "${parsed.data.title}" as a draft${id !== parsed.data.id ? ` with the ID ${id}` : ''}.`,
@@ -120,9 +127,17 @@ function CaseList() {
           />
         </div>
       </header>
+      <Assistant
+        k={BUNDLED_CASES[0]!}
+        save={(c) => {
+          const id = uniqueId(slugify(c.title) || 'draft', taken);
+          save({ ...c, id });
+          navigate('/studio/' + id + '?tab=review');
+        }}
+      />
       <p className="mt-4 max-w-2xl text-sm text-muted">
-        Draft with AI: this Demo Mode build has no AI connected, so the button loads an example that was
-        drafted with AI in advance. It arrives as a draft, with no claim approved.
+        The demo button loads an example that was drafted with AI in advance. It arrives as a draft, with no
+        claim approved.
       </p>
 
       <div role="status" aria-live="polite" className="mt-4">

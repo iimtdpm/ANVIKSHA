@@ -55,6 +55,10 @@ export type Attempt = {
   };
   submittedAt?: string;
   reflection: string;
+  importedQueries?: number;
+  appeal?: string;
+  effort?: string;
+  satisfaction?: string;
   assisted?: AssistedRecord;
 };
 
@@ -102,7 +106,7 @@ export const useAttempts = create<Store>()(
         const a: Attempt = {
           id,
           caseId,
-          classCode: CONFIG.judgeClassCode,
+          classCode: sessionStorage.getItem('seminar') || CONFIG.judgeClassCode,
           alias: `Student ${own + 1}`,
           createdAt: now(),
           updatedAt: now(),
@@ -132,6 +136,9 @@ export const useAttempts = create<Store>()(
                 ...prev,
                 step: draft.step,
                 showTimer: draft.showTimer,
+                ...(!prev.synthetic
+                  ? { appeal: draft.appeal, effort: draft.effort, satisfaction: draft.satisfaction }
+                  : {}),
                 reflection: prev.synthetic ? prev.reflection : draft.reflection,
                 assisted: prev.synthetic ? prev.assisted : draft.assisted,
               }

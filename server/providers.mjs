@@ -50,8 +50,12 @@ export function config(env) {
 export async function generate(settings, system, data) {
   const { provider, model, key } = settings;
   const req = adapters[provider](key, model, system, JSON.stringify(data));
+  if (settings.faculty) {
+    if (provider === 'gemini') req.body.generationConfig.maxOutputTokens = 8192;
+    else req.body.max_completion_tokens = 8192;
+  }
   for (let n = 0; n < 2; n++) {
-    const signal = AbortSignal.timeout(4000);
+    const signal = AbortSignal.timeout(settings.faculty ? 40000 : 4000);
     try {
       const response = await fetch(req.url, {
         method: 'POST',
@@ -64,7 +68,8 @@ export async function generate(settings, system, data) {
       if (!response.ok) return { error: response.status === 429 ? 'provider_limit' : 'provider_error' };
       const payload = await response.json();
       const raw = req.read(payload);
-      if (typeof raw !== 'string' || raw.length > 4096) return { error: 'invalid_output' };
+      if (typeof raw !== 'string' || raw.length > (settings.faculty ? 45000 : 4096))
+        return { error: 'invalid_output' };
       return { value: JSON.parse(raw) };
     } catch (err) {
       if (err instanceof SyntaxError) return { error: 'invalid_output' };

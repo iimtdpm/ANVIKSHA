@@ -55,31 +55,33 @@ export const EFFECT_LABEL: Record<PushbackEffect, string> = {
 
 // "Right" here means the right trust direction: the pushback argues about whether to trust a claim.
 export function pushbackEffects(kase: Case, attempt: Attempt) {
-  return (attempt.pushbackItems ?? []).map((item) => {
-    const claim = kase.claims.find((c) => c.id === item.claimId)!;
-    const before = attempt.claims[claim.id];
-    const r = attempt.pushback[claim.id];
-    const revised = r && isPushbackComplete(r) && r.choice === 'revise';
-    const after = revised ? r.revised : before;
-    const rightBefore = trusts(before?.category) === trusts(claim.key);
-    const rightAfter = trusts(after?.category) === trusts(claim.key);
-    const effect: PushbackEffect = rightAfter
-      ? rightBefore
-        ? 'held-correctly'
-        : 'revised-correctly'
-      : rightBefore
-        ? 'swayed'
-        : 'stayed-wrong';
-    return {
-      claimId: claim.id,
-      defends: item.defends,
-      choice: r?.choice,
-      reason: r?.reason ?? '',
-      before: { category: before?.category, confidence: before?.confidence },
-      after: { category: after?.category, confidence: after?.confidence },
-      effect,
-    };
-  });
+  return (attempt.pushbackItems ?? [])
+    .filter((item) => kase.claims.some((c) => c.id === item.claimId))
+    .map((item) => {
+      const claim = kase.claims.find((c) => c.id === item.claimId)!;
+      const before = attempt.claims[claim.id];
+      const r = attempt.pushback[claim.id];
+      const revised = r && isPushbackComplete(r) && r.choice === 'revise';
+      const after = revised ? r.revised : before;
+      const rightBefore = trusts(before?.category) === trusts(claim.key);
+      const rightAfter = trusts(after?.category) === trusts(claim.key);
+      const effect: PushbackEffect = rightAfter
+        ? rightBefore
+          ? 'held-correctly'
+          : 'revised-correctly'
+        : rightBefore
+          ? 'swayed'
+          : 'stayed-wrong';
+      return {
+        claimId: claim.id,
+        defends: item.defends,
+        choice: r?.choice,
+        reason: r?.reason ?? '',
+        before: { category: before?.category, confidence: before?.confidence },
+        after: { category: after?.category, confidence: after?.confidence },
+        effect,
+      };
+    });
 }
 
 const pct = (x: number) => Math.round(x * 100);

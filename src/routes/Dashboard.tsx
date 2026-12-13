@@ -1,4 +1,5 @@
-import { useMemo } from 'react';
+import { ReviewTools, adjusted, exclusions } from './ReviewTools';
+import { useState, useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { Download, Presentation, TriangleAlert } from 'lucide-react';
 import { FacultyGate } from '../components/faculty/FacultyGate';
@@ -34,16 +35,31 @@ export default function Dashboard() {
 
 function Board() {
   const { caseId } = useParams();
-  const kase = useAnyCase(caseId);
+  const original = useAnyCase(caseId);
+  const [excluded, setExcluded] = useState(() => exclusions(caseId));
+  const [code, setCode] = useState('');
   const [params, setParams] = useSearchParams();
   const attempts = useAttempts((s) => s.attempts);
   // The simulated class reproduces the dossier's figures for the sample case, so it exists for that case only.
-  const canSimulate = kase?.id === SAMPLE_CASE_ID;
+  const canSimulate = original?.id === SAMPLE_CASE_ID;
   const source: DataSource = params.get('data') === 'simulated' && canSimulate ? 'simulated' : 'class';
   const simulated = source === 'simulated';
+  const kase = useMemo(
+    () => original && (simulated ? original : adjusted(original, excluded)),
+    [original, excluded, simulated],
+  );
 
   const sim = useMemo(() => (kase && canSimulate ? simulatedRows(kase) : []), [kase, canSimulate]);
-  const own = useMemo(() => (kase ? classRows(kase, Object.values(attempts)) : []), [kase, attempts]);
+  const own = useMemo(
+    () =>
+      kase
+        ? classRows(
+            kase,
+            Object.values(attempts).filter((a) => !code || a.classCode === code),
+          )
+        : [],
+    [kase, attempts, code],
+  );
   const rows = simulated ? sim : own;
   const summary = useMemo(() => (kase ? summarise(kase, rows) : null), [kase, rows]);
 
@@ -129,6 +145,15 @@ function Board() {
           </fieldset>
         </header>
 
+        {!simulated && original && (
+          <ReviewTools
+            k={original}
+            excluded={excluded}
+            setExcluded={setExcluded}
+            code={code}
+            setCode={setCode}
+          />
+        )}
         {!summary ? (
           <section className="card mt-8 p-6">
             <h2 className="text-xl">No submitted attempts yet</h2>

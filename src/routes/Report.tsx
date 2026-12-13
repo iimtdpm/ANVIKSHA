@@ -1,3 +1,4 @@
+import { Share, adjusted, exclusions } from './ReviewTools';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ChevronDown, Download, Printer } from 'lucide-react';
@@ -25,7 +26,8 @@ const pts = (x: number) => Math.round(x * 100);
 export default function Report() {
   const { attemptId } = useParams();
   const attempt = useAttempt(attemptId);
-  const kase = useAnyCase(attempt?.caseId);
+  const original = useAnyCase(attempt?.caseId);
+  const kase = original && !attempt?.synthetic ? adjusted(original, exclusions(original.id)) : original;
   usePageTitle('Kasauti Score report');
 
   if (!attempt || !kase) {
@@ -349,6 +351,9 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
         </div>
       </section>
 
+      {!attempt.synthetic && exclusions(kase.id).length > 0 && (
+        <p>Withdrawn from automatic scoring: {exclusions(kase.id).join(', ')}</p>
+      )}
       <ClaimReview kase={kase} claims={result.claims} />
 
       <section aria-labelledby="feedback" className="card mt-10 p-6">
@@ -372,6 +377,7 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
         <p className="prose-reading mt-1">{feedback.next}</p>
       </section>
 
+      {!attempt.synthetic && <Share attempt={attempt} />}
       <section aria-labelledby="reflection" className="card mt-6 p-6">
         <h2 id="reflection" className="text-lg">
           Reflection

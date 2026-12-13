@@ -1,3 +1,4 @@
+import { Assistant } from '../../routes/Assistant';
 import { useId, useState } from 'react';
 import { CircleCheck } from 'lucide-react';
 import type { Case } from '../../domain/case';
@@ -190,6 +191,7 @@ function RubricPanel({ kase, attempt, onDone }: { kase: Case; attempt: Attempt; 
 
   return (
     <section aria-labelledby="rubric-h" className="card space-y-8 p-5 md:p-6">
+      <Assistant k={kase} attempt={attempt} />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 id="rubric-h" className="text-xl">

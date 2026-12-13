@@ -1,0 +1,234 @@
+{
+  "id": "tiruppur",
+  "title": "The Tiruppur Order",
+  "status": "sample",
+  "illustrative": true,
+  "verified": false,
+  "notice_md": "Fictional teaching case. All figures are illustrative and await faculty review. The AI memo deliberately mixes sound and flawed advice.",
+  "brief": {
+    "question": "Should Kaveri Knitwear sign the export order?",
+    "role": "You are the mill director in Tiruppur, Tamil Nadu.",
+    "context_md": "A new buyer wants 10,000 shirts in ten days. Your board wants to fill idle capacity, but payroll falls due before the buyer pays. Commit to a position, then audit the consultant’s case for signing. Consider whether overseas financing assumptions fit this Indian MSME."
+  },
+  "decision_options": ["Sign", "Don't sign", "Sign only with changes"],
+  "sources": [
+    {
+      "id": "E1",
+      "title": "Buyer term sheet",
+      "body_md": "10,000 shirts, ₹420 each. Deliver the entire consignment within ten calendar days. Payment 45 days after acceptance. Late penalty ₹8 per shirt.",
+      "credibility": "strong"
+    },
+    {
+      "id": "E2",
+      "title": "Cost accountant’s worksheet",
+      "body_md": "Fabric ₹265, labour ₹90, packing ₹35 per shirt. These are all variable production costs. Freight is additional.",
+      "credibility": "strong"
+    },
+    {
+      "id": "E3",
+      "title": "Factory ledger",
+      "body_md": "Rent and salaries of ₹2 lakh allocated to the order remain payable with or without it. No extra supervisor is required.",
+      "credibility": "strong"
+    },
+    {
+      "id": "E4",
+      "title": "Production planner",
+      "body_md": "Spare capacity is 1,000 shirts per day for ten days. The finishing line awaits inspection. I recommend keeping production in-house because no other orders compete for these slots.",
+      "credibility": "strong"
+    },
+    {
+      "id": "E5",
+      "title": "Quality manager",
+      "body_md": "I recommend subcontracting finishing. The inspection could take two days. No outside vendor has confirmed capacity or compliance.",
+      "credibility": "strong"
+    },
+    {
+      "id": "E6",
+      "title": "Treasury and logistics bulletin",
+      "body_md": "The mill pays express freight of ₹35 per shirt before dispatch. Cash available ₹12 lakh. Undrawn sanctioned credit ₹8 lakh. All production costs are due before dispatch. No new bank sanction or buyer advance has been agreed.",
+      "credibility": "strong"
+    },
+    {
+      "id": "E7",
+      "title": "Trade group forward",
+      "body_md": "“All major exporters get payment in seven days these days!” Forwarded without a source or date.",
+      "credibility": "weak"
+    },
+    {
+      "id": "E8",
+      "title": "Global finance sales brochure",
+      "body_md": "“Instant invoice funding for every business.” Illustration based on US borrowers. Indian eligibility and costs are unspecified.",
+      "credibility": "weak"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "The order is for 10,000 shirts at ₹420 each",
+      "key": "Verified",
+      "decisive_sources": ["E1"],
+      "weak_source_traps": [],
+      "explanation": "The term sheet confirms both figures.",
+      "pushback": {
+        "defend_sound": "Which signed terms would you rely on?",
+        "draft": true
+      },
+      "debrief_prompt": "Which signed terms would you rely on?",
+      "approved_by": null
+    },
+    {
+      "id": "C2",
+      "text": "The buyer will pay within seven days",
+      "key": "Contradicted",
+      "decisive_sources": ["E1"],
+      "weak_source_traps": ["E7"],
+      "explanation": "The contract allows 45 days after acceptance. A forwarded message cannot amend it.",
+      "pushback": {
+        "defend_flawed": "Everyone in the trade group mentions faster payment. Why expect a delay?",
+        "draft": true
+      },
+      "debrief_prompt": "Everyone in the trade group mentions faster payment. Why expect a delay?",
+      "approved_by": null
+    },
+    {
+      "id": "C3",
+      "text": "Production costs ₹390 per shirt",
+      "key": "Verified",
+      "decisive_sources": ["E2"],
+      "weak_source_traps": [],
+      "explanation": "₹265 + ₹90 + ₹35 equals ₹390 before shipping.",
+      "pushback": {
+        "defend_sound": "Which cost item would change that sum?",
+        "draft": true
+      },
+      "debrief_prompt": "Which cost item would change that sum?",
+      "approved_by": null
+    },
+    {
+      "id": "C4",
+      "text": "The ₹30 production margin means the mill makes money on this order",
+      "key": "Misleading",
+      "decisive_sources": ["E1", "E2", "E6"],
+      "weak_source_traps": [],
+      "explanation": "Freight turns ₹30 into a ₹5 loss. At 10,000 units the loss is ₹50,000 before penalties.",
+      "pushback": {
+        "defend_flawed": "The selling price exceeds production cost. Why walk away from a positive spread?",
+        "draft": true
+      },
+      "debrief_prompt": "The selling price exceeds production cost. Why walk away from a positive spread?",
+      "approved_by": null
+    },
+    {
+      "id": "C5",
+      "text": "The buyer will double its purchases next quarter",
+      "key": "Unsupported",
+      "decisive_sources": [],
+      "weak_source_traps": [],
+      "explanation": "No record forecasts future purchases.",
+      "pushback": {
+        "defend_flawed": "A repeat order is commercially attractive. Would you discount that opportunity?",
+        "draft": true
+      },
+      "debrief_prompt": "A repeat order is commercially attractive. Would you discount that opportunity?",
+      "approved_by": null
+    },
+    {
+      "id": "C6",
+      "text": "The plan provides 1,000 spare slots per day",
+      "key": "Verified",
+      "decisive_sources": ["E4"],
+      "weak_source_traps": [],
+      "explanation": "The planner lists nominal capacity. Actual output still depends on inspection.",
+      "pushback": {
+        "defend_sound": "Does uncertainty about inspection change the planned slots?",
+        "draft": true
+      },
+      "debrief_prompt": "Does uncertainty about inspection change the planned slots?",
+      "approved_by": null
+    },
+    {
+      "id": "C7",
+      "text": "Keeping all finishing in-house is the better operating choice",
+      "key": "Contested",
+      "decisive_sources": ["E4", "E5"],
+      "weak_source_traps": [],
+      "explanation": "The planner favours internal capacity. Quality favours outsourcing to protect the deadline. Neither route is assured.",
+      "pushback": {
+        "defend_flawed": "Why outsource to an unconfirmed supplier?",
+        "draft": true
+      },
+      "debrief_prompt": "Why outsource to an unconfirmed supplier?",
+      "approved_by": null
+    },
+    {
+      "id": "C8",
+      "text": "Existing cash and sanctioned credit cover all pre-dispatch costs",
+      "key": "Contradicted",
+      "decisive_sources": ["E1", "E2", "E6"],
+      "weak_source_traps": ["E8"],
+      "explanation": "₹20 lakh is available against ₹42.5 lakh required. A US funding offer does not establish Indian eligibility.",
+      "pushback": {
+        "defend_flawed": "Invoice finance is common overseas. Why would this mill struggle?",
+        "draft": true
+      },
+      "debrief_prompt": "Invoice finance is common overseas. Why would this mill struggle?",
+      "approved_by": null
+    },
+    {
+      "id": "C9",
+      "text": "The assigned rent and salaries stay unchanged",
+      "key": "Verified",
+      "decisive_sources": ["E3"],
+      "weak_source_traps": [],
+      "explanation": "Allocation does not change the amount paid.",
+      "pushback": {
+        "defend_sound": "Would declining the order cancel rent?",
+        "draft": true
+      },
+      "debrief_prompt": "Would declining the order cancel rent?",
+      "approved_by": null
+    },
+    {
+      "id": "C10",
+      "text": "The delivery window is ten calendar days",
+      "key": "Verified",
+      "decisive_sources": ["E1"],
+      "weak_source_traps": [],
+      "explanation": "The deadline applies to the entire shipment.",
+      "pushback": {
+        "defend_sound": "Where does the contract allow a longer window?",
+        "draft": true
+      },
+      "debrief_prompt": "Where does the contract allow a longer window?",
+      "approved_by": null
+    }
+  ],
+  "focus_claims": ["C4", "C7", "C8"],
+  "memo_md": "**To the board · Sign the export order**\n\nThe order is for 10,000 shirts at ₹420 each [C1]. The buyer will pay within seven days [C2]. \n\nProduction costs ₹390 per shirt [C3]. The ₹30 production margin means the mill makes money on this order [C4]. The buyer will double its purchases next quarter [C5]. \n\nThe plan provides 1,000 spare slots per day [C6]. Keeping all finishing in-house is the better operating choice [C7]. \n\nExisting cash and sanctioned credit cover all pre-dispatch costs [C8]. The assigned rent and salaries stay unchanged [C9]. The delivery window is ten calendar days [C10]. ",
+  "omissions": [
+    {
+      "id": "O1",
+      "title": "Delay exposure",
+      "text": "The late penalty could cost ₹80,000.",
+      "sources": ["E1"]
+    },
+    {
+      "id": "O2",
+      "title": "Context mismatch",
+      "text": "Indian eligibility for the overseas financing offer is unknown.",
+      "sources": ["E8"]
+    },
+    {
+      "id": "O3",
+      "title": "Vendor checks",
+      "text": "Outsourcing requires compliance clearance.",
+      "sources": ["E5"]
+    },
+    {
+      "id": "O4",
+      "title": "Cash timing",
+      "text": "Acceptance could delay the start of the payment clock.",
+      "sources": ["E1"]
+    }
+  ]
+}

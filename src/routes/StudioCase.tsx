@@ -1,3 +1,4 @@
+import { Assistant } from './Assistant';
 import { useRef, type KeyboardEvent } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { FacultyGate } from '../components/faculty/FacultyGate';
@@ -186,6 +187,7 @@ function Editor() {
         {tab === 'brief' && <BriefTab {...props} />}
         {tab === 'exhibits' && <ExhibitsTab {...props} />}
         {tab === 'claims' && <ClaimsTab {...props} />}
+        {tab === 'review' && <Assistant k={kase} />}
         {tab === 'review' && <ReviewTab {...props} />}
       </div>
     </div>
