@@ -78,8 +78,14 @@ export async function generate(settings, system, data) {
         };
         if (provider === 'groq' && [400, 404].includes(response.status)) {
           const body = await response.json().catch(() => null);
-          if (['model_decommissioned', 'model_not_found'].includes(body?.error?.code))
+          if (['model_decommissioned', 'model_not_found'].includes(body?.error?.code)) {
+            const fallback = 'llama-3.3-70b-versatile';
+            if (!n && !settings.faculty && model !== fallback) {
+              settings.model = req.body.model = fallback;
+              continue;
+            }
             return { error: 'provider_model_unavailable' };
+          }
         }
         return { error: errors[response.status] ?? 'provider_error' };
       }
