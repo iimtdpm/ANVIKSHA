@@ -84,7 +84,7 @@ export default function Judges() {
       <Trial />
       {!__SINGLE_FILE__ && (
         <details className="card my-5 p-5">
-          <summary className="cursor-pointer font-semibold">Watch the narrated demo · 2 min 29 sec</summary>
+          <summary className="cursor-pointer font-semibold">Watch the narrated demo · 2 min 40 sec</summary>
           <video
             controls
             playsInline
