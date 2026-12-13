@@ -10,11 +10,13 @@ export default function Inquiry({
 }) {
   const [busy, wait] = useState(false);
   const [reply, show] = useState('');
+  const [scenario, scenarioSet] = useState('');
   const [input, remember] = useState('');
   async function ask() {
     wait(true);
     remember(reason);
     show('');
+    scenarioSet('');
     try {
       const r = await fetch('/api/coach?mode=inquiry', {
         method: 'POST',
@@ -28,6 +30,7 @@ export default function Inquiry({
       });
       const x = await r.json();
       if (!r.ok || !x.live) throw Error();
+      scenarioSet(x.hypothetical || '');
       show(
         'Live AI · ' + x.model + ' · ' + x.version + ' · ' + x.source + ' — “' + x.focus + '” ' + x.message,
       );
@@ -62,6 +65,12 @@ export default function Inquiry({
       </p>
       <p role="status" className="mt-2 font-medium">
         {input === reason && reply}
+        {input === reason && scenario && (
+          <span className="mt-2 block">
+            <strong>Hypothetical · </strong>
+            {scenario}
+          </span>
+        )}
       </p>
     </div>
   );

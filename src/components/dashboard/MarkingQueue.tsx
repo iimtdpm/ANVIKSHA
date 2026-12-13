@@ -21,7 +21,7 @@ const EVIDENCE_LEVELS = [
   {
     name: 'Good',
     range: '6–8',
-    text: "Uses relevant evidence; misses some context (e.g. a survey's conditional wording)",
+    text: "Uses relevant evidence but overlooks sampling or payment assumptions",
   },
   { name: 'Developing', range: '3–5', text: 'Names sources but misreads or does not connect them' },
   { name: 'Weak', range: '0–2', text: 'Asserts without evidence, or relies on weak sources' },

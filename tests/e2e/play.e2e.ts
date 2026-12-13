@@ -16,7 +16,7 @@ import { scoreAttempt } from '../../src/engine/kasauti-scoring.js';
 
 const CASE_ID = 'sahyadri-valley-fpo';
 const CASE = `/play/${CASE_ID}`;
-const STORE = 'anviksha:v1:attempts';
+const STORE = 'anviksha:v1:attempts:r2';
 const KEY = JSON.parse(readFileSync('src/content/cases/sahyadri-valley-fpo.json', 'utf8'));
 
 async function axe(page: Page, where: string) {
@@ -122,7 +122,7 @@ test.describe('Inquiry Loop on the sample case', () => {
     await items
       .nth(1)
       .getByLabel('Your reason, in one line')
-      .fill('About ₹20 lakh needed, ₹11.5 lakh available.');
+      .fill('₹12.90 lakh needed by day seven, ₹11.5 lakh available.');
     await items.nth(2).getByRole('radio', { name: 'Revise my judgement' }).check();
     await pickCategory(page, items.nth(2), 'Verified');
     await setConfidence(items.nth(2).getByLabel('Revised confidence'), 70);

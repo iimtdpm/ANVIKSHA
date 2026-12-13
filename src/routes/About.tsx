@@ -261,13 +261,13 @@ export default function About() {
                   [
                     '2a. Decisive evidence',
                     10,
-                    'Full credit if the decisive exhibit is cited and read in the right direction; half if cited but misread',
+                    'Coverage (5) and precision (5) averaged over claims with required sources. A wrong trust direction halves both for that claim.',
                     'Code',
                   ],
                   [
                     '2b. Source credibility',
                     5,
-                    'Fails if the student relied on a weak source without strong decisive evidence, or cited nothing',
+                    'On trap claims cite the full set of required strong sources and no others. Discuss sources you reject in your note.',
                     'Code',
                   ],
                   ['2c. Evidence interpretation', 10, 'Rubric', 'Faculty (AI-assisted only in Live Mode)'],
@@ -325,7 +325,7 @@ export default function About() {
                 performance on this task, never the student as a person.
               </p>
             </Sub>
-            <Sub title="Why the score resists gaming">
+            <Sub title="Testing the score with synthetic responses">
               <DataTable
                 caption="Gaming strategies"
                 head={['Strategy', 'What happens', 'Engine test total (synthetic)']}
@@ -342,12 +342,12 @@ export default function About() {
                   ],
                   [
                     'Answer 50% everywhere and guess',
-                    'Calibration falls to 4 of 15; citing nothing fails the weak-source check',
+                    'This example gets two correct. No citations earn no source points.',
                     '37.0',
                   ],
                   [
                     'Cite every exhibit',
-                    'Decisive-source credit, but the weak-source check fails wherever weak sources are cited without strong ones',
+                    'On Sahyadri, selecting everything earns 5.83/15 for automatic evidence with correct verdicts. Exact selection earns 15/15.',
                     '—',
                   ],
                   ['Learn the category mix', 'The mix varies by case and is never disclosed', '—'],
@@ -405,14 +405,15 @@ export default function About() {
           <summary>Design choices</summary>
           <div className="prose-reading">
             <p>
-              <strong>Design choices:</strong> five-category, two-sided claim judgement against a
-              fixed key (sample review pending); calibration and discrimination scoring; commit-before-AI plus persuasive
-              pushback; an evidence room graded by credibility, with weak-source traps; omission-spotting;
-              faculty authoring in which GenAI drafts and humans verify behind a publish gate; and a framing
-              of AI output as testimony.
+              <strong>Design choices:</strong> five-category, two-sided claim judgement against a fixed key
+              (sample review pending); calibration and discrimination scoring; commit-before-AI plus
+              persuasive pushback; an evidence room graded by credibility, with weak-source traps;
+              omission-spotting; faculty authoring in which GenAI drafts and humans verify behind a publish
+              gate; and a framing of AI output as testimony.
             </p>
             <p>
-              <strong>Precedents.</strong> AI critique, cognitive forcing, proper scoring rules and assisted grading all have prior uses. Our contribution is their integration in a management case.
+              <strong>Precedents.</strong> AI critique, cognitive forcing, proper scoring rules and assisted
+              grading all have prior uses. Our contribution is their integration in a management case.
             </p>
           </div>
         </details>

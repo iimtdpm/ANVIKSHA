@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
 
 const SAMPLE = 'sahyadri-valley-fpo';
-const ATTEMPTS_KEY = 'anviksha:v1:attempts';
+const ATTEMPTS_KEY = 'anviksha:v1:attempts:r2';
 const STUDIO_KEY = 'anviksha:v1:studio';
 
 async function unlock(page: Page) {
@@ -137,7 +137,7 @@ test.describe('Debrief dashboard', () => {
     await page.goto(`/dashboard/${SAMPLE}?data=simulated`);
     const banner = page.getByRole('note').filter({ hasText: 'SIMULATED — not student data' });
     await expect(banner).toBeVisible();
-    await expect(page.getByText('61.4', { exact: true })).toBeVisible();
+    await expect(page.getByText('57.1', { exact: true })).toBeVisible();
     await expect(page.getByText('63% vs 83%')).toBeVisible();
     await expect(page.getByText('Overconfident by 20 points')).toBeVisible();
     await expect(page.getByText('36 of 80')).toBeVisible();

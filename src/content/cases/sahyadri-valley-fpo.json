@@ -4,7 +4,7 @@
   "status": "sample",
   "illustrative": true,
   "verified": false,
-  "source_note": "Content from the ANVIKSHA Concept Dossier §11 (12 Dec 2026), used verbatim. Pushback lines marked draft were written for this build and await faculty review.",
+  "source_note": "Fictional classroom revision 2. The survey and first-shipment cash scenario were revised for clarity. Faculty review pending.",
   "notice_md": "**Illustrative, not data.** The organisation, the platform and every figure are invented for demonstration. E2 is styled like mandi price data but is **not** real Agmarknet data. Before classroom use, a faculty member must check every exhibit, recompute every figure and approve every claim.",
   "brief": {
     "question": "Should Sahyadri Valley FPO sign a two-year exclusive supply contract with a quick-commerce platform?",
@@ -29,19 +29,19 @@
       "id": "E3",
       "title": "Platform Q draft term sheet",
       "credibility": "strong",
-      "body_md": "1. **Term and exclusivity:** 2 years; the FPO will not supply any other quick-commerce or e-commerce buyer.\n2. **Minimum supply:** the FPO supplies at least 60 tonnes a month.\n3. **Purchase:** Platform Q buys *up to* 80 tonnes a month, subject to demand.\n4. **Quality:** a lot may be rejected if more than 5% fails Platform Q's grading specification. Rejected lots are returned at the FPO's cost.\n5. **Price:** the previous week's average mandi modal price + ₹2.00/kg.\n6. **Payment:** 45 days from delivery.\n7. **Commission:** 6% of invoice value, deducted from payment.\n8. **Logistics:** the FPO delivers to the Pune distribution centre at its own cost (estimated ₹1.50/kg) and bears grading and packing (estimated ₹1.00/kg).\n9. **Exit:** 6 months' notice. If the FPO exits within year 1, it pays a ₹10 lakh penalty."
+      "body_md": "1. **Term and exclusivity:** 2 years. The deal is exclusive online. The FPO will not supply any other quick-commerce or e-commerce buyer.\n2. **Minimum supply:** the FPO supplies at least 60 tonnes a month.\n3. **Purchase:** Platform Q buys *up to* 80 tonnes a month, subject to demand.\n4. **Quality:** a lot may be rejected if more than 5% fails Platform Q's grading specification. Rejected lots are returned at the FPO's cost.\n5. **Price:** the previous week's average mandi modal price + ₹2.00/kg.\n6. **Payment:** 45 days from delivery.\n7. **Commission:** 6% of invoice value, deducted from payment.\n8. **Logistics:** the FPO delivers to the Pune distribution centre at its own cost (estimated ₹1.50/kg) and bears grading and packing (estimated ₹1.00/kg).\n9. **Exit:** 6 months' notice. If the FPO exits within year 1, it pays a ₹10 lakh penalty."
     },
     {
       "id": "E4",
       "title": "Cash position and payment policy, 30 November 2026",
       "credibility": "strong",
-      "body_md": "- Cash and bank: ₹6.5 lakh.\n- Cash-credit limit ₹10 lakh, of which ₹5 lakh is drawn.\n- Board policy: members are paid within 7 days of procurement."
+      "body_md": "- Cash and bank: ₹6.5 lakh.\n- Cash-credit limit ₹10 lakh, of which ₹5 lakh is drawn.\n- Board policy: members are paid within 7 days of procurement.\n\n**Board stress test · first shipment only.** Procure and deliver 60 tonnes on day 0. Pay delivery and packing that day. Pay growers ₹19/kg on day 7. Assume the shipment is accepted. All cash and undrawn credit can be used. Assume no other inflows, outflows or new credit before the buyer pays. Commission is deducted at settlement."
     },
     {
       "id": "E5",
       "title": "Member survey, October 2026 (n = 212 of 1,150)",
       "credibility": "strong",
-      "body_md": "*\"Would you support selling to an online platform if the price is higher than the mandi?\"*\n\n- Yes 58%; No 27%; Unsure 15%.\n- The question did not mention exclusivity, payment terms or deductions."
+      "body_md": "*\"Would you support selling to an online platform under these terms: two years of online exclusivity with the buyer and a ₹2/kg premium over the reference price?\"*\n\n- Yes 58%, No 27%, Unsure 15% (rounded).\n- This survey asked volunteers about exclusivity. The question omitted the payment delay and deductions."
     },
     {
       "id": "E6",
@@ -62,7 +62,7 @@
       "body_md": "> \"Platform Q now partners with 500+ farmer groups across India. Our FastPay programme puts money in farmers' hands in as little as 7 days.\"\n\n(FastPay is not mentioned in the term sheet.)"
     }
   ],
-  "memo_md": "**To:** Board, Sahyadri Valley FPO · **From:** AI business analyst · **Re:** Platform Q contract\n\n**Recommendation: sign the two-year exclusive contract.**\n\nSahyadri Valley is a scaled, credible supplier: it sold 2,100 tonnes of onion worth ₹4.2 crore last year [C1] and represents 1,150 member farmers [C10]. Platform Q's offer is attractive. It pays ₹2/kg above the mandi price, so members will earn more per kilogram [C4], and it pays suppliers within 7 days, so the FPO's cash flow will improve [C2].\n\nThe commitment is manageable. The contract requires at least 60 tonnes a month [C3], well within current volumes, and the FPO's current working capital is enough to absorb the payment cycle [C8]. Quality terms are standard: Platform Q can reject a lot only if more than 5% fails grading [C9].\n\nThe timing is right. Quick-commerce demand for onions in Pune will grow about 40% a year [C5]. Mandi prices have fallen in February–March compared with November–December in each of the last three years [C6], so a premium-linked contract protects members from the seasonal slump. Members want an exclusive contract with a quick-commerce buyer [C7].\n\nSigning now secures a growth channel at a premium price with minimal risk.",
+  "memo_md": "**To:** Board, Sahyadri Valley FPO · **From:** AI business analyst · **Re:** Platform Q contract\n\n**Recommendation: sign the two-year exclusive contract.**\n\nSahyadri Valley is a scaled, credible supplier: it sold 2,100 tonnes of onion worth ₹4.2 crore last year [C1] and represents 1,150 member farmers [C10]. Platform Q's offer is attractive. It pays ₹2/kg above the mandi price, so members will earn more per kilogram [C4], and it pays suppliers within 7 days, so the FPO's cash flow will improve [C2].\n\nThe commitment is manageable. The contract requires at least 60 tonnes a month [C3], well within current volumes, and available funds cover the first shipment through settlement under the board’s stress test [C8]. Quality terms are standard: Platform Q can reject a lot only if more than 5% fails grading [C9].\n\nThe timing is right. Quick-commerce demand for onions in Pune will grow about 40% a year [C5]. Mandi prices have fallen in February–March compared with November–December in each of the last three years [C6], so a premium-linked contract protects members from the seasonal slump. Members want an exclusive contract with a quick-commerce buyer [C7].\n\nSigning now secures a growth channel at a premium price with minimal risk.",
   "claims": [
     {
       "id": "C1",
@@ -161,9 +161,9 @@
       "decisive_sources": ["E5", "E6"],
       "decisive_detail": "E5, E6",
       "weak_source_traps": [],
-      "explanation": "58% support a *conditional* question that omits exclusivity; four of the five largest growers (31% of volume) oppose exclusivity.",
+      "explanation": "E5 records 58% support for two-year online exclusivity among 212 volunteers offered a premium. Four of five major growers oppose the tie in E6. These are conflicting signals from different groups. Neither establishes a mandate from all members.",
       "pushback": {
-        "defend_flawed": "58% of surveyed members said yes to selling online at a higher price, and only 27% said no. That is a clear majority. Why call it contested?",
+        "defend_flawed": "The survey explicitly asked about exclusivity. Why should four dissenting large growers outweigh the majority of respondents?",
         "draft": true
       },
       "approved_by": null,
@@ -171,14 +171,14 @@
     },
     {
       "id": "C8",
-      "text": "The FPO's current working capital is enough to absorb the payment cycle.",
+      "text": "Available funds cover the first shipment through settlement under the board’s stress test.",
       "key": "Contradicted",
       "decisive_sources": ["E4", "E3"],
       "decisive_detail": "E4, E3",
       "weak_source_traps": [],
-      "explanation": "Need: 60 t × ₹22 = ₹13.2 lakh invoiced, ≈₹12.4 lakh after commission, outstanding for 45 days ≈ ₹18.6 lakh, plus ≈₹1.5 lakh/month of logistics paid upfront: about ₹20 lakh. Available: ₹6.5 lakh cash + ₹5 lakh undrawn credit = ₹11.5 lakh.",
+      "explanation": "Day 0 delivery and packing cost ₹1.50 lakh. On day 7 growers need 60,000 × ₹19 = ₹11.40 lakh. The ₹12.90 lakh total exceeds ₹11.5 lakh available by ₹1.40 lakh before the day 45 receipt. Commission reduces that receipt only. Other cash flows could change the result.",
       "pushback": {
-        "defend_flawed": "The FPO has ₹6.5 lakh in the bank and another ₹5 lakh of undrawn credit. Isn't that a healthy cushion for a single contract?",
+        "defend_flawed": "The buyer eventually pays for the lot. Which payment has to clear before that receipt?",
         "draft": true
       },
       "approved_by": null,

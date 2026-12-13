@@ -74,7 +74,12 @@ export default function Judges() {
     <Page
       eyebrow="For judges"
       title="The five-minute tour"
-      intro={<p>Try three claims, then inspect a separate simulated report and class.</p>}
+      intro={
+        <p>
+          Make a decision, test three claims and challenge the AI. Then explore a separate simulated report
+          and class.
+        </p>
+      }
     >
       <Trial />
       {!__SINGLE_FILE__ && (

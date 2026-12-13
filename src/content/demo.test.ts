@@ -45,7 +45,7 @@ describe('simulated class (not student data)', () => {
     expect(agg.meanAccuracy).toBeCloseTo(0.625, 10); // dossier: "62.5%", shown as 63%
     expect(agg.traps).toEqual({ fallen: 36, opportunities: 80 });
   });
-  it('reproduces the dossier class summary: mean 61.4 and profiles 19 / 14 / 4 / 3', () => {
+  it('uses unadjusted simulated marks: mean 57.1 and profiles 19 / 14 / 4 / 3', () => {
     // Not fixed by construction, so recorded rather than asserted against the dossier (60.4; 44.9–77.1).
     console.info(
       'SIMULATED summary:',
@@ -57,7 +57,7 @@ describe('simulated class (not student data)', () => {
       }),
     );
     expect(agg.n).toBe(40);
-    expect(Math.round(agg.total!.mean * 10) / 10).toBe(61.4);
+    expect(Math.round(agg.total!.mean * 10) / 10).toBe(57.1);
     expect(agg.profiles).toEqual({
       'Over-trusting': 19,
       Calibrated: 14,

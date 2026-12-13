@@ -209,6 +209,15 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
         <h2 id="dimensions" className="text-xl">
           Five dimensions
         </h2>
+        <details className="my-3 text-sm">
+          <summary className="cursor-pointer font-semibold">How evidence earns 15 automatic points</summary>
+          <p>
+            Coverage is the share of required sources you selected. Precision is the share of your selections
+            that were required. Each is worth five points averaged across claims with decisive evidence. A
+            wrong trust direction halves both on that claim. On credibility checks, only a complete selection
+            of the required strong sources passes. Faculty assess interpretation separately.
+          </p>
+        </details>
         <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {result.dimensions.map((dim) => (
             <div key={dim.id} className="card p-5">
@@ -572,14 +581,19 @@ function ClaimRows({
           </span>
         </td>
         <td className="p-3 text-xs">
-          {c.decisiveSources.length === 0
-            ? 'None exists (claim is unsupported)'
-            : c.citedDecisive
-              ? `Cited (${c.decisiveSources.join(', ')})`
-              : `Not cited (${c.decisiveSources.join(', ')})`}
+          {c.decisiveSources.length === 0 ? (
+            'None exists (claim is unsupported)'
+          ) : (
+            <>
+              <strong>Required · {c.decisiveSources.join(', ')}</strong>
+              <span className="block">
+                Coverage {Math.round(100 * c.coverage)}% · Precision {Math.round(100 * c.precision)}%
+              </span>
+            </>
+          )}
           {c.cited.length > 0 && <span className="block text-ink-soft">You cited {c.cited.join(', ')}</span>}
         </td>
-        <td className="p-3 text-xs">{!c.isTrap ? '—' : c.trapPassed ? 'Avoided' : 'Fell for it'}</td>
+        <td className="p-3 text-xs">{!c.isTrap ? '—' : c.trapPassed ? 'Avoided' : 'Check citations'}</td>
         <td className="no-print p-3">
           <button
             type="button"

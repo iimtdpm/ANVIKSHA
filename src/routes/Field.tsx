@@ -1,3 +1,4 @@
+import { download } from '../lib/download';
 import Transfer from './Transfer';
 import { adjusted, exclusions } from './ReviewTools';
 import { Link } from 'react-router';
@@ -45,6 +46,27 @@ export default function Field() {
           </div>
         </div>
       </div>
+      {localStorage.getItem('anviksha:v1:attempts') && (
+        <details className="my-4">
+          <summary>Earlier case data · saved on this device</summary>
+          <p>
+            Revision 2 uses new evidence rules and updated exhibits. Older responses remain separate to avoid
+            changing grades. Keep your archive private.
+          </p>
+          <button
+            className="underline"
+            onClick={() =>
+              download(
+                'earlier-attempts.json',
+                localStorage.getItem('anviksha:v1:attempts') || '{}',
+                'application/json',
+              )
+            }
+          >
+            Download earlier local records
+          </button>
+        </details>
+      )}
       <div className="seminar">
         <h2>Case library</h2>
         <label>

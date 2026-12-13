@@ -99,10 +99,10 @@ describe('Case Studio: the publish gate (brief §7.4)', () => {
 });
 
 describe('Dashboard data and CSV export (brief §7.5)', () => {
-  it('the simulated class summary matches the dossier', () => {
+  it('the seeded class summary uses unadjusted rubric inputs', () => {
     const s = summarise(SAMPLE_CASE, simulatedRows(SAMPLE_CASE))!;
     expect(s.n).toBe(40);
-    expect(Math.round(s.total!.mean * 10) / 10).toBe(61.4);
+    expect(Math.round(s.total!.mean * 10) / 10).toBe(57.1);
     expect(pct(s.meanAccuracy)).toBe(63);
     expect(pct(s.meanConfidence)).toBe(83);
     expect(s.discussFirst).toEqual(['C4', 'C6', 'C2']);

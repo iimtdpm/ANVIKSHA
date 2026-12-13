@@ -164,7 +164,7 @@ export const useAttempts = create<Store>()(
       reset: (list) => set({ attempts: Object.fromEntries(list.map((a) => [a.id, a])), current: {} }),
     }),
     {
-      name: `${STORAGE_NAMESPACE}:attempts`,
+      name: `${STORAGE_NAMESPACE}:attempts:r2`,
       version: 2,
       storage: createJSONStorage(() => localStorage),
       migrate: (persisted, version) => {

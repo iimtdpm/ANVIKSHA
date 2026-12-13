@@ -94,25 +94,42 @@ describe('gaming strategies (dossier §7.6)', () => {
 });
 
 describe('formulas (dossier §7.3)', () => {
-  it('cite every exhibit: weak sources cited beside a strong decisive source still pass', () => {
-    const all = kase.sources.map((s) => s.id);
-    const r = scoreAttempt(kase, {
-      claims: Object.fromEntries(
-        kase.claims.map((c) => [c.id, { label: c.key as never, confidence: 1, cited: all }]),
-      ),
+  const run = (cited: string[]) =>
+    scoreAttempt(kase, {
+      claims: Object.fromEntries(kase.claims.map((c) => [c.id, { ...PERFECT.claims[c.id]!, cited }])),
     });
-    expect(r.automatic.d2b).toBe(5);
+  it('blanket citations lose precision and both credibility checks', () => {
+    const r = run(kase.sources.map((s) => s.id));
+    expect(r.automatic.d2a).toBeCloseTo(5.833333);
+    expect(r.automatic.d2b).toBe(0);
+    expect(r.automatic.total).toBeLessThan(46);
   });
-  it('a weak source alone fails the trap; adding the strong decisive source passes it', () => {
-    const base = { ...REALISTIC.claims };
-    const fail = scoreAttempt(kase, {
-      claims: { ...base, C2: { label: 'Contradicted', confidence: 0.9, cited: ['E8'] } },
-    });
-    const pass = scoreAttempt(kase, {
-      claims: { ...base, C2: { label: 'Contradicted', confidence: 0.9, cited: ['E8', 'E3'] } },
-    });
-    expect(fail.claims.find((c) => c.id === 'C2')!.trapPassed).toBe(false);
-    expect(pass.claims.find((c) => c.id === 'C2')!.trapPassed).toBe(true);
+  it('repeating E5 earns no credibility points', () => {
+    expect(run(['E5']).automatic.d2b).toBe(0);
+    expect(run(['E5']).automatic.d2a).toBeCloseTo(0.833333);
+  });
+  it('empty or weak-only', () => {
+    for (const ids of [[], ['E7', 'E8']]) expect(run(ids).automatic.total).toBe(40);
+  });
+  it('weak or unrelated extras break precision even alongside the right source', () => {
+    for (const ids of [
+      ['E3', 'E8'],
+      ['E3', 'E5'],
+    ]) {
+      const c = run(ids).claims.find((x) => x.id === 'C2')!;
+      expect(c.trapPassed).toBe(false);
+      expect(c.decisiveCredit).toBe(0.75);
+    }
+  });
+  it('one of two sources earns partial credit and duplicates never help', () => {
+    for (const id of ['C4', 'C7', 'C8']) {
+      const ids = kase.claims.find((c) => c.id === id)!.decisive_sources;
+      const first = ids[0]!;
+      expect(run([first, first]).claims.find((c) => c.id === id)!.decisiveCredit).toBe(0.75);
+      expect(run(ids).claims.find((c) => c.id === id)!.decisiveCredit).toBe(1);
+    }
+    expect(run([]).claims.find((c) => c.id === 'C5')!.decisiveCredit).toBeNull();
+    expect(scoreAttempt(kase, PERFECT).automatic.total).toBe(55);
   });
   it('decisive source cited but misread earns half credit', () => {
     const r = scoreAttempt(kase, {

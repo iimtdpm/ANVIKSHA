@@ -30,12 +30,7 @@ export default function ConceptNote() {
     >
       <Section id="problem" title="The problem">
         <p>
-          Management graduates will increasingly receive analysis that GenAI has drafted first. The new
-          managerial skill is judging that analysis: accepting what the evidence supports, rejecting what it
-          contradicts, and recognising when neither the AI nor the evidence settles the question. Business
-          schools are permitting GenAI quickly, but they lack a practical, reusable and measurable way to
-          train and assess this judgement. Bans train no judgement. Warnings can backfire. &ldquo;Critique the
-          AI&rdquo; assignments are valuable but manual and unscored.
+          A manager reading an AI memo can make two costly mistakes. Accepting an attractive headline may hide fees. Rejecting the whole memo can discard a binding term. Students practise testing each claim and deciding when the evidence leaves a question open.
         </p>
       </Section>
 
@@ -96,7 +91,7 @@ export default function ConceptNote() {
           <li>commit to their own view before seeing the AI&apos;s;</li>
           <li>classify every claim as Verified, Contradicted, Unsupported, Misleading or Contested;</li>
           <li>
-            cite evidence from an evidence room that mixes audited accounts with WhatsApp forwards and press
+            cite evidence from an evidence room that mixes annual report extracts with WhatsApp forwards and press
             releases;
           </li>
           <li>state their confidence;</li>

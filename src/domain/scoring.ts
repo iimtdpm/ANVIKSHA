@@ -128,7 +128,7 @@ export function templateFeedback(kase: Case, result: ScoreResult) {
     improve.push(
       trap.cited.length === 0
         ? `On ${trap.id} you cited no evidence. ${list(trap.decisiveSources)} was the decisive source.`
-        : `On ${trap.id} your evidence was a weak source (${list(trap.citedWeak)}) without the decisive one. ${list(trap.decisiveSources)} was the decisive source.`,
+        : `On ${trap.id} compare your selection (${list(trap.cited)}) with the required set (${list(trap.decisiveSources)}). Cite all and only those sources.`,
     );
   }
   const near = result.claims.filter((c) => c.outcome === 'near-miss');

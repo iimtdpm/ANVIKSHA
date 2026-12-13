@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ENGINE_VERSION } from '../engine/kasauti-scoring';
 import { z } from 'zod';
 import type { Case } from '../domain/case';
 import { CategoryId } from '../domain/case';
@@ -11,6 +12,7 @@ const text = z.string().max(6000);
 const conf = z.number().min(20).max(100);
 const date = z.string().datetime();
 const packet = z.object({
+  scoringVersion: z.literal(ENGINE_VERSION),
   id: z.string().regex(/^att-[a-z0-9]+-[a-z0-9]+$/),
   caseId: text,
   classCode: z.string().regex(/^[A-Z0-9-]{1,20}$/),
@@ -98,6 +100,7 @@ export function Share({ attempt: a }: { attempt: Attempt }) {
             a.id + '.json',
             JSON.stringify({
               ...a,
+              scoringVersion: ENGINE_VERSION,
               queries: undefined,
               queryCount: a.queries.length,
               assisted: undefined,
@@ -191,7 +194,12 @@ export function ReviewTools({
                 failed++;
               }
             }
-            setMsg(added + ' imported · ' + failed + ' skipped (duplicate, invalid or different case).');
+            setMsg(
+              added +
+                ' imported · ' +
+                failed +
+                ' skipped (duplicate, invalid, earlier scoring version or different case).',
+            );
             e.target.value = '';
           }}
         />

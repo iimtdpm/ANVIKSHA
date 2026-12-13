@@ -30,9 +30,10 @@ export default function AiTransparency() {
       <Section id="in-use" title="Original classroom case">
         <p>
           Sahyadri uses fixed pushback lines. In practice, pushback and reflection, optional AI selects a
-          follow-up from a constrained menu and highlights a sentence. The provider receives the claim ID,
-          phase and up to 800 characters of reasoning. A local question replaces failed calls. Students need
-          no personal API key.
+          follow-up and combines a hypothetical change with a second question. The model selects from fixed
+          choices linked to exhibits and highlights a sentence. Hypotheticals are separate from case facts.
+          The provider receives the claim ID, phase and up to 800 characters of reasoning. A local question
+          replaces failed calls. Students need no personal API key.
         </p>
         <div className="card p-5">
           <p className="font-semibold">

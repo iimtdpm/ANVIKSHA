@@ -168,7 +168,13 @@ export default function Trial() {
             </p>
             Which clause would you change first, and who carries the risk if demand drops?
           </aside>
-          <p>This practice has no Kasauti grade. Explore a separate simulated ten-claim report below.</p>
+          <p>
+            <strong>Your practice · 3 claims · ungraded</strong>
+          </p>
+          <p>
+            Next, examine a different learner’s simulated 10-claim Kasauti report. Your answers do not feed
+            that score.
+          </p>
           <Link to={'/report/' + DEMO_ATTEMPT_ID}>View simulated report →</Link>　
           <Link to="/play/sahyadri-valley-fpo">Start full case</Link>
           <button

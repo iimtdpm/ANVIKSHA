@@ -32,8 +32,8 @@ export function buildDemoAttempt(): Attempt {
   const reasons: Record<string, string> = {
     C2: 'The term sheet (E3 cl. 6) says 45 days. FastPay is in the press release, not the contract.',
     C5: 'No exhibit gives Pune demand figures. A count of partner groups is not demand growth.',
-    C8: '₹11.5 lakh available is well short of the roughly ₹20 lakh the 45-day cycle ties up.',
-    C7: 'The survey question never mentioned exclusivity, so 58% is not support for it.',
+    C8: 'The day-seven need is ₹12.90 lakh against ₹11.5 lakh available.',
+    C7: 'The 58% came from volunteers, so I doubt this represents all members.',
   };
   const pushbackItems = selectPushback(kase, labels);
   return {
@@ -69,15 +69,15 @@ export function buildDemoAttempt(): Attempt {
         limitation: '',
       },
       C7: {
-        assumption: 'Support for selling online means support for exclusivity.',
-        argument: '58% said yes, but the survey question did not mention exclusivity (E5).',
+        assumption: 'The volunteers represent all members.',
+        argument: 'E5 omitted deductions and timing. I question whether support will hold.',
         counterargument: 'Four of the five largest growers oppose a two-year tie (E6).',
         limitation: '',
       },
       C8: {
         assumption: 'The memo assumes 45-day payment is affordable.',
         argument:
-          'At 60 t and ₹22/kg the FPO waits about six weeks for roughly ₹12 lakh a month while paying members within 7 days. That ties up around ₹18–20 lakh, but E4 shows only ₹11.5 lakh available.',
+          'The first delivery costs ₹1.50 lakh up front and ₹11.40 lakh on day seven. E4 shows only ₹11.5 lakh available and E3 gives payment on day 45.',
         counterargument: 'The FPO could draw more credit.',
         limitation: 'E4 gives no information on whether the bank would raise the limit.',
       },
@@ -85,10 +85,10 @@ export function buildDemoAttempt(): Attempt {
     decision: {
       finalChoice: 'Sign only with changes',
       recommendation:
-        'Do not sign in the current form. Ask for (1) payment within 7–10 days or a working-capital line from Platform Q, (2) a matching minimum-purchase commitment, and (3) no exit penalty in year 1. Pilot 20 t a month for one season, and survey members on exclusivity explicitly before any long-term commitment.',
+        'Do not sign in the current form. Ask for (1) payment within 7–10 days or a working-capital line from Platform Q, (2) a matching minimum-purchase commitment, and (3) no exit penalty in year 1. Pilot 20 t a month for one season, and survey members with all the terms disclosed before any long-term commitment.',
       risks:
         'Asking for changes may lose the offer, and a one-season pilot delays any gain from the new channel.',
-      nextSteps: 'Send Platform Q the three requested changes; run an explicit member survey on exclusivity.',
+      nextSteps: 'Send Platform Q the three requested changes; resurvey members on the full terms.',
       confidence: 70,
     },
     submittedAt: at,

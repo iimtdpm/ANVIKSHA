@@ -82,26 +82,22 @@ describe('C4 and C8 arithmetic (brief §9.2), recomputed from the exhibits', () 
     expect(claim('C4').explanation).toContain('₹19.20');
   });
 
-  it('C8: about ₹20 lakh needed against ₹11.5 lakh available', () => {
-    const lakh = 1e5;
-    const invoiced = minTonnes * 1000 * (mandi + premium);
-    const afterCommission = invoiced * (1 - commission);
-    const outstanding = afterCommission * (paymentDays / 30);
-    const logistics = minTonnes * 1000 * (transport + packing);
-    const need = outstanding + logistics;
-    const cash = fig('E4', /Cash and bank: ₹([\d.]+) lakh/);
-    const limit = fig('E4', /Cash-credit limit ₹([\d.]+) lakh/);
-    const drawn = fig('E4', /of which ₹([\d.]+) lakh is drawn/);
-    expect(invoiced / lakh).toBe(13.2);
-    expect((afterCommission / lakh).toFixed(1)).toBe('12.4');
-    expect((outstanding / lakh).toFixed(1)).toBe('18.6');
-    expect(logistics / lakh).toBe(1.5);
-    expect(Math.round(need / lakh)).toBe(20);
-    expect(cash + (limit - drawn)).toBe(11.5);
-    expect(claim('C8').explanation).toContain('about ₹20 lakh');
-    expect(claim('C8').explanation).toContain('₹11.5 lakh');
+  it('C7 asks about the same exclusive arrangement in both groups', () => {
+    expect(ex('E5')).toContain('two years of online exclusivity');
+    expect(ex('E6')).toContain('oppose');
   });
-
+  it('C8: first delivery leaves a day-seven gap before settlement', () => {
+    const kg = fig('E4', /deliver (\d+) tonnes/) * 1000;
+    const perKg = fig('E4', /growers ₹(\d+)/);
+    const funds =
+      fig('E4', /Cash and bank: ₹([\d.]+)/) +
+      fig('E4', /Cash-credit limit ₹([\d.]+)/) -
+      fig('E4', /of which ₹([\d.]+)/);
+    expect(paymentDays).toBeGreaterThan(7);
+    expect(kg).toBe(minTonnes * 1000);
+    expect(kg * (perKg + transport + packing) - funds * 1e5).toBe(140000);
+    expect(claim('C8').explanation).toContain('₹1.40 lakh');
+  });
   it('C6: February–March prices are below November–December in all three seasons of E2', () => {
     const rows = ex('E2')
       .split('\n')

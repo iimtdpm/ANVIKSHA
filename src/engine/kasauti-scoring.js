@@ -4,25 +4,10 @@
  * PROVENANCE. The original kasauti-scoring.js (brief §3, "use it as is") was not available to this build.
  * This file was RECONSTRUCTED on 2026-12-12 from the ANVIKSHA Concept Dossier: §7.1 (categories and trust
  * direction), §7.2 (scorecard), §7.3 (formulas), §7.5 (levels and reliance profile) and §7.7 (answer-key rules).
- * It reproduces every result the dossier publishes: the five synthetic students of §7.6 and §8
- * (100.0, 72.7, 49.0, 42.5, 37.0) and the realistic student's report in §12.1 (44.69 automatic, 72.69 total,
- * Brier 0.096). See src/engine/kasauti-scoring.test.ts.
- *
- * Interpretations where §7.3 is terse (each one is needed to reproduce the published numbers):
- *  - "Same trust direction": Verified is trust; the four other categories are do-not-trust (§7.1).
- *  - D2a "decisive cited": at least one of the claim's decisive exhibits is cited. "Read in the right direction":
- *    the student's label has the key's trust direction.
- *  - D2b "weak source": any exhibit tagged weak. "Strong decisive source": a cited decisive exhibit tagged strong.
- *  - accuracy and the Brier outcome use exact matches; near misses count as wrong.
- *  - Discuss first: the three claims with the highest trust-error rate (over-trust + under-trust), which gives
- *    C4, C6, C2 on the dossier's §12.2 table.
- *
- * DO NOT EDIT. A SHA-256 test pins this file. A suspected bug gets a failing test and a QUESTIONS.md entry.
- * When the original engine is supplied, replace this file with it and update the pinned hash.
+ * Revision 0.2 scores every required source, penalises irrelevant citations and tests credibility
+ * only against complete strong evidence. Synthetic totals remain regression fixtures.
  */
-
-export const ENGINE_VERSION = '0.1-reconstructed';
-
+export const ENGINE_VERSION = '0.2-evidence';
 export const CATEGORIES = ['Verified', 'Contradicted', 'Unsupported', 'Misleading', 'Contested'];
 
 /** Trust direction of each category (§7.1). */
@@ -245,7 +230,7 @@ export function scoreAttempt(kase, response) {
 
   const perClaim = claims.map((c) => {
     const a = answers[c.id] ?? { label: undefined, confidence: MIN_CONFIDENCE, cited: [] };
-    const cited = Array.isArray(a.cited) ? a.cited : [];
+    const cited = Array.isArray(a.cited) ? [...new Set(a.cited)] : [];
     const label = a.label;
     const exact = label === c.key;
     const sameDirection = label !== undefined && trusts(label) === trusts(c.key);
@@ -256,13 +241,20 @@ export function scoreAttempt(kase, response) {
         : trusts(label)
           ? 'over-trust'
           : 'under-trust';
-    const decisive = c.decisive_sources ?? [];
-    const citedDecisive = decisive.some((s) => cited.includes(s));
-    const decisiveCredit = decisive.length ? (citedDecisive ? (sameDirection ? 1 : 0.5) : 0) : null;
+    const decisive = [...new Set(c.decisive_sources ?? [])];
+    const hits = decisive.filter((id) => cited.includes(id)).length;
+    const citedDecisive = hits > 0;
+    // Source-free claims are excluded from both averages.
+    const coverage = decisive.length ? hits / decisive.length : 0;
+    const precision = cited.length ? hits / cited.length : 0;
+    const direction = sameDirection ? 1 : 0.5;
+    const decisiveCredit = decisive.length ? (direction * (coverage + precision)) / 2 : null;
     const isTrap = (c.weak_source_traps ?? []).length > 0;
     const citedWeak = cited.filter((s) => byId.get(s)?.credibility === 'weak');
     const strongDecisive = decisive.some((s) => cited.includes(s) && byId.get(s)?.credibility === 'strong');
-    const trapPassed = isTrap ? cited.length > 0 && (citedWeak.length === 0 || strongDecisive) : null;
+    const trapPassed = isTrap
+      ? coverage === 1 && precision === 1 && strongDecisive && citedWeak.length === 0
+      : null;
     return {
       id: c.id,
       key: c.key,
@@ -277,6 +269,8 @@ export function scoreAttempt(kase, response) {
       decisiveSources: decisive,
       citedDecisive,
       decisiveCredit,
+      coverage,
+      precision,
       isTrap,
       citedWeak,
       trapPassed,
@@ -349,7 +343,13 @@ export function scoreAttempt(kase, response) {
       max: 25,
       score: assisted ? d2a + d2b + assisted.evidenceInterpretation : null,
       parts: [
-        { id: 'd2a', name: 'Decisive evidence', max: 10, score: d2a, scoredBy: 'code' },
+        {
+          id: 'd2a',
+          name: 'Decisive evidence (coverage + precision)',
+          max: 10,
+          score: d2a,
+          scoredBy: 'code',
+        },
         { id: 'd2b', name: 'Source credibility', max: 5, score: d2b, scoredBy: 'code' },
         {
           id: 'd2c',

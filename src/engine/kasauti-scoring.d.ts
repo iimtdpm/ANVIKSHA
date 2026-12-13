@@ -74,6 +74,8 @@ export interface ScoredClaim {
   claimPoints: number;
   decisiveSources: string[];
   citedDecisive: boolean;
+  coverage: number;
+  precision: number;
   decisiveCredit: number | null;
   isTrap: boolean;
   citedWeak: string[];

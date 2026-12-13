@@ -94,7 +94,7 @@ export default function TeachingNote() {
             [
               '72–75',
               'Assign round 2 (parallel case) as homework',
-              'Explain that round 2 measures improvement',
+              'Compare both rounds and discuss differences in case difficulty',
             ],
           ]}
         />
@@ -132,7 +132,7 @@ export default function TeachingNote() {
               [
                 'Good',
                 '6–8',
-                'Uses relevant evidence; misses some context (e.g. a survey’s conditional wording)',
+                'Uses relevant evidence but overlooks sampling or payment assumptions',
               ],
               ['Developing', '3–5', 'Names sources but misreads or does not connect them'],
               ['Weak', '0–2', 'Asserts without evidence, or relies on weak sources'],
@@ -206,15 +206,29 @@ export default function TeachingNote() {
         <p>
           Assign a pseudonymous class code on Home. After submission choose “Export for faculty” under Review
           and next round. Send that JSON through a private course channel. Faculty open the matching
-          dashboard, select the local results view and use “Import student exports for this case”. Check
-          counts against attendance and review skipped files. The code alone does not sync devices. The public
-          demo gate offers no security. Use a private browser profile and delete files according to
-          institutional policy.
+          dashboard, close the simulated debrief, select This class, expand Class files and use “Import
+          student exports for this case”. Check counts against attendance and review skipped files. The code
+          alone does not sync devices. The public demo gate offers no security. Use a private browser profile
+          and delete files according to institutional policy.
         </p>
         <p>
           Students may flag a claim before exporting. Review the exhibit and document any change before
           confirming marks. Compare two independent raters on a sample. Discuss any scoring disagreement
           before graded use.
+        </p>
+      </Section>
+      <Section id="evidence-rules" title="How to mark citations">
+        <p>
+          For claims with decisive sources, coverage equals matches divided by required sources. Precision
+          equals matches divided by selected sources, or zero if empty. Each contributes five points across
+          the case. Halve both for a claim judged in the wrong trust direction. A credibility check requires
+          all and only the strong decisive sources. Discuss rejected evidence in a note. Review disputes
+          before assigning grades.
+        </p>
+        <p>
+          Sahyadri revision 2 asks about exclusivity directly. Distinguish voluntary survey responses from
+          grower interviews. For the cash test draw day 0, day 7 and day 45 on the board. Keep future receipts
+          separate from the cash needed to reach settlement.
         </p>
       </Section>
       <Section id="limits" title="Limits and contingencies">

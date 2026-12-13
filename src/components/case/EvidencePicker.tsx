@@ -9,6 +9,10 @@ export function EvidencePicker({ exhibits, value, onChange, nudge }: Props) {
   return (
     <fieldset>
       <legend className="mb-2 text-sm font-semibold">Evidence you relied on</legend>
+      <p className="mb-3 text-sm text-ink-soft">
+        Select all and only the exhibits that settle the claim. Extra and missing sources cost marks. Use your
+        note to discuss rejected or supplementary sources.
+      </p>
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5 sm:grid-cols-2">
         {exhibits.map((e) => (
           <li key={e.id}>
@@ -30,7 +34,7 @@ export function EvidencePicker({ exhibits, value, onChange, nudge }: Props) {
       </ul>
       {nudge && (
         <p className="mt-2 text-xs text-ink-soft" role="note">
-          No evidence selected. Which exhibit supports your judgement?
+          If the exhibits are silent, leave this empty. Otherwise cite the records that settle the claim.
         </p>
       )}
     </fieldset>

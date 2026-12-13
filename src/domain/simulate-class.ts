@@ -1,5 +1,5 @@
 import type { Case, CategoryId } from './case';
-import { scoreAttempt, type AssistedInput, type EngineResponse } from '../engine/kasauti-scoring';
+import { type AssistedInput, type EngineResponse } from '../engine/kasauti-scoring';
 
 /*
  * SIMULATED class of 40 for the dashboard demo. Not student data.
@@ -9,15 +9,13 @@ import { scoreAttempt, type AssistedInput, type EngineResponse } from '../engine
  *  - the per-claim outcome counts (so the heatmap, 63% mean accuracy and "Discuss first: C4, C6, C2" match);
  *  - the reliance-profile split, Over-trusting 19 · Calibrated 14 · Over-rejecting 4 · Inconsistent 3;
  *  - 36 weak-source trap falls out of 80 opportunities;
- *  - the mean Kasauti Score, 61.4: the illustrative assisted points are nudged, one point at a time, until the
- *    class mean rounds to 61.4.
  * Which student gets which outcome, every confidence, every citation and the spread of scores come from the seeded
  * draws below. The median and range therefore differ from the dossier's (60.4; 44.9–77.1); see BUILD_LOG.md.
  */
 
 export const SIM_SEED = 20261212;
 export const SIM_N = 40;
-export const SIM_TARGET_MEAN = 61.4;
+
 export const SIM_PROFILES = {
   'Over-trusting': 19,
   Calibrated: 14,
@@ -216,21 +214,6 @@ export function simulateClass(kase: Case, seed = SIM_SEED, n = SIM_N): Simulated
     };
     return { claims, assisted };
   });
-
-  // 5. Nudge the illustrative assisted points, one point per student in turn, until the class mean rounds to 61.4.
-  const meanTotal = () => sum(students.map((s) => scoreAttempt(kase, s).total ?? 0)) / n;
-  const parts = ['decisionQuality', 'focusReasoning', 'evidenceInterpretation'] as const;
-  const max = { decisionQuality: 15, focusReasoning: 12, evidenceInterpretation: 10 };
-  for (
-    let step = 0;
-    step < 2000 && Math.abs(Math.round(meanTotal() * 10) / 10 - SIM_TARGET_MEAN) > 1e-9;
-    step++
-  ) {
-    const dir = meanTotal() < SIM_TARGET_MEAN ? 1 : -1;
-    const s = students[step % n]!;
-    const part = parts[Math.floor(step / n) % parts.length]!;
-    s.assisted[part] = clamp(s.assisted[part] + dir, 0, max[part]);
-  }
 
   return students.map((response, i) => ({
     alias: `Simulated student ${String(i + 1).padStart(2, '0')}`,
