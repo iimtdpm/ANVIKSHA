@@ -1,5 +1,4 @@
 import './about.css';
-import LiveCoach from '../components/play/LiveCoach';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Page, Sub, DataTable } from '../components/layout/Page';
@@ -81,14 +80,6 @@ export default function About() {
           </>
         }
       >
-        <div id="coach">
-          <LiveCoach
-            example
-            claim="Sales rose after a price cut, so the cut caused the increase."
-            reason="The sales report shows higher volume in the same month."
-          />
-        </div>
-
         <details id="problem">
           <summary>Research findings</summary>
           <div className="prose-reading">

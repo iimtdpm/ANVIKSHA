@@ -1,4 +1,3 @@
-import LiveCoach from './LiveCoach';
 import { useRef, useState } from 'react';
 import { Bot, Lock, Plus, Trash2, PanelRightOpen, X } from 'lucide-react';
 import type { Case } from '../../domain/case';
@@ -471,7 +470,6 @@ export function PushbackStep({ kase, attempt, update, readOnly }: StepProps) {
                 />
               </div>
             </fieldset>
-            {!readOnly && r.reason.trim() && <LiveCoach claim={claim.text} reason={r.reason} />}
             {isPushbackComplete(r) && <p className="text-xs text-verified-ink">Response recorded.</p>}
           </li>
         );

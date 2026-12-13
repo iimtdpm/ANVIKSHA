@@ -29,9 +29,7 @@ export default function AiTransparency() {
       </Section>
       <Section id="in-use" title="Original classroom case">
         <p>
-          Live coaching is optional in About and during Pushback. Chrome can generate a question on device.
-          The Groq option sends the displayed claim and reasoning directly to Groq using your personal key.
-          The app keeps no copy of the key after the request. Generated questions do not affect scoring.
+          Pushback uses case-specific questions. Students need no personal API key.
         </p>
         <div className="card p-5">
           <p className="font-semibold">

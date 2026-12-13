@@ -39,8 +39,8 @@ export default function Field() {
             <Link to={'/play/' + ids[order[0]!]}>
               Start {order[0] ? 'Tiruppur' : 'Sahyadri'} <ArrowRight size={18} />
             </Link>
-            <Link to="/about#coach">
-              <Sparkles size={17} /> Try AI coach
+            <Link to="/lab">
+              <Sparkles size={17} /> Open Decision Lab
             </Link>
           </div>
         </div>

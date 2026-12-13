@@ -204,20 +204,17 @@
   margin: 0;
   min-width: 0;
 }
-.story > article > div > div > details,
-#coach .live-coach {
+.story > article > div > div > details {
   border: 1px solid #dce0f2;
   background: white;
   border-radius: 14px;
   padding: 17px 22px;
   color: #202442;
 }
-.story > article > div > div > details[open],
-#coach {
+.story > article > div > div > details[open] {
   grid-column: 1/-1;
 }
-.story > article > div > div > details > summary,
-#coach summary {
+.story > article > div > div > details > summary {
   font-weight: 600;
   font-size: 16px;
   cursor: pointer;
@@ -234,13 +231,6 @@
 .story .prose-reading > div,
 .story .prose-reading > p {
   margin-top: 14px;
-}
-#coach .live-coach {
-  background: #eae8ff;
-  color: #383292;
-}
-#coach .live-coach button {
-  background: #3e379b;
 }
 @media (max-width: 700px) {
   .story > article > div > div {

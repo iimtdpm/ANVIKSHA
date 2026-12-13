@@ -115,8 +115,7 @@ export default function ConceptNote() {
           approval.
         </p>
         <p className="text-sm text-ink-soft">
-          The Evidence Room retrieves exact passages. During Pushback, students can request an additional
-          question from on-device AI or Groq.
+          The Evidence Room retrieves exact passages. The Decision Lab offers optional AI coaching.
         </p>
       </Section>
 
