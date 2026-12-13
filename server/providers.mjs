@@ -72,20 +72,30 @@ export async function generate(settings, system, data) {
           401: 'provider_auth',
           402: 'provider_billing',
           403: 'provider_forbidden',
-          404: 'provider_model_unavailable',
+          404: 'provider_endpoint_missing',
           413: 'provider_size',
           429: 'provider_limit',
         };
         if (provider === 'groq' && [400, 404].includes(response.status)) {
           const body = await response.json().catch(() => null);
-          if (['model_decommissioned', 'model_not_found'].includes(body?.error?.code)) {
-            const fallback = 'llama-3.3-70b-versatile';
-            if (!n && !settings.faculty && model !== fallback) {
-              settings.model = req.body.model = fallback;
-              continue;
+          const missing = ['model_decommissioned', 'model_not_found'].includes(body?.error?.code);
+          if (!settings.faculty && !n && (missing || response.status === 404)) {
+            const models = await fetch('https://api.groq.com/openai/v1/models', {
+              headers: req.headers, redirect: 'error', signal,
+            });
+            if (!models.ok) return { error: errors[models.status] ?? 'provider_catalog_error' };
+            const list = (await models.json()).data;
+            const fallback = ['openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b']
+              .find(id => id !== model && list?.some(m => m.id === id && m.active !== false));
+            if (!fallback) return { error: 'provider_no_compatible_model' };
+            settings.model = req.body.model = fallback;
+            if (fallback.startsWith('openai/gpt-oss-')) {
+              req.body.reasoning_effort = 'low';
+              req.body.max_completion_tokens = 1024;
             }
-            return { error: 'provider_model_unavailable' };
+            continue;
           }
+          if (missing) return { error: 'provider_model_unavailable' };
         }
         return { error: errors[response.status] ?? 'provider_error' };
       }
