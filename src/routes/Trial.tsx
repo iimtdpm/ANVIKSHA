@@ -84,7 +84,7 @@ export default function Trial() {
           {answers[step] ? (
             <>
               <p>
-                Your call · {answers[step]}　 Draft key · {c[4]}
+                Your call · {answers[step]} Draft key · {c[4]}
               </p>
               <p>{c[5]}</p>
               <button onClick={() => next(step + 1)}>
@@ -163,7 +163,7 @@ export default function Trial() {
           <aside>
             <strong>{claims.filter((v, i) => answers[i] === v[4]).length} / 3 exact verdicts</strong>
             <p>
-              Over-trust · {answers.slice(1).filter((x) => x === 'Verified').length}/2　 Under-trust ·{' '}
+              Over-trust · {answers.slice(1).filter((x) => x === 'Verified').length}/2 Under-trust ·{' '}
               {Number(answers[0] !== 'Verified')}/1
             </p>
             Which clause would you change first, and who carries the risk if demand drops?
@@ -175,7 +175,7 @@ export default function Trial() {
             Next, examine a different learner’s simulated 10-claim Kasauti report. Your answers do not feed
             that score.
           </p>
-          <Link to={'/report/' + DEMO_ATTEMPT_ID}>View simulated report →</Link>　
+          <Link to={'/report/' + DEMO_ATTEMPT_ID}>View simulated report →</Link>
           <Link to="/play/sahyadri-valley-fpo">Start full case</Link>
           <button
             onClick={() => {

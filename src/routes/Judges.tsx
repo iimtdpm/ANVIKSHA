@@ -151,17 +151,28 @@ export default function Judges() {
             assisted points: each is marked where it appears.
           </li>
           <li>
-            <strong>Reusable.</strong> The Case Studio turns any case with exhibits into a new judgement lab,
-            behind a publish gate.
+            <strong>Reusable.</strong> Faculty can adapt cases with exhibits in Studio, behind a publish gate.
           </li>
         </ul>
       </Section>
 
       <Section id="documents" title="Documents">
         {!__SINGLE_FILE__ && (
+          <a
+            className="mb-4 inline-block rounded-xl bg-basalt px-5 py-3 font-semibold text-white"
+            href="/assets/prompted/ANVIKSHA-PromptEd-2026.zip"
+            download
+          >
+            Download all five submission items · ZIP
+          </a>
+        )}
+        {!__SINGLE_FILE__ && (
           <div className="mb-4 flex flex-wrap gap-5">
             <a className="underline" href="/assets/prompted/ANVIKSHA-Concept.pdf">
               Concept note · PDF
+            </a>
+            <a className="underline" href="/assets/prompted/ANVIKSHA-Teaching.pdf">
+              Teaching note · PDF
             </a>
             <a className="underline" href="/assets/prompted/ANVIKSHA-Prompt-Log.pdf">
               Prompt log · PDF
