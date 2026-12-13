@@ -45,7 +45,7 @@ export function config(env) {
     (provider === 'gemini' && model.includes('/'))
   )
     return null;
-  return { provider, model, key };
+  return { provider, model, key: key.trim().replace(/^Bearer\s+/i, '') };
 }
 export async function generate(settings, system, data) {
   const { provider, model, key } = settings;
@@ -65,7 +65,24 @@ export async function generate(settings, system, data) {
         signal,
       });
       if (response.status >= 500 && !n) continue;
-      if (!response.ok) return { error: response.status === 429 ? 'provider_limit' : 'provider_error' };
+      if (!response.ok) {
+        // Expose only fixed categories, never credentials or the provider response.
+        const errors = {
+          400: 'provider_bad_request',
+          401: 'provider_auth',
+          402: 'provider_billing',
+          403: 'provider_forbidden',
+          404: 'provider_model_unavailable',
+          413: 'provider_size',
+          429: 'provider_limit',
+        };
+        if (provider === 'groq' && [400, 404].includes(response.status)) {
+          const body = await response.json().catch(() => null);
+          if (['model_decommissioned', 'model_not_found'].includes(body?.error?.code))
+            return { error: 'provider_model_unavailable' };
+        }
+        return { error: errors[response.status] ?? 'provider_error' };
+      }
       const payload = await response.json();
       const raw = req.read(payload);
       if (typeof raw !== 'string' || raw.length > (settings.faculty ? 45000 : 4096))
