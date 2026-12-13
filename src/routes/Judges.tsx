@@ -77,6 +77,24 @@ export default function Judges() {
       intro={<p>Try three claims, then inspect a separate simulated report and class.</p>}
     >
       <Trial />
+      {!__SINGLE_FILE__ && (
+        <details className="card my-5 p-5">
+          <summary className="cursor-pointer font-semibold">Watch the narrated demo · 2 min 29 sec</summary>
+          <video
+            controls
+            playsInline
+            preload="none"
+            className="mt-4 w-full rounded-xl"
+            aria-label="Sahyadri Valley case walkthrough"
+            src="/assets/prompted/ANVIKSHA-Demo.mp4"
+          >
+            <track kind="captions" src="/assets/prompted/demo.vtt" srcLang="en" label="English" />
+          </video>
+          <a className="mt-3 inline-block underline" href="/assets/prompted/ANVIKSHA-Demo.mp4" download>
+            Download video
+          </a>
+        </details>
+      )}
       <Section id="tour" title="Explore the full case">
         <ol className="space-y-4">
           {STEPS.map((s) => (
@@ -135,6 +153,16 @@ export default function Judges() {
       </Section>
 
       <Section id="documents" title="Documents">
+        {!__SINGLE_FILE__ && (
+          <div className="mb-4 flex flex-wrap gap-5">
+            <a className="underline" href="/assets/prompted/ANVIKSHA-Concept.pdf">
+              Concept note · PDF
+            </a>
+            <a className="underline" href="/assets/prompted/ANVIKSHA-Prompt-Log.pdf">
+              Prompt log · PDF
+            </a>
+          </div>
+        )}
         <ul className="grid gap-2 sm:grid-cols-2">
           {[
             ['/concept-note', 'Concept note'],
