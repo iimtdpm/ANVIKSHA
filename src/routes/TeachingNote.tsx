@@ -196,6 +196,39 @@ export default function TeachingNote() {
           ]}
         />
       </Section>
+      <Section id="implementation" title="Running a class across devices">
+        <p>
+          Use Sahyadri for formative practice. Open the judge tour to inspect a simulated report and
+          dashboard. Before grading, independently check the eight exhibits, every claim and pushback, and
+          each calculation. In Studio record named approval for a reviewed case. Use the same case version on
+          all devices.
+        </p>
+        <p>
+          Assign a pseudonymous class code on Home. After submission choose “Export for faculty” under Review
+          and next round. Send that JSON through a private course channel. Faculty open the matching
+          dashboard, select the local results view and use “Import student exports for this case”. Check
+          counts against attendance and review skipped files. The code alone does not sync devices. The public
+          demo gate offers no security. Use a private browser profile and delete files according to
+          institutional policy.
+        </p>
+        <p>
+          Students may flag a claim before exporting. Review the exhibit and document any change before
+          confirming marks. Compare two independent raters on a sample. Discuss any scoring disagreement
+          before graded use.
+        </p>
+      </Section>
+      <Section id="limits" title="Limits and contingencies">
+        <p>
+          The sample key awaits faculty review. Ten claims give noisy confidence estimates. The weights and
+          case equivalence need validation. Synthetic results establish no learning gain. Practice is
+          ungraded. The finance extension uses different scoring.
+        </p>
+        <p>
+          With the case open, skip optional AI if the service fails and use the printed case questions or
+          local prompts. Ask what evidence would reverse the recommendation. Keep personal details out of
+          answers and obtain separate consent before research use.
+        </p>
+      </Section>
     </Page>
   );
 }

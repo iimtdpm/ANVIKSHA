@@ -108,14 +108,16 @@ export default function ConceptNote() {
 
       <Section id="genai" title="Role of GenAI">
         <p>
-          GenAI acts as a teaching assistant on both sides of the classroom. For faculty, it drafts the memo,
-          the claims, a draft answer key, weak-source traps and pushback lines from any case. For students, it
-          answers questions only from the exhibits and argues back persuasively. It never decides correctness.
-          Faculty approve every claim, code checks every number, and the student-facing memo is frozen after
-          approval.
+          In Sahyadri Valley, 1,150 growers face an offer of ₹2 more per kilogram. Learners must test whether
+          a higher invoice leaves growers better off after commission, delivery and packing. The case memo
+          stays fixed. Students can ask a live model to choose a challenge linked to an exhibit and a sentence
+          they wrote during pushback or reflection. The model cannot award marks. If unavailable, a labelled
+          local prompt keeps the exercise moving.
         </p>
         <p className="text-sm text-ink-soft">
-          The Evidence Room retrieves exact passages. The Decision Lab offers optional AI coaching.
+          The Evidence Room quotes case documents through local search. Faculty can edit a sample in Studio.
+          Live drafting and rubric suggestions require separate configuration. The fictional sample key awaits
+          independent review.
         </p>
       </Section>
 
@@ -133,12 +135,11 @@ export default function ConceptNote() {
 
       <Section id="score" title="The Kasauti Score">
         <p>
-          A 100-point scorecard: claim judgement 25; evidence intelligence 25; critical reasoning 20;
-          confidence calibration 15; decision quality 15. Fifty-five points are scored deterministically
-          against the faculty key. Forty-five are rubric-based and confirmed by faculty. The score penalises
-          both over-trust and under-trust: in our engine tests, accepting every claim scores 42.5 and
-          rejecting every claim scores 49. Students score highly for sound, evidence-based managerial
-          judgement, not for catching hallucinations.
+          The full case gives 25 points each to judgement and evidence, 20 to reasoning and 15 each to
+          calibration and decision quality. Half the weight goes to testing individual claims because managers
+          need to justify what they accept as well as what they reject. Code scores 55 points. Faculty assess
+          45 by rubric. In synthetic tests with 28 illustrative rubric points, accepting everything scored
+          42.5 and rejecting everything scored 49. These are engineering checks.
         </p>
       </Section>
 
@@ -152,16 +153,17 @@ export default function ConceptNote() {
 
       <Section id="differentiation" title="Differentiation">
         <p>
-          AI tutors make AI a better teacher; ANVIKSHA makes students better judges of AI. It turns the
-          &ldquo;critique the AI&rdquo; practice into a reusable, scored, calibrated and faculty-authored
-          artefact.
+          Students practise both accepting sound advice and rejecting flawed advice. A board can reach a
+          different decision and still earn full decision marks by defending it with evidence, trade-offs and
+          feasible next steps.
         </p>
       </Section>
 
       <Section id="scalability" title="Scalability">
         <p>
-          ANVIKSHA works on any topic, in any browser, with no case licences. Each case is a ready teaching
-          module: case, evidence, verified key, teaching note and dashboard.
+          Sahyadri is the flagship. Tiruppur offers a second full exercise. Quick-Commerce uses a separate
+          finance score. The three-claim preview is ungraded. Class codes group local attempts. Cross-device
+          review uses private file exchange.
         </p>
       </Section>
     </Page>

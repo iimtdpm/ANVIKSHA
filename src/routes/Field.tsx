@@ -34,13 +34,13 @@ export default function Field() {
             Would you
             <br /> <em>trust this AI?</em>
           </h1>
-          <p>Audit a business memo. Defend your decision.</p>
+          <p>Audit AI advice. Test the evidence. Defend your decision.</p>
           <div className="launchActions">
             <Link to={'/play/' + ids[order[0]!]}>
               Start {order[0] ? 'Tiruppur' : 'Sahyadri'} <ArrowRight size={18} />
             </Link>
-            <Link to="/lab">
-              <Sparkles size={17} /> Open Decision Lab
+            <Link to="/judges">
+              <Sparkles size={17} /> 5-minute demo
             </Link>
           </div>
         </div>
@@ -48,7 +48,7 @@ export default function Field() {
       <div className="seminar">
         <h2>Case library</h2>
         <label>
-          Class code{' '}
+          Class code (local){' '}
           <input
             placeholder="Optional"
             maxLength={20}
@@ -77,7 +77,7 @@ export default function Field() {
               <p>{['Sign an exclusive deal?', 'Take the rush order?', 'Open three more hubs?'][i]}</p>
               <div className="caseTime">
                 <Timer size={14} />
-                {i === 2 ? 'Self-paced' : '40 min · Round ' + (n + 1)}
+                {i === 2 ? 'Separate finance exercise' : '40 min · Round ' + (n + 1)}
               </div>
               <svg viewBox="0 0 170 96" aria-hidden="true">
                 {Array.from({ length: 20 }, (_, k) => (
@@ -100,7 +100,7 @@ export default function Field() {
       <div className="toolRow">
         <Link to="/dashboard/sahyadri-valley-fpo">Dashboard</Link>
         <Link to="/teaching-note">Teaching guide</Link>
-        {!__SINGLE_FILE__ && <a href="/assets/loom/index.html">12-minute practice</a>}
+        <Link to="/studio">Faculty tools</Link>
       </div>
       <details open={results.some(Boolean)}>
         <summary>Compare rounds</summary>

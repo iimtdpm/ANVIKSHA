@@ -1,0 +1,71 @@
+.trial {
+  background: radial-gradient(ellipse at top right, #373075, transparent 65%), #0b122b;
+  color: #eef3ff;
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 38px);
+  line-height: 1.5;
+  margin: 18px auto;
+  outline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.trial h2 {
+  font-size: clamp(23px, 3vw, 36px);
+  line-height: 1.14;
+  color: white;
+  margin: 12px 0;
+}
+.trial .tag {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #90eced;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.trial progress,
+.trial meter {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin: 10px 0;
+  accent-color: #31d1cb;
+}
+.trial p {
+  margin: 9px 0;
+  color: #e5ebff;
+}
+.trial button,
+.trial a {
+  display: inline-block;
+  padding: 12px 17px;
+  background: #98f0e6;
+  color: #0f2342;
+  border-radius: 12px;
+  font-weight: 600;
+  margin: 10px 8px 10px 0;
+  cursor: pointer;
+}
+.trial button:hover,
+.trial a:hover {
+  background: white;
+}
+.trial button:disabled {
+  opacity: 0.6;
+}
+.trial aside {
+  background: #ffffff12;
+  padding: 18px;
+  border-left: 3px solid #9587fc;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+.trial input {
+  display: block;
+  color: #102044;
+  background: white;
+  width: 100%;
+  margin-top: 8px;
+}
+.trial summary {
+  cursor: pointer;
+}

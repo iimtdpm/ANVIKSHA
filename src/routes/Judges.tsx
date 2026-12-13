@@ -1,3 +1,4 @@
+import Trial from './Trial';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { RotateCcw } from 'lucide-react';
@@ -25,7 +26,7 @@ const STEPS: Step[] = [
     n: 1,
     title: 'The problem',
     text: 'Why good advice gets dismissed.',
-    to: '/#evidence',
+    to: '/about#problem',
     cta: 'Show me the evidence',
   },
   {
@@ -73,9 +74,10 @@ export default function Judges() {
     <Page
       eyebrow="For judges"
       title="The five-minute tour"
-      intro={<p>Five stops. One fictional case. All demonstration results are simulated.</p>}
+      intro={<p>Try three claims, then inspect a separate simulated report and class.</p>}
     >
-      <Section id="tour" title="The tour">
+      <Trial />
+      <Section id="tour" title="Explore the full case">
         <ol className="space-y-4">
           {STEPS.map((s) => (
             <li key={s.n} className="card grid gap-4 p-5 sm:grid-cols-[3rem_1fr_auto] sm:items-center">
@@ -115,11 +117,11 @@ export default function Judges() {
         <ul className="list-disc space-y-2 pl-6">
           <li>
             <strong>Two-sided scoring.</strong> Accepting every claim scores 42.5 and rejecting every claim
-            49.0 in the engine tests; the realistic student reaches 72.7.
+            49.0 in synthetic tests with 28 illustrative rubric points each. A mixed response reaches 72.7.
           </li>
           <li>
-            <strong>Truth from faculty only.</strong> The 55 automatic points come from a deterministic engine
-            scored against a faculty key; no model decides what is correct.
+            <strong>Faculty review pending.</strong> The 55 automatic points come from a deterministic engine
+            scored against a draft key; no model decides what is correct.
           </li>
           <li>
             <strong>Honest labels.</strong> Illustrative case, synthetic attempt, simulated class, provisional
@@ -161,6 +163,12 @@ export default function Judges() {
           <Button
             variant="secondary"
             onClick={() => {
+              if (
+                !window.confirm(
+                  'Erase all locally stored attempts, markings and Studio cases on this device?',
+                )
+              )
+                return;
               resetAttempts([buildDemoAttempt()]);
               resetStudio();
               setDone(true);

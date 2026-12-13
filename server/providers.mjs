@@ -48,14 +48,20 @@ export function config(env) {
   return { provider, model, key: key.trim().replace(/^Bearer\s+/i, '') };
 }
 export async function generate(settings, system, data) {
-  const { provider, model, key } = settings;
-  const req = adapters[provider](key, model, system, JSON.stringify(data));
+  const { provider, key } = settings;
+  if (provider === 'groq' && !settings.faculty && settings.model === 'llama-3.1-8b-instant')
+    settings.model = 'openai/gpt-oss-20b';
+  const req = adapters[provider](key, settings.model, system, JSON.stringify(data));
+  if (provider === 'groq' && settings.model.startsWith('openai/gpt-oss-')) {
+    req.body.reasoning_effort = 'low';
+    req.body.max_completion_tokens = 1024;
+  }
   if (settings.faculty) {
     if (provider === 'gemini') req.body.generationConfig.maxOutputTokens = 8192;
     else req.body.max_completion_tokens = 8192;
   }
   for (let n = 0; n < 2; n++) {
-    const signal = AbortSignal.timeout(settings.faculty ? 40000 : 4000);
+    const signal = AbortSignal.timeout(settings.faculty ? 40000 : 7500);
     try {
       const response = await fetch(req.url, {
         method: 'POST',
@@ -81,12 +87,18 @@ export async function generate(settings, system, data) {
           const missing = ['model_decommissioned', 'model_not_found'].includes(body?.error?.code);
           if (!settings.faculty && !n && (missing || response.status === 404)) {
             const models = await fetch('https://api.groq.com/openai/v1/models', {
-              headers: req.headers, redirect: 'error', signal,
+              headers: req.headers,
+              redirect: 'error',
+              signal,
             });
             if (!models.ok) return { error: errors[models.status] ?? 'provider_catalog_error' };
             const list = (await models.json()).data;
-            const fallback = ['openai/gpt-oss-20b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b']
-              .find(id => id !== model && list?.some(m => m.id === id && m.active !== false));
+            const fallback = [
+              'openai/gpt-oss-20b',
+              'llama-3.3-70b-versatile',
+              'llama-3.1-8b-instant',
+              'openai/gpt-oss-120b',
+            ].find((id) => id !== settings.model && list?.some((m) => m.id === id && m.active !== false));
             if (!fallback) return { error: 'provider_no_compatible_model' };
             settings.model = req.body.model = fallback;
             if (fallback.startsWith('openai/gpt-oss-')) {

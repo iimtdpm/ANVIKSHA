@@ -117,7 +117,7 @@ export default function About() {
             </p>
             <Sub title="Plausible is not the same as defensible">
               <p>
-                GenAI makes <em>plausible</em> analysis free. <strong>Plausible</strong> sounds right.{' '}
+                GenAI can produce plausible analysis quickly. <strong>Plausible</strong> sounds right.{' '}
                 <strong>Defensible</strong> survives evidence, arithmetic, alternative explanations and
                 context. A <em>Misleading</em> claim uses true facts to reach an unjustified conclusion; a{' '}
                 <em>Contested</em> claim is one on which the evidence genuinely points both ways.
@@ -130,7 +130,7 @@ export default function About() {
             <Sub title="Design commitments">
               <ol className="list-decimal space-y-2 pl-6">
                 <li>
-                  <strong>Faculty own the truth.</strong> Every answer key is approved claim by claim by a
+                  <strong>Faculty own the truth.</strong> A new key requires claim-by-claim approval by a
                   faculty member. GenAI drafts; it never decides correctness.
                 </li>
                 <li>
@@ -405,17 +405,14 @@ export default function About() {
           <summary>Design choices</summary>
           <div className="prose-reading">
             <p>
-              <strong>New is the combination:</strong> five-category, two-sided claim judgement against a
-              faculty-verified key; calibration and discrimination scoring; commit-before-AI plus persuasive
+              <strong>Design choices:</strong> five-category, two-sided claim judgement against a
+              fixed key (sample review pending); calibration and discrimination scoring; commit-before-AI plus persuasive
               pushback; an evidence room graded by credibility, with weak-source traps; omission-spotting;
               faculty authoring in which GenAI drafts and humans verify behind a publish gate; and a framing
               of AI output as testimony.
             </p>
             <p>
-              <strong>Not new, and we say so:</strong> asking students to critique AI; the cognitive-forcing
-              idea; proper scoring rules; AI-assisted grading. We found no tool that combines these into a
-              reusable, measurable teaching artefact for management education, but that does not prove none
-              exists.
+              <strong>Precedents.</strong> AI critique, cognitive forcing, proper scoring rules and assisted grading all have prior uses. Our contribution is their integration in a management case.
             </p>
           </div>
         </details>
@@ -499,7 +496,7 @@ export default function About() {
                 ],
                 [
                   'Privacy',
-                  'No personal data needed: attempts are stored in the browser under a pseudonymous class code. The Decision Lab sends stage metadata and shares selected responses when you request help. Consent is required for any research use.',
+                  'No personal data needed: attempts are stored in the browser under a pseudonymous class code. Optional Sahyadri coaching sends a claim ID, phase and reasoning excerpt. The Decision Lab sends stage metadata and shares selected responses when you request help. Consent is required for any research use.',
                 ],
                 [
                   'Transparency about our own AI use',

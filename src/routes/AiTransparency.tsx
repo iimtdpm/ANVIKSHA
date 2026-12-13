@@ -15,7 +15,7 @@ export default function AiTransparency() {
       intro={
         <p>
           GenAI is used where it does something a static case cannot. It is never used to decide what is true:
-          faculty approve the answer key, and code scores against it.
+          code uses a fixed key. The sample awaits independent faculty review.
         </p>
       }
     >
@@ -29,11 +29,14 @@ export default function AiTransparency() {
       </Section>
       <Section id="in-use" title="Original classroom case">
         <p>
-          Pushback uses case-specific questions. Students need no personal API key.
+          Sahyadri uses fixed pushback lines. In practice, pushback and reflection, optional AI selects a
+          follow-up from a constrained menu and highlights a sentence. The provider receives the claim ID,
+          phase and up to 800 characters of reasoning. A local question replaces failed calls. Students need
+          no personal API key.
         </p>
         <div className="card p-5">
           <p className="font-semibold">
-            {live ? `Provider: ${CONFIG.llmProvider}` : 'The original sample case uses local rules.'}
+            {live ? `Provider: ${CONFIG.llmProvider}` : 'Core assessment runs locally.'}
           </p>
           <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
             <li>
@@ -45,7 +48,9 @@ export default function AiTransparency() {
               drafts awaiting faculty review, and the Pushback step labels them as drafts.
             </li>
             <li>Feedback on the report is written by fixed rules from the answer key and the diagnostics.</li>
-            <li>The 45 assisted points are marked by faculty in the dashboard; nothing pre-fills them.</li>
+            <li>
+              Faculty mark the 45 assisted points. Optional AI suggestions require separate setup and review.
+            </li>
             <li>
               &ldquo;Draft with AI&rdquo; in the Case Studio loads a pre-generated example, labelled
               &ldquo;AI-drafted example (pre-generated)&rdquo;.
@@ -67,7 +72,7 @@ export default function AiTransparency() {
               'Authoring assistant (faculty)',
               'Drafts the memo, claims, draft key, decisive-evidence links, weak-source traps, omissions and pushback lines',
               'Publish anything unapproved',
-              'Per-claim faculty approval; numbers checked in code',
+              'Per-claim faculty approval; manual numerical review required',
               'Example or optional live draft with a faculty token',
             ],
             [
@@ -111,10 +116,12 @@ export default function AiTransparency() {
 
       <Section id="controls" title="How hallucinations are controlled">
         <ol className="list-decimal space-y-2 pl-6">
-          <li>Ground truth comes from faculty, not from a model. The key is approved claim by claim.</li>
           <li>
-            Numbers are checked in code: the Studio flags any figure in a claim that the exhibits do not
-            contain or support.
+            Ground truth comes from faculty, not from a model. New cases require approval claim by claim.
+          </li>
+          <li>
+            Numeric checks assist review. Faculty must recompute derived figures and decide what the exhibits
+            support.
           </li>
           <li>The memo is frozen after approval, so live questions cannot change the case or answer key.</li>
           <li>Evidence answers are restricted to the exhibits, with mandatory word-for-word quotes.</li>
@@ -125,7 +132,7 @@ export default function AiTransparency() {
 
       <Section id="oversight" title="Human oversight, privacy and integrity">
         <ul className="list-disc space-y-2 pl-6">
-          <li>Faculty approve every case and can override every assisted score.</li>
+          <li>Faculty review new cases before publication and can override every assisted score.</li>
           <li>
             Attempts are stored only in this browser under a pseudonymous class code. No personal data is
             needed, and optional Decision Lab assistance sends only the inputs listed beside each request.
@@ -143,7 +150,8 @@ export default function AiTransparency() {
           its tests, and the adaptation of dossier text into pages were produced with an AI coding assistant
           (Claude by Anthropic and OpenAI Codex), directed and reviewed by the team. The scoring engine was
           reconstructed from the dossier&apos;s published formulas and checked against every number the
-          dossier reports. Each use is logged in <code>AI_USAGE.md</code> in the project repository.
+          dossier reports. Earlier development is documented in <code>AI_USAGE.md</code> in the project
+          repository.
         </p>
         <p>
           See also the <Link to="/about#sources">Source Register</Link>: a claim is shown only once its source

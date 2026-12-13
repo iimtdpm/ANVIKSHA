@@ -1,3 +1,4 @@
+import { inquiry } from '../server/inquiry.mjs';
 import { createHash, randomBytes } from 'node:crypto';
 import { config, generate } from '../server/providers.mjs';
 import { prepare, requests, version } from '../server/teaching.mjs';
@@ -31,6 +32,7 @@ export default async function coach(req, res) {
   if (!limit(req.headers['x-vercel-forwarded-for']?.split(',')[0] || req.socket?.remoteAddress || 'local'))
     return fail(429, 'rate_limit');
   const mode = req.query?.mode;
+  if (mode === 'inquiry') return inquiry(req, res);
   if (typeof mode !== 'string' || !Object.hasOwn(requests, mode)) return fail(400, 'mode');
   const parsed = requests[mode].safeParse(req.body);
   if (!parsed.success) return fail(400, 'invalid_input');

@@ -1,3 +1,4 @@
+import Inquiry from './Inquiry';
 import { Share, adjusted, exclusions } from './ReviewTools';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
@@ -255,7 +256,8 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
           Reliance profile: {d.profile}
         </h2>
         <p className="mt-1 max-w-prose text-sm text-ink-soft">
-          Over-trust is accepting a flawed claim; under-trust is rejecting a sound one. Both cost the same.
+          Over-trust is accepting a flawed claim; under-trust is rejecting a sound one. These diagnostics
+          describe this round only. Ten claims give a noisy estimate of calibration.
         </p>
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <div className="card p-5">
@@ -381,6 +383,9 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
         <p className="prose-reading mt-1">{feedback.next}</p>
       </section>
 
+      {!attempt.synthetic && kase.id === 'sahyadri-valley-fpo' && (
+        <Inquiry claim="C4" reflect reason={attempt.decision.recommendation} />
+      )}
       {!attempt.synthetic && <Share attempt={attempt} />}
       <section aria-labelledby="reflection" className="card mt-6 p-6">
         <h2 id="reflection" className="text-lg">
