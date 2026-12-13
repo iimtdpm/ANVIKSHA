@@ -4,14 +4,17 @@ import { MemoryRouter } from 'react-router';
 import Home from './Home';
 
 describe('Home', () => {
-  it('shows the subtitle and tagline from the brief', () => {
+  it('puts the case library ahead of optional reading', () => {
     render(
       <MemoryRouter>
         <Home />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('ANVIKSHA');
-    expect(screen.getByText('The Managerial Judgement Lab for the AI Age')).toBeInTheDocument();
-    expect(screen.getByText('Investigate before you believe — or dismiss.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('trust this AI?');
+    expect(screen.getByRole('link', { name: /Start Sahyadri/ })).toHaveAttribute(
+      'href',
+      '/play/sahyadri-valley-fpo',
+    );
+    expect(screen.getByText('How the lab works').closest('details')).not.toHaveAttribute('open');
   });
 });

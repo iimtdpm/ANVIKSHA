@@ -100,8 +100,7 @@ function CaseList() {
           <p className="text-xs font-semibold text-muted">For faculty</p>
           <h1 className="mt-1 text-2xl md:text-3xl">Case Studio</h1>
           <p className="mt-3 text-base text-ink-soft">
-            Author a case, check its answer key against the rules, approve each claim by name, then publish it
-            for students. Cases you create are stored in this browser only.
+            Approve each claim before publishing. Cases stay in this browser.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -136,8 +135,7 @@ function CaseList() {
         }}
       />
       <p className="mt-4 max-w-2xl text-sm text-muted">
-        The demo button loads an example that was drafted with AI in advance. It arrives as a draft, with no
-        claim approved.
+        Draft with AI opens a pre-generated example for review.
       </p>
 
       <div role="status" aria-live="polite" className="mt-4">

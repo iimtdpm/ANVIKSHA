@@ -69,7 +69,7 @@ test.describe('Case Studio', () => {
     );
     await page.goto(`/play/${SAMPLE}-copy`);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Sahyadri Valley');
-    await expect(page.getByText('Illustrative case — pending faculty verification')).toHaveCount(0);
+    await expect(page.getByText('Fictional case · Faculty review pending')).toHaveCount(0);
   });
 
   test('a new case shows its validation errors and cannot publish', async ({ page }) => {

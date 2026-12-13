@@ -4,14 +4,14 @@
 .story > article > header {
   position: relative;
   max-width: none;
-  background: #103b36;
+  background: #151838;
   color: #fff8e6;
   overflow: hidden;
   border-radius: 24px;
   padding: clamp(26px, 4vw, 60px) 39% clamp(26px, 4vw, 60px) 5%;
 }
 .story > article > header > p {
-  color: #ffd187;
+  color: #88e6ff;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-size: 0.74rem;
@@ -43,13 +43,13 @@
   font-weight: 600;
 }
 .storyLinks a {
-  color: #ffe3ac;
+  color: #b1edff;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .storyLinks a:first-child {
-  background: #ffd180;
-  color: #103b36;
+  background: #96f5ff;
+  color: #151838;
   padding: 11px 20px;
   border-radius: 10px;
   text-decoration: none;
@@ -72,7 +72,7 @@
 }
 .story section > h2 {
   font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-  color: #113d37;
+  color: #20224b;
   letter-spacing: -0.02em;
   line-height: 1.16;
 }
@@ -87,11 +87,11 @@
   margin-top: 14px;
   padding: 24px;
   border-radius: 17px;
-  background: #e4eedf;
+  background: #e4f2ff;
   color: #153b34;
 }
 .story .research article:nth-child(2) {
-  background: #f9e4cd;
+  background: #e8e6ff;
 }
 .story .research article:nth-child(3) {
   background: #e7e8f6;
@@ -145,7 +145,7 @@
   flex: 1;
 }
 .story #credits dl {
-  background: #e2ecdf;
+  background: #eceefe;
   border-radius: 16px;
   padding: 24px;
 }
@@ -179,5 +179,77 @@
   }
   .story > article > header h1 {
     font-size: 2.2rem;
+  }
+}
+.story > article > header {
+  background: radial-gradient(circle at 80% 45%, #353080, #111329 45%);
+}
+.story > article > header h1 {
+  font-family: var(--font-sans);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+.story > article > header svg {
+  max-height: 95%;
+}
+.story > article > div {
+  margin: 20px auto;
+}
+.story > article > div > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.story > article > div > div > * {
+  margin: 0;
+  min-width: 0;
+}
+.story > article > div > div > details,
+#coach .live-coach {
+  border: 1px solid #dce0f2;
+  background: white;
+  border-radius: 14px;
+  padding: 17px 22px;
+  color: #202442;
+}
+.story > article > div > div > details[open],
+#coach {
+  grid-column: 1/-1;
+}
+.story > article > div > div > details > summary,
+#coach summary {
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+.story > article > div > div > details > summary::marker {
+  color: #6854cf;
+}
+.story > article > div > div > details > div {
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 900px;
+  margin: 18px auto;
+}
+.story .prose-reading > div,
+.story .prose-reading > p {
+  margin-top: 14px;
+}
+#coach .live-coach {
+  background: #eae8ff;
+  color: #383292;
+}
+#coach .live-coach button {
+  background: #3e379b;
+}
+@media (max-width: 700px) {
+  .story > article > div > div {
+    grid-template-columns: 1fr;
+  }
+  .story > article > div > div > details {
+    padding: 14px 16px;
+  }
+  .story > article > header h1 {
+    font-size: 30px;
   }
 }

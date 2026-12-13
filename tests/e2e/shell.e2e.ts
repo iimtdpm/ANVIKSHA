@@ -1,10 +1,14 @@
 import { test, expect } from './fixtures';
 
-test('home renders the wordmark, subtitle and tagline', async ({ page }) => {
+test('home offers a case and optional coach', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/ANVIKSHA/);
-  await expect(page.getByText('The Managerial Judgement Lab for the AI Age')).toBeVisible();
-  await expect(page.getByText('Investigate before you believe — or dismiss.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('trust this AI?');
+  await expect(page.getByRole('link', { name: /Start Sahyadri/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Try AI coach' }).click();
+  await expect(page.locator('#coach summary')).toBeInViewport();
+  await page.goto('/about#sources');
+  await expect(page.locator('#sources a')).toHaveCount(3);
+  await expect(page.locator('#sources a').first()).toBeVisible();
 });
 
 test('unknown routes show a not-found page with a way home', async ({ page }) => {
@@ -25,6 +29,7 @@ test('skip link moves focus to main content', async ({ page }) => {
 
 test('evidence cards show only verified sources, and citations open in a new tab', async ({ page }) => {
   await page.goto('/');
+  await page.getByText('How the lab works').click();
   const section = page.locator('#evidence');
   await expect(section.getByText('319', { exact: true })).toBeVisible();
   await expect(section.getByText('52.1%', { exact: true })).toBeVisible();

@@ -31,19 +31,11 @@ async function axe(page: Page, where: string) {
 test.describe('Inquiry Loop on the sample case', () => {
   test('labels the case honestly and commits first', async ({ page }) => {
     await page.goto('/');
-    await page
-      .getByRole('navigation', { name: 'Primary' })
-      .getByRole('link', { name: 'Try it (Student)' })
-      .click();
+    await page.getByRole('link', { name: /Start Sahyadri/ }).click();
     await expect(page).toHaveURL(new RegExp(`${CASE}$`));
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Sahyadri Valley FPO');
-    await expect(page.getByText('Fictional, illustrative case')).toBeVisible();
-    await expect(page.getByText('Illustrative case — pending faculty verification')).toBeVisible();
-    await expect(
-      page.getByText(
-        "The AI memo you'll audit contains a mix of sound and flawed claims. Your job is to judge which is which, with evidence.",
-      ),
-    ).toBeVisible();
+    await expect(page.getByText('Fictional case · Faculty review pending')).toBeVisible();
+    await expect(page.getByText(/The AI memo mixes sound and flawed claims/)).toBeVisible();
     await axe(page, 'brief');
 
     await page.getByRole('button', { name: 'Start' }).click();
@@ -93,7 +85,10 @@ test.describe('Inquiry Loop on the sample case', () => {
     const ask = page.getByLabel('Ask the evidence');
     await ask.fill('How many days until Platform Q pays?');
     await page.getByRole('button', { name: 'Ask' }).click();
-    const firstAnswer = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Open exhibit E\d$/ }) }).first();
+    const firstAnswer = page
+      .getByRole('listitem')
+      .filter({ has: page.getByRole('button', { name: /^Open exhibit E\d$/ }) })
+      .first();
     await expect(firstAnswer).toContainText('E3');
     await expect(firstAnswer).toContainText('Payment: 45 days from delivery.');
     await ask.fill('Who won the cricket world cup?');

@@ -3,18 +3,18 @@ guide.onclick=()=>dialog.showModal()
 closeGuide.onclick=()=>dialog.close()
 const art=`<svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Screen print of a Tiruppur mill at sunset with coloured yarn in the foreground">
 <defs><pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H6" stroke="#fff4be" opacity=".45"/></pattern></defs>
-<path fill="#ef995d" d="M0 0H520V420H0z"/><circle fill="#ffe5a0" cx="320" cy="143" r="102"/>
-<path fill="#ba613d" d="M0 172L115 108 228 175 400 110 520 158V330H0"/>
-<path fill="#598576" d="M0 206L211 135 326 199 520 126V340H0"/>
-<path fill="#173f3b" d="M348 241L356 60H379L392 241M411 248L420 103H436L445 248"/>
-<path stroke="#ffd18b" stroke-width="7" d="M355 74H380M354 88H381M419 116H438"/>
-<path fill="#ffe0a0" d="M25 300V205L127 153V205L229 153V205L331 153V300"/>
-<path fill="#103e38" d="M16 298V216L137 179V216L239 179V216L341 179 520 224V420H0V297"/>
-${Array.from({length:14},(_,i)=>'<rect x="'+(36+i*34)+'" y="236" width="22" height="29" fill="#f1ad67"/>').join('')}
-${['#dc6041','#f4a849','#37867c','#ed7950'].map((c,i)=>'<g transform="translate('+(62+i*129)+' '+[304,346,288,329][i]+') rotate(-12)"><path fill="'+c+'" d="M-38 0H38L62 151H-62Z"/><path fill="url(#lines)" d="M-38 0H38L62 151H-62Z"/><ellipse rx="38" ry="13" fill="#ffe2a1"/><ellipse rx="17" ry="7" fill="#133c38"/></g>').join('')}
-<path stroke="#183d37" stroke-width="3" fill="none" d="M87 59q12 -4 20 8q6 -15 18 -15M140 83q10 -3 18 7q5 -11 16 -12"/></svg>`
+<path fill="#493d97" d="M0 0H520V420H0z"/><circle fill="#b8edff" cx="320" cy="143" r="102"/>
+<path fill="#2c226b" d="M0 172L115 108 228 175 400 110 520 158V330H0"/>
+<path fill="#4c62be" d="M0 206L211 135 326 199 520 126V340H0"/>
+<path fill="#16153c" d="M348 241L356 60H379L392 241M411 248L420 103H436L445 248"/>
+<path stroke="#73ebff" stroke-width="7" d="M355 74H380M354 88H381M419 116H438"/>
+<path fill="#b7deff" d="M25 300V205L127 153V205L229 153V205L331 153V300"/>
+<path fill="#101430" d="M16 298V216L137 179V216L239 179V216L341 179 520 224V420H0V297"/>
+${Array.from({length:14},(_,i)=>'<rect x="'+(36+i*34)+'" y="236" width="22" height="29" fill="#6eebf3"/>').join('')}
+${['#854af3','#759bff','#2787b4','#bc7dff'].map((c,i)=>'<g transform="translate('+(62+i*129)+' '+[304,346,288,329][i]+') rotate(-12)"><path fill="'+c+'" d="M-38 0H38L62 151H-62Z"/><path fill="url(#lines)" d="M-38 0H38L62 151H-62Z"/><ellipse rx="38" ry="13" fill="#9febff"/><ellipse rx="17" ry="7" fill="#1e254e"/></g>').join('')}
+<path stroke="#101630" stroke-width="3" fill="none" d="M87 59q12 -4 20 8q6 -15 18 -15M140 83q10 -3 18 7q5 -11 16 -12"/></svg>`
 function show(html){main.innerHTML=html;main.tabIndex=-1;main.focus();scrollTo(0,0)}
-function home(){show(`<section class="hero"><div class="intro"><b>Case 01 &nbsp; / &nbsp; Operations & finance</b><h1>The Tiruppur<br><em>Order</em></h1><p>A buyer wants 10,000 shirts in ten days. Your AI adviser says yes. As mill director, will you sign?</p><a class="full" href="/play/tiruppur">Full audit · 40 min ↗</a> <button class="primary" id="start">Quick exercise &nbsp; →</button></div>${art}</section><section class="steps">${['Make the call','Audit the AI','Face the board'].map((t,i)=>'<article><b>0'+(i+1)+' &nbsp; / &nbsp; '+['2 min','6 min','4 min'][i]+'</b><h3>'+t+'</h3><small>'+['Record your first instinct in private.','Test three claims against mill records.','Respond to a cost shock and see your score.'][i]+'</small></article>').join('')}</section>`);start.onclick=brief}
+function home(){show(`<section class="hero"><div class="intro"><b>Operations · 12 min</b><h1>The Tiruppur<br><em>Order</em></h1><p>10,000 shirts. Ten days. AI says sign. Do you?</p><a class="full" href="/play/tiruppur">Full audit · 40 min ↗</a> <button class="primary" id="start">Quick exercise &nbsp; →</button></div>${art}</section><section class="steps">${['Make the call','Audit the AI','Face the board'].map((t,i)=>'<article><b>0'+(i+1)+' &nbsp; / &nbsp; '+['2 min','6 min','4 min'][i]+'</b><h3>'+t+'</h3><small>'+['Record your first instinct in private.','Test three claims against mill records.','Respond to a cost shock and see your score.'][i]+'</small></article>').join('')}</section>`);start.onclick=brief}
 const claims=['The order adds ₹3 lakh before any rush charges.','We must deduct ₹2 lakh of allocated overhead as extra cash spending.','The production plan guarantees delivery within ten days.']
 const evidence=['Buyer quote','Cost sheet','Factory ledger','Shift plan']
 const facts=['10,000 shirts at ₹420 each. All or nothing. Delivery in ten days.','Fabric ₹265, labour ₹90 and packing ₹35 per shirt. No other ordinary variable costs.','Rent and salaries of ₹2 lakh are allocated to this order. The mill pays the same total with or without it.','Spare capacity is 1,000 shirts per day for ten days. The finishing line awaits inspection. No downtime estimate is available.']

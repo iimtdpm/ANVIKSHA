@@ -24,14 +24,14 @@ const STEPS: Step[] = [
   {
     n: 1,
     title: 'The problem',
-    text: 'Two verified findings on relying on AI, and why training must score both over-trust and under-trust.',
+    text: 'Why good advice gets dismissed.',
     to: '/#evidence',
     cta: 'Show me the evidence',
   },
   {
     n: 2,
     title: 'A student round',
-    text: 'Step through a pre-filled attempt by the "realistic" synthetic student: commit first, audit ten claims, face pushback, decide. Read-only.',
+    text: 'Audit ten claims as a simulated student.',
     to: `/review/${DEMO_ATTEMPT_ID}`,
     cta: 'Show me the round',
     extra: { to: `/play/${SAMPLE_CASE_ID}`, label: 'Or try it yourself' },
@@ -39,14 +39,14 @@ const STEPS: Step[] = [
   {
     n: 3,
     title: 'The Kasauti Score report',
-    text: 'The report for that attempt: 55 automatic points from the engine, 45 assisted points marked "illustrative", the reliance profile and the claim-by-claim key.',
+    text: 'See how trust and confidence affect the score.',
     to: `/report/${DEMO_ATTEMPT_ID}`,
     cta: 'Show me the report',
   },
   {
     n: 4,
     title: 'The faculty side',
-    text: 'The Case Studio with the sample case open at the approval gate: publishing stays locked until every claim is approved by a named faculty member.',
+    text: 'Inspect the claim approval process.',
     to: `/studio/${SAMPLE_CASE_ID}?tab=review`,
     cta: 'Show me the Studio',
     facultyOnly: true,
@@ -54,7 +54,7 @@ const STEPS: Step[] = [
   {
     n: 5,
     title: 'The debrief dashboard',
-    text: 'A SIMULATED class of 40 in Debrief mode on claim C4, the claim the simulated class got right least often.',
+    text: 'Discuss the hardest claim in a simulated class of 40.',
     to: `/dashboard/${SAMPLE_CASE_ID}?data=simulated&debrief=C4`,
     cta: 'Show me the dashboard',
     facultyOnly: true,
@@ -72,14 +72,8 @@ export default function Judges() {
   return (
     <Page
       eyebrow="For judges"
-      title="How to evaluate ANVIKSHA in 5 minutes"
-      intro={
-        <p>
-          Five steps, about a minute each. Everything runs in your browser in Demo Mode: no account, no API
-          key, no data leaves the page. The sample case is fictional; the student attempt is synthetic and the
-          class is simulated, and each is labelled so where it appears.
-        </p>
-      }
+      title="The five-minute tour"
+      intro={<p>Five stops. One fictional case. All demonstration results are simulated.</p>}
     >
       <Section id="tour" title="The tour">
         <ol className="space-y-4">
@@ -107,11 +101,14 @@ export default function Judges() {
             </li>
           ))}
         </ol>
-        <p className="text-sm text-ink-soft">
-          Faculty pages normally ask for a passcode. The tour opens them for you; to enter it by hand, use{' '}
-          <code className="rounded bg-paper px-1.5 py-0.5">{CONFIG.facultyPasscode}</code>. It is a demo gate
-          kept in the browser, not a security control.
-        </p>
+        <details>
+          <summary>Faculty access</summary>
+          <p className="text-sm text-ink-soft">
+            Faculty pages normally ask for a passcode. The tour opens them for you; to enter it by hand, use{' '}
+            <code className="rounded bg-paper px-1.5 py-0.5">{CONFIG.facultyPasscode}</code>. It is a demo
+            gate kept in the browser, not a security control.
+          </p>
+        </details>
       </Section>
 
       <Section id="evaluate" title="What to look for">

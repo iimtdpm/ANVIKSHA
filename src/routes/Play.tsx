@@ -154,7 +154,7 @@ function Inquiry({ kase, attempt, review = false }: { kase: Case; attempt: Attem
   const blocked = !canAdvance(step, kase, attempt);
 
   return (
-    <div className="container-content py-8">
+    <div className="round container-content py-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold text-muted">
@@ -166,12 +166,12 @@ function Inquiry({ kase, attempt, review = false }: { kase: Case; attempt: Attem
             {attempt.synthetic && (
               <Badge tone="amber">Demo attempt: synthetic student, not a real student</Badge>
             )}
-            {kase.illustrative && <Badge>Fictional, illustrative case</Badge>}
-            {!kase.verified && <Badge tone="amber">Illustrative case — pending faculty verification</Badge>}
+            {kase.illustrative && kase.verified && <Badge>Fictional case</Badge>}
+            {!kase.verified && <Badge tone="amber">Fictional case · Faculty review pending</Badge>}
           </div>
         </div>
         <div className="flex items-center gap-3 text-xs text-muted">
-          {!review && <span>Saved in this browser {new Date(attempt.updatedAt).toLocaleTimeString()}</span>}
+          {!review && <span>Saved locally</span>}
           <label className="flex min-h-11 items-center gap-2">
             <input
               type="checkbox"
@@ -227,7 +227,7 @@ function Inquiry({ kase, attempt, review = false }: { kase: Case; attempt: Attem
                   <span aria-hidden="true" className="tabular-nums">
                     {i < step ? <Check className="size-3.5" /> : i + 1}
                   </span>
-                  {label}
+                  <span className="stepName">{label}</span>
                 </button>
               </li>
             );

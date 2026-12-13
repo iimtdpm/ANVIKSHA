@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router';
 import Field from './Field';
 import { EvidenceCards } from '../components/landing/EvidenceCards';
 import { FailureModes } from '../components/landing/FailureModes';
@@ -10,15 +11,22 @@ import { usePageTitle } from '../lib/usePageTitle';
 
 export default function Home() {
   usePageTitle('');
+  const { hash } = useLocation();
   return (
     <>
       <Field />
-      <EvidenceCards />
-      <FailureModes />
-      <Workflow />
-      <KasautiSection />
-      <WhyTheName />
-      <ForFaculty />
+      <details
+        className="method container-content"
+        open={['#failure-modes', '#evidence', '#workflow', '#kasauti'].includes(hash)}
+      >
+        <summary>How the lab works</summary>
+        <EvidenceCards />
+        <FailureModes />
+        <Workflow />
+        <KasautiSection />
+        <WhyTheName />
+        <ForFaculty />
+      </details>
     </>
   );
 }

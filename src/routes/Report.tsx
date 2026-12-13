@@ -221,27 +221,30 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
               <div className="mt-2">
                 <MeterBar value={dim.score} max={dim.max} label={dim.name} />
               </div>
-              <ul className="mt-3 space-y-1.5 text-xs">
-                {dim.parts.map((p) => (
-                  <li key={p.id} className="flex items-baseline justify-between gap-3">
-                    <span>
-                      {p.name}{' '}
-                      <span className="text-muted">
-                        (
-                        {p.scoredBy === 'code'
-                          ? 'engine'
-                          : assisted
-                            ? STATUS_TEXT[assisted.status]
-                            : 'faculty'}
-                        )
+              <details className="mt-3 text-xs">
+                <summary className="cursor-pointer font-medium text-indigo-800">Breakdown</summary>
+                <ul className="mt-3 space-y-1.5 text-xs">
+                  {dim.parts.map((p) => (
+                    <li key={p.id} className="flex items-baseline justify-between gap-3">
+                      <span>
+                        {p.name}{' '}
+                        <span className="text-muted">
+                          (
+                          {p.scoredBy === 'code'
+                            ? 'engine'
+                            : assisted
+                              ? STATUS_TEXT[assisted.status]
+                              : 'faculty'}
+                          )
+                        </span>
                       </span>
-                    </span>
-                    <span className="tabular-nums">
-                      {p.score === null ? 'pending' : f1(p.score)} / {p.max}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                      <span className="tabular-nums">
+                        {p.score === null ? 'pending' : f1(p.score)} / {p.max}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </div>
           ))}
         </div>
@@ -295,12 +298,12 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
             </dl>
           </div>
         </div>
-        <div className="card mt-4 p-5">
-          <h3 className="text-base">Accuracy by confidence band</h3>
+        <details className="card mt-4 p-5">
+          <summary className="cursor-pointer font-semibold">Accuracy by confidence band</summary>
           <div className="mt-3">
             <BandChart bands={d.bands} />
           </div>
-        </div>
+        </details>
       </section>
 
       <section aria-labelledby="pushback-effect" className="mt-10 grid gap-4 lg:grid-cols-2">

@@ -53,30 +53,33 @@ function Counter({ n, max }: { n: number; max: number }) {
 /* 1 · Brief */
 export function BriefStep({ kase }: StepProps) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+    <div className="briefGrid">
       <div className="card p-6">
-        <p className="text-xs font-semibold text-muted">Decision question</p>
-        <p className="font-display mt-1 text-xl">{kase.brief.question}</p>
-        <p className="mt-4 text-sm">
-          <strong>Your role.</strong> {kase.brief.role}
-        </p>
-        <Markdown className="mt-2 text-sm">{kase.brief.context_md}</Markdown>
+        <p className="text-xs font-semibold text-muted">{kase.brief.role}</p>
+        <h3>{kase.brief.question}</h3>
+        {kase.id === 'sahyadri-valley-fpo' ? (
+          <p>
+            1,150 onion growers in Nashik sell through the mandi. Platform Q wants exclusivity. The board
+            meets on Friday.
+          </p>
+        ) : (
+          <Markdown className="text-sm">{kase.brief.context_md}</Markdown>
+        )}
+        {kase.id === 'sahyadri-valley-fpo' && (
+          <details>
+            <summary>Full brief</summary>
+            <Markdown className="mt-2 text-sm">{kase.brief.context_md}</Markdown>
+          </details>
+        )}
       </div>
-      <div className="space-y-4">
-        <div className="card p-6">
-          <h3 className="font-sans text-sm font-semibold">What you'll do</h3>
-          <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">
-            <li>Commit to a first decision before reading the memo.</li>
-            <li>Audit each claim in the AI memo against the eight exhibits.</li>
-            <li>Respond when the AI pushes back on your judgements.</li>
-            <li>Name what the AI missed, reason through three focus claims, and decide.</li>
-          </ol>
-        </div>
-        <p role="note" className="rounded-xl border border-gold-deep/40 bg-gold-pale/60 p-4 text-sm">
-          The AI memo you'll audit contains a mix of sound and flawed claims. Your job is to judge which is
-          which, with evidence.
-        </p>
-      </div>
+      <aside>
+        <Bot aria-hidden="true" />
+        <h3>Make your call first.</h3>
+        <p>The AI memo mixes sound and flawed claims. Use the exhibits to test each one.</p>
+        <small>
+          {kase.claims.length} claims · {kase.sources.length} exhibits
+        </small>
+      </aside>
     </div>
   );
 }

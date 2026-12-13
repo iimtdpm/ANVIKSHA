@@ -211,7 +211,7 @@ export default function Lab() {
   return (
     <article className="commerce">
       <header>
-        <small>ANVIKSHA &nbsp; / &nbsp; STRATEGY + FINANCE &nbsp; / &nbsp; SIMULATED CASE</small>
+        <small>STRATEGY & FINANCE · SIMULATED CASE</small>
         <h1 id="case-title" tabIndex={-1}>
           The Quick-Commerce Paradox
         </h1>
@@ -233,10 +233,7 @@ export default function Lab() {
       {step === 0 && (
         <section>
           <h2>Should SwiftCart open three more hubs?</h2>
-          <p>
-            You are Chief Strategy Officer. Each new hub would replicate April’s pilot economics. The board
-            meets tomorrow. You can approve all three, run a limited pilot or reject expansion.
-          </p>
+          <p>As strategy chief, decide whether to expand on April’s pilot economics.</p>
           <p>
             {evidence[0]} {evidence[1]}
           </p>
