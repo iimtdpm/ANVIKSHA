@@ -28,6 +28,11 @@ export default function AiTransparency() {
         </p>
       </Section>
       <Section id="in-use" title="Original classroom case">
+        <p>
+          Live coaching is optional in About and during Pushback. Chrome can generate a question on device.
+          The Groq option sends the displayed claim and reasoning directly to Groq using your personal key.
+          The app keeps no copy of the key after the request. Generated questions do not affect scoring.
+        </p>
         <div className="card p-5">
           <p className="font-semibold">
             {live ? `Provider: ${CONFIG.llmProvider}` : 'The original sample case uses local rules.'}
@@ -65,7 +70,7 @@ export default function AiTransparency() {
               'Drafts the memo, claims, draft key, decisive-evidence links, weak-source traps, omissions and pushback lines',
               'Publish anything unapproved',
               'Per-claim faculty approval; numbers checked in code',
-              'Pre-generated example only',
+              'Example or optional live draft with a faculty token',
             ],
             [
               'The AI consultant (student)',
@@ -86,14 +91,14 @@ export default function AiTransparency() {
               'Argues against 2–3 of the student’s judgements',
               'Reveal the key or invent new facts',
               'Lines drawn from the approved key',
-              'Case-file lines, no model',
+              'Prepared challenge plus an optional live follow-up',
             ],
             [
               'Rubric assistant',
               'Scores the assisted dimensions against fixed descriptors, quoting the student’s words',
               'Award a point without quoting the student',
               'Provisional until faculty confirm',
-              'Not used: faculty mark',
+              'Optional suggestions for faculty review',
             ],
             [
               'Feedback explainer',
@@ -113,12 +118,10 @@ export default function AiTransparency() {
             Numbers are checked in code: the Studio flags any figure in a claim that the exhibits do not
             contain or support.
           </li>
-          <li>The memo is frozen after approval, so no live generation reaches students unchecked.</li>
+          <li>The memo is frozen after approval, so live questions cannot change the case or answer key.</li>
           <li>Evidence answers are restricted to the exhibits, with mandatory word-for-word quotes.</li>
           <li>Feedback is drawn only from the key.</li>
-          <li>
-            The design adds a second-model cross-check of the key in Live Mode; this build does not have one.
-          </li>
+          <li>Faculty can request an independent check when a second model is configured.</li>
         </ol>
       </Section>
 
@@ -140,9 +143,9 @@ export default function AiTransparency() {
         <p>
           The concept dossier was researched and drafted with GenAI assistance. This application&apos;s code,
           its tests, and the adaptation of dossier text into pages were produced with an AI coding assistant
-          (Claude, by Anthropic), directed and reviewed by the team. The scoring engine was reconstructed from
-          the dossier&apos;s published formulas and checked against every number the dossier reports. Each use
-          is logged in <code>AI_USAGE.md</code> in the project repository.
+          (Claude by Anthropic and OpenAI Codex), directed and reviewed by the team. The scoring engine was
+          reconstructed from the dossier&apos;s published formulas and checked against every number the
+          dossier reports. Each use is logged in <code>AI_USAGE.md</code> in the project repository.
         </p>
         <p>
           See also the <Link to="/about#sources">Source Register</Link>: a claim is shown only once its source

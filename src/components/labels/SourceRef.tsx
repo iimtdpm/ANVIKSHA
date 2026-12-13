@@ -3,6 +3,7 @@ import { getSource, type SourceId } from '../../content/sources';
 // A citation chip that opens the source in a new tab (brief §10).
 export function SourceRef({ id }: { id: SourceId }) {
   const s = getSource(id);
+  if (!s.contentVerified) return null;
   return (
     <a
       href={s.url}

@@ -115,8 +115,8 @@ export default function ConceptNote() {
           approval.
         </p>
         <p className="text-sm text-ink-soft">
-          The original case runs in Demo Mode: it calls no model, uses deterministic retrieval and case-file
-          pushback lines, and shows the authoring step as a pre-generated example.
+          The Evidence Room retrieves exact passages. During Pushback, students can request an additional
+          question from on-device AI or Groq.
         </p>
       </Section>
 

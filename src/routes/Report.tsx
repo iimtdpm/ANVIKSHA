@@ -167,7 +167,8 @@ function ReportBody({ kase, attemptId }: { kase: Case; attemptId: string }) {
               <>
                 <p className="mt-1 text-xl font-semibold">Pending faculty review</p>
                 <p className="mt-2 text-xs text-ink-soft">
-                  Your instructor marks these 45 points from the rubric. No AI marks them in this version.
+                  Your instructor marks these 45 points from the rubric. Faculty may consult provisional
+                  suggestions before marking.
                 </p>
               </>
             )}
