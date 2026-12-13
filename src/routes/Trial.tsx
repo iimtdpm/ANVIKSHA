@@ -37,6 +37,10 @@ export default function Trial() {
     [reason, type] = useState(''),
     [last, decide] = useState(''),
     [volume, tons] = useState(60);
+  const [prediction, predict] = useState('');
+  const [confidence, rate] = useState([60, 60, 60]);
+  const hits = claims.filter((v, i) => answers[i] === v[4]).length;
+  const mean = Math.round(confidence.reduce((a, b) => a + b) / 3);
   const c = claims[step],
     net = Math.round((22 * 0.94 - 2.5) * 100) / 100;
   const loss = (20 - 0.8 - net) * 1000 * volume;
@@ -84,7 +88,7 @@ export default function Trial() {
           {answers[step] ? (
             <>
               <p>
-                Your call · {answers[step]} Draft key · {c[4]}
+                You chose {answers[step]} at {confidence[step]}% confidence. Draft key · {c[4]}
               </p>
               <p>{c[5]}</p>
               <button onClick={() => next(step + 1)}>
@@ -93,6 +97,17 @@ export default function Trial() {
             </>
           ) : (
             <>
+              <label>
+                Confidence in your verdict · {confidence[step]}%
+                <input
+                  type="range"
+                  min={20}
+                  max={100}
+                  step={10}
+                  value={confidence[step]}
+                  onChange={(e) => rate(confidence.map((v, i) => (i === step ? Number(e.target.value) : v)))}
+                />
+              </label>
               <p>Which verdict fits?</p>
               {['Verified', 'Contradicted', 'Unsupported', 'Misleading', 'Contested'].map((x) => (
                 <button key={x} onClick={() => choose([...answers, x])}>
@@ -100,8 +115,18 @@ export default function Trial() {
                 </button>
               ))}
               <details>
-                <summary>Verdict guide</summary>Confirmed · disproved · no evidence · faulty inference ·
-                conflicting evidence
+                <summary>Verdict guide</summary>
+                <ul>
+                  {[
+                    'Verified — the evidence supports it.',
+                    'Contradicted — the record disproves it.',
+                    'Unsupported — no record addresses it.',
+                    'Misleading — the facts do not justify the conclusion.',
+                    'Contested — credible sources disagree.',
+                  ].map((rule) => (
+                    <li key={rule}>{rule}</li>
+                  ))}
+                </ul>
               </details>
             </>
           )}
@@ -139,7 +164,10 @@ export default function Trial() {
             />
           </label>
           {reason.trim().length >= 5 && <Inquiry claim="C4" reason={reason} />}
-          <p>What should the board do?</p>
+          <p>
+            What should the board do?{' '}
+            {reason.trim().length < 5 && <small>Enter at least five characters above to continue.</small>}
+          </p>
           {options.map((x) => (
             <button
               key={x}
@@ -161,12 +189,63 @@ export default function Trial() {
           </h2>
           <p>{reason}</p>
           <aside>
-            <strong>{claims.filter((v, i) => answers[i] === v[4]).length} / 3 exact verdicts</strong>
+            <strong>{hits} / 3 exact verdicts</strong>
             <p>
-              Over-trust · {answers.slice(1).filter((x) => x === 'Verified').length}/2 Under-trust ·{' '}
+              Over-trust · {answers.slice(1).filter((x) => x === 'Verified').length}/2 · Under-trust ·{' '}
               {Number(answers[0] !== 'Verified')}/1
             </p>
-            Which clause would you change first, and who carries the risk if demand drops?
+            <p>
+              Mean confidence {mean}% · Accuracy {Math.round((hits * 100) / 3)}%. Three claims give only a
+              snapshot.
+            </p>
+            {hits < 3 ? (
+              claims.map((v, i) =>
+                answers[i] === v[4] ? null : (
+                  <p key={v[0]}>
+                    <strong>
+                      {v[0]} · {answers[i]} → {v[4]}
+                    </strong>{' '}
+                    {v[5]}
+                  </p>
+                ),
+              )
+            ) : (
+              <p>You kept the supply minimum, challenged the payment promise and checked the net price.</p>
+            )}
+          </aside>
+          <aside>
+            <strong>Try a new offer · ungraded</strong>
+            <p>
+              Suppose the buyer raises the premium to ₹3/kg. The mandi price stays at ₹20. Commission is 6% of
+              the new invoice. Delivery and packing still cost ₹2.50/kg. Which channel pays more after costs?
+            </p>
+            {['Platform Q', 'Same net price', 'Mandi'].map((x) => (
+              <button
+                key={x}
+                aria-pressed={prediction === x}
+                disabled={!!prediction}
+                onClick={() => predict(x)}
+              >
+                {x}
+              </button>
+            ))}
+            <div role="status">
+              {prediction && (
+                <>
+                  <p>
+                    You chose {prediction}.{' '}
+                    {prediction === 'Mandi' ? 'Correct.' : 'Check the commission on the higher price.'} The
+                    mandi still pays ₹0.08/kg more.
+                  </p>
+                  <p>
+                    Platform Q · ₹23 × 0.94 − ₹2.50 = ₹19.12/kg
+                    <br />
+                    Mandi · ₹20 − ₹0.80 = ₹19.20/kg
+                  </p>
+                  <p>Even if the price gap closes, who carries the risk if demand drops?</p>
+                </>
+              )}
+            </div>
           </aside>
           <p>
             <strong>Your practice · 3 claims · ungraded</strong>
@@ -180,6 +259,8 @@ export default function Trial() {
           <button
             onClick={() => {
               choose([]);
+              predict('');
+              rate([60, 60, 60]);
               type('');
               tons(60);
               next(-1);
